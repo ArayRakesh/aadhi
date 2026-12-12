@@ -24,6 +24,7 @@ interface Props {
 const { id, src, poster = "", title, label = "", length = "", accent = "signal", class: cls = "" } = Astro.props;
 const fileName = src.split("/").pop();
 const exists = fs.existsSync(path.join(process.cwd(), "public", src));
+const customPlaceholder = Astro.slots.has("placeholder");
 const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
 ---
 
@@ -49,7 +50,12 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
         ></video>
       )}
 
-      <!-- Placeholder / loading state -->
+      <!-- Placeholder / loading state (a page can supply its own via slot="placeholder") -->
+      {customPlaceholder ? (
+        <div class="reel-placeholder absolute inset-0" aria-hidden={exists ? "true" : undefined}>
+          <slot name="placeholder" />
+        </div>
+      ) : (
       <div class="reel-placeholder absolute inset-0 flex flex-col justify-between p-5 text-white/80" aria-hidden={exists ? "true" : undefined}>
         <div class="absolute inset-0 opacity-[0.12]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 70%)"></div>
         <div class="relative flex items-center gap-2">
@@ -65,6 +71,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
           {!exists && <p class="meta mt-1 text-[0.6rem] text-white/45">Add /public/videos/{fileName}</p>}
         </div>
       </div>
+      )}
 
       {exists && (
         <>

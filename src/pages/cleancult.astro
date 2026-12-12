@@ -1,4 +1,10 @@
 ---
+/**
+ * /cleancult: private spec pitch for Clean Cult.
+ * Styled in the look of the Clean Cult spec reel (rainbow, clouds, bubbles, bright colour,
+ * Chewy + Jost). Everything is scoped under .cc so the shared Aray Rakesh styles are untouched.
+ * Swap palette values in the `.cc` block of the <style> at the bottom.
+ */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -7,13 +13,26 @@ import { SITE, VIDEOS, CLEANCULT_CHAPTERS } from "../config";
 
 const v = VIDEOS.cleancult;
 const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(`Clean Cult × ${SITE.name}: pilot`)}`;
+const askMail = `mailto:${SITE.email}?subject=${encodeURIComponent("Clean Cult: quick question")}`;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
+const chapterColors = ["pink", "yellow", "mint", "blue"];
+
 const reasons = [
-  { n: "A", title: "A metaphor earns the first 3 seconds", body: "A bowling ball through plastic jugs is a scroll-stop before anyone reads a word. The hook carries the message instead of decorating it." },
-  { n: "B", title: "The proof is the lesson", body: "90% less plastic is a big number that's easy to skim past. Shown as a seesaw, it becomes something people understand, save and send." },
-  { n: "C", title: "One story, organic and paid", body: "The same scenes cut into three alternate 5-second openers, so your team can test hooks in Meta ads without a new production." },
+  { n: "A", color: "pink", title: "A metaphor earns the first 3 seconds", body: "A bowling ball through plastic jugs is a scroll-stop before anyone reads a word. The hook carries the message instead of decorating it." },
+  { n: "B", color: "yellow", title: "The proof is the lesson", body: "90% less plastic is a big number that's easy to skim past. Shown as a seesaw, it becomes something people understand, save and send." },
+  { n: "C", color: "mint", title: "One story, organic and paid", body: "The same scenes cut into three alternate 5-second openers, so your team can test hooks in Meta ads without a new production." },
 ];
+
+const pilotItems = [
+  "Concept, script & 3D direction included",
+  "1 flagship 30–60s story in 9:16 + 4:5",
+  "3 alternate 5-second Meta ad hooks",
+  "Flat $1,000 pilot · No retainer lock-in",
+];
+
+// Puffy cloud: four overlapping circles on a rounded base (viewBox 0 0 125 64)
+const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 0 0 1 22 14 15 15 0 0 1-1 30z";
 ---
 
 <BaseLayout
@@ -21,98 +40,277 @@ const reasons = [
   description={`A private spec reel and pilot proposal from ${SITE.name}.`}
   noIndex={true}
 >
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Jost:wght@400;600;800&display=swap" />
+  </Fragment>
+
   <SiteHeader minimal />
 
-  <main>
-    <!-- Intro -->
-    <section class="mx-auto max-w-7xl px-5 pt-14 md:px-8 md:pt-20">
-      <div class="flex flex-wrap items-center gap-3" data-hero>
-        <span class="meta inline-flex items-center gap-2 rounded-md border-[1.5px] border-ink bg-cobalt px-2.5 py-1 text-[0.64rem] text-white shadow-[2px_2px_0_#141413]">
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
-          Private link
-        </span>
-        <span class="meta text-muted">Prepared for Clean Cult · Dec 2026</span>
+  <main class="cc">
+    <!-- HERO SKY -->
+    <section class="cc-sky relative overflow-hidden">
+      <!-- rainbow + clouds + bubbles -->
+      <svg class="cc-rainbow" viewBox="0 0 600 300" aria-hidden="true">
+        {["#ff6b8b", "#ffa94d", "#ffd43b", "#69db7c", "#4dabf7", "#b197fc"].map((c, i) => (
+          <path d={`M${30 + i * 22} 300 A ${270 - i * 22} ${270 - i * 22} 0 0 1 ${570 - i * 22} 300`} stroke={c} stroke-width="22" fill="none" />
+        ))}
+      </svg>
+      <svg class="cc-cloud cc-float cc-desk-only" style="left:-2%;top:16%;width:190px" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+      <svg class="cc-cloud cc-float-slow cc-desk-only" style="right:4%;top:8%;width:150px" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+      <svg class="cc-cloud cc-float" style="right:-3%;bottom:10%;width:230px" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+      {[
+        { l: "8%", t: "62%", s: 44 }, { l: "18%", t: "80%", s: 22 }, { l: "46%", t: "10%", s: 18 },
+        { l: "62%", t: "72%", s: 34 }, { l: "88%", t: "46%", s: 26 }, { l: "74%", t: "22%", s: 14 },
+      ].map((b, i) => (
+        <span class:list={["cc-bubble", i % 2 ? "cc-float-slow" : "cc-float"]} style={`left:${b.l};top:${b.t};width:${b.s}px;height:${b.s}px`} aria-hidden="true"></span>
+      ))}
+
+      <div class="relative mx-auto max-w-6xl px-5 pb-24 pt-14 text-center md:px-8 md:pb-32 md:pt-20">
+        <div data-hero class="flex flex-wrap items-center justify-center gap-3">
+          <span class="cc-chip cc-chip-blue">
+            <svg width="11" height="11" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+            Private link
+          </span>
+          <span class="cc-chip">Unofficial spec pitch by {SITE.name} · Dec 2026</span>
+        </div>
+        <h1 data-hero class="cc-display mx-auto mt-8 max-w-4xl text-[clamp(2.9rem,7.4vw,6rem)]">
+          90% less plastic, told in <span class="cc-rainbow-text">34 seconds</span> people actually watch.
+        </h1>
+        <p data-hero class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed md:text-xl">
+          Hi Clean Cult team! Below is an unofficial 34-second 3D spec spot I wrote and directed for you, blending education, product proof and your playfully provocative voice so it lifts your organic feed and converts in paid social.
+        </p>
+        <div data-hero class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a href="#reel" class="cc-btn cc-btn-blue">Watch the spot</a>
+          <a href={mail} class="cc-btn cc-btn-yellow">Start the pilot</a>
+        </div>
       </div>
-      <h1 data-hero class="display mt-7 max-w-4xl text-[clamp(2.6rem,6.6vw,5.2rem)]">
-        90% less plastic—told in <span class="text-cobalt">34 seconds people actually watch.</span>
-      </h1>
-      <p data-hero class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-        Hi Clean Cult team. Below is an unofficial 34-second 3D spec spot I wrote and directed for you—blending education, product proof, and your playfully provocative brand voice so it elevates your organic feed and converts in paid social.
-      </p>
+
+      <!-- wavy edge into the cream section -->
+      <svg class="absolute inset-x-0 bottom-0 h-10 w-full md:h-14" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30 Q 120 0 240 30 T 480 30 T 720 30 T 960 30 T 1200 30 T 1440 30 V60 H0z" fill="var(--cc-cream)" />
+      </svg>
     </section>
 
-    <!-- Reel + chapters -->
-    <section class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[minmax(0,360px)_1fr] md:gap-16 md:px-8 md:py-24">
-      <div class="md:sticky md:top-24 md:self-start" data-hero>
-        <div class="mx-auto max-w-[360px]">
-          <ReelPlayer id="cleancult" src={v.src} poster={v.poster} title={v.title} length={v.length} accent="cobalt" label={`${v.title} · ${v.tag} · ${v.length}`} />
-        </div>
-      </div>
-
-      <div>
-        <div data-reveal>
-          <p class="meta mb-4 text-cobalt">01 / Walkthrough</p>
-          <h2 class="display text-[clamp(1.9rem,4vw,3rem)]">Tap a moment to jump to it.</h2>
-        </div>
-        <ol class="mt-8 space-y-3">
-          {CLEANCULT_CHAPTERS.map((c) => (
-            <li data-reveal>
-              <button
-                type="button"
-                data-seek="cleancult"
-                data-time={c.t}
-                class="group flex w-full items-center gap-5 rounded-xl border border-line bg-canvas p-4 text-left transition-all hover:border-ink hover:bg-card focus-visible:outline-2 focus-visible:outline-cobalt aria-[current=true]:shadow-[3px_3px_0_#1D5BFF]"
-              >
-                <span class="meta grid h-11 w-16 shrink-0 place-items-center rounded-lg border-[1.5px] border-ink bg-card text-ink group-aria-[current=true]:bg-cobalt group-aria-[current=true]:text-white">{fmt(c.t)}</span>
-                <span class="min-w-0">
-                  <span class="display block text-xl">{c.label}</span>
-                  <span class="mt-0.5 block text-[0.95rem] text-muted">{c.note}</span>
-                </span>
-                <svg class="ml-auto shrink-0 opacity-40 transition-opacity group-hover:opacity-100" width="16" height="16" viewBox="0 0 20 20" fill="#141413" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
-              </button>
-            </li>
-          ))}
-        </ol>
-
-        <div class="mt-20" data-reveal>
-          <p class="meta mb-4 text-cobalt">02 / Why this angle</p>
-          <h2 class="display text-[clamp(1.9rem,4vw,3rem)]">Three reasons it fits Clean Cult.</h2>
-        </div>
-        <div class="mt-8 grid gap-4">
-          {reasons.map((r) => (
-            <article data-reveal class="card flex gap-5 p-6">
-              <span class="display grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-cobalt text-lg text-white">{r.n}</span>
-              <div>
-                <h3 class="display text-xl">{r.title}</h3>
-                <p class="mt-2 leading-relaxed text-muted">{r.body}</p>
+    <!-- REEL + CHAPTERS -->
+    <section id="reel" class="cc-cream scroll-mt-20">
+      <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[minmax(0,360px)_1fr] md:gap-16 md:px-8 md:py-24">
+        <div class="md:sticky md:top-24 md:self-start" data-hero>
+          <div class="cc-player mx-auto max-w-[360px]">
+            <ReelPlayer id="cleancult" src={v.src} poster={v.poster} title={v.title} length={v.length} accent="cobalt" label={`${v.title} · ${v.tag} · ${v.length}`}>
+              <div slot="placeholder" class="cc-ph">
+                <svg class="cc-ph-rainbow" viewBox="0 0 600 300" aria-hidden="true">
+                  {["#ff6b8b", "#ffa94d", "#ffd43b", "#69db7c", "#4dabf7", "#b197fc"].map((c, i) => (
+                    <path d={`M${30 + i * 26} 300 A ${270 - i * 26} ${270 - i * 26} 0 0 1 ${570 - i * 26} 300`} stroke={c} stroke-width="26" fill="none" />
+                  ))}
+                </svg>
+                <svg class="cc-cloud cc-float" style="left:-10%;top:12%;width:46%" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+                <svg class="cc-cloud cc-float-slow" style="right:-12%;top:30%;width:52%" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+                <span class="cc-bubble cc-float" style="left:16%;top:62%;width:34px;height:34px"></span>
+                <span class="cc-bubble cc-float-slow" style="left:70%;top:68%;width:22px;height:22px"></span>
+                <span class="cc-bubble cc-float" style="left:58%;top:8%;width:16px;height:16px"></span>
+                <div class="cc-ph-copy">
+                  <span class="cc-ph-pill"><span class="cc-ph-dot"></span>Reel loading</span>
+                  <p class="cc-display mt-3 text-[2rem] leading-none">{v.title}</p>
+                  <p class="mt-1 text-sm font-semibold opacity-80">{v.client} spec spot · {v.length}</p>
+                </div>
               </div>
-            </article>
-          ))}
+            </ReelPlayer>
+          </div>
         </div>
 
-        <!-- Pilot -->
-        <div data-reveal class="mt-20 overflow-hidden rounded-2xl border-[1.5px] border-ink bg-card shadow-[6px_6px_0_#141413]">
-          <div class="flex items-center justify-between gap-4 bg-stage px-6 py-4 text-canvas">
-            <span class="meta flex items-center gap-2.5"><span class="live-dot"></span>{SITE.availability}</span>
-            <span class="meta hidden text-white/60 sm:inline">{SITE.turnaround}</span>
+        <div>
+          <div data-reveal>
+            <p class="cc-kicker">01 · Walkthrough</p>
+            <h2 class="cc-display text-[clamp(2.2rem,4.6vw,3.4rem)]">Tap a moment to jump to it.</h2>
           </div>
-          <div class="p-6 md:p-10">
-            <p class="meta mb-3 text-cobalt">03 / Next step</p>
-            <h2 class="display text-[clamp(1.8rem,3.6vw,2.8rem)]">One story. Three ad hooks. 72 hours.</h2>
-            <ul class="mt-6 grid gap-3 text-[0.95rem] sm:grid-cols-2">
-              {["Concept, script & 3D direction included", "1 flagship 30–60s story in 9:16 + 4:5", "3 alternate 5-second Meta ad hooks", "Flat $1,000 pilot · No retainer lock-in"].map((i) => (
-                <li class="flex items-start gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-cobalt"></span>{i}</li>
-              ))}
-            </ul>
-            <div class="mt-9 flex flex-wrap items-center gap-4">
-              <a href={mail} class="btn btn-primary">Start the pilot</a>
-              <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Clean Cult: quick question")}`} class="btn btn-ghost">Ask a question</a>
-            </div>
+          <ol class="mt-8 space-y-4">
+            {CLEANCULT_CHAPTERS.map((c, i) => (
+              <li data-reveal>
+                <button type="button" data-seek="cleancult" data-time={c.t} class:list={["cc-chapter group", `cc-c-${chapterColors[i % chapterColors.length]}`]}>
+                  <span class="cc-chapter-time">{fmt(c.t)}</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="cc-display block text-[1.45rem] leading-tight">{c.label}</span>
+                    <span class="mt-1 block text-[0.98rem] leading-snug opacity-80">{c.note}</span>
+                  </span>
+                  <span class="cc-chapter-play" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3.5v13l11-6.5z"/></svg>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-20" data-reveal>
+            <p class="cc-kicker">02 · Why this angle</p>
+            <h2 class="cc-display text-[clamp(2.2rem,4.6vw,3.4rem)]">Three reasons it fits Clean Cult.</h2>
+          </div>
+          <div class="mt-8 grid gap-4">
+            {reasons.map((r) => (
+              <article data-reveal class:list={["cc-reason", `cc-r-${r.color}`]}>
+                <span class="cc-reason-n cc-display">{r.n}</span>
+                <div>
+                  <h3 class="cc-display text-[1.55rem] leading-tight">{r.title}</h3>
+                  <p class="mt-2 leading-relaxed">{r.body}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- PILOT -->
+    <section class="cc-cream px-5 pb-24 md:px-8 md:pb-32">
+      <div data-reveal class="cc-pilot relative mx-auto max-w-5xl overflow-hidden">
+        <svg class="cc-cloud" style="right:-4%;top:-14%;width:220px;opacity:.18" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+        <svg class="cc-cloud" style="left:-6%;bottom:-18%;width:260px;opacity:.14" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+        <div class="relative p-8 md:p-12">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="cc-chip cc-chip-yellow"><span class="cc-ph-dot"></span>{SITE.availability}</span>
+            <span class="cc-chip cc-chip-ghost">{SITE.turnaround}</span>
+          </div>
+          <p class="cc-kicker mt-8 !text-white/80">03 · Next step</p>
+          <h2 class="cc-display text-[clamp(2.2rem,4.8vw,3.6rem)] text-white">One story. Three ad hooks. 72 hours.</h2>
+          <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+            {pilotItems.map((item) => (
+              <li class="flex items-start gap-3 font-semibold text-white"><span class="cc-tick" aria-hidden="true">✓</span>{item}</li>
+            ))}
+          </ul>
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a href={mail} class="cc-btn cc-btn-yellow">Start the pilot</a>
+            <a href={askMail} class="cc-btn cc-btn-white">Ask a question</a>
+          </div>
+          <p class="mt-6 text-sm text-white/70">Or email <a href={`mailto:${SITE.email}`} class="font-semibold text-white underline decoration-2 underline-offset-4">{SITE.email}</a></p>
+        </div>
+      </div>
+      <p class="mx-auto mt-8 max-w-3xl text-center text-sm opacity-70">
+        Unofficial spec work by {SITE.name}, an independent 3D director. Not commissioned by or affiliated with Clean Cult; brand names belong to their owners.
+      </p>
     </section>
   </main>
 
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  .cc {
+    /* Palette from the Clean Cult spec reel: swap here */
+    --cc-blue: #1f5fe0;
+    --cc-navy: #13306b;
+    --cc-sky: #bfe4ff;
+    --cc-sky-2: #eaf6ff;
+    --cc-cream: #fffaf0;
+    --cc-pink: #ff7eb6;
+    --cc-pink-soft: #ffe1ee;
+    --cc-yellow: #ffd23f;
+    --cc-yellow-soft: #fff3c4;
+    --cc-mint: #6fdcae;
+    --cc-mint-soft: #dcf7ea;
+    --cc-blue-soft: #dceaff;
+
+    font-family: "Jost", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--cc-navy);
+    background: var(--cc-cream);
+  }
+  .cc :global(.cc-display) { font-family: "Chewy", "Jost", system-ui, sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 1.02; }
+  .cc-kicker { font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--cc-blue); margin-bottom: 0.75rem; }
+
+  /* Sky, rainbow, clouds, bubbles */
+  .cc-sky { background: linear-gradient(180deg, var(--cc-sky) 0%, var(--cc-sky-2) 70%, var(--cc-cream) 100%); }
+  .cc-rainbow { position: absolute; left: 50%; bottom: -2px; width: min(1100px, 140vw); transform: translateX(-50%); opacity: 0.22; pointer-events: none; }
+  .cc :global(.cc-cloud) { position: absolute; fill: #fff; filter: drop-shadow(0 6px 0 rgba(19, 48, 107, 0.08)); pointer-events: none; }
+  .cc :global(.cc-bubble) {
+    position: absolute; border-radius: 999px; pointer-events: none;
+    background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 14%, rgba(255,255,255,.25) 28%, rgba(180,215,255,.18) 62%, rgba(255,126,182,.25) 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.85), inset -3px -4px 8px rgba(177,151,252,.35);
+  }
+  @media (max-width: 767px) { .cc-desk-only { display: none; } }
+  .cc-rainbow-text {
+    background: linear-gradient(90deg, #ff6b8b, #ffa94d, #f5b800, #3fbf6a, #3a96f0, #9b7bf5);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cc h1 { color: var(--cc-navy); text-shadow: 0 3px 0 #fff; }
+  .cc h1 .cc-rainbow-text { text-shadow: none; filter: drop-shadow(0 3px 0 #fff); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cc :global(.cc-float) { animation: cc-bob 6s ease-in-out infinite; }
+    .cc :global(.cc-float-slow) { animation: cc-bob 9s ease-in-out infinite reverse; }
+  }
+  @keyframes cc-bob { 50% { transform: translateY(-10px); } }
+
+  /* Chips & buttons */
+  .cc-chip { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; padding: 0.4rem 0.95rem; font-weight: 600; font-size: 0.85rem; background: #fff; color: var(--cc-navy); box-shadow: 0 2px 0 rgba(19,48,107,.12); }
+  .cc-chip-blue { background: var(--cc-blue); color: #fff; }
+  .cc-chip-yellow { background: var(--cc-yellow); color: var(--cc-navy); }
+  .cc-chip-ghost { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); }
+  .cc-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    border-radius: 999px; padding: 0.95rem 1.7rem; font-weight: 800; font-size: 1rem; letter-spacing: 0.02em;
+    border: 2.5px solid var(--cc-navy); box-shadow: 0 5px 0 var(--cc-navy);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cc-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--cc-navy); }
+  .cc-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--cc-navy); }
+  .cc-btn:focus-visible { outline: 3px solid var(--cc-pink); outline-offset: 3px; }
+  .cc-btn-blue { background: var(--cc-blue); color: #fff; }
+  .cc-btn-yellow { background: var(--cc-yellow); color: var(--cc-navy); }
+  .cc-btn-white { background: #fff; color: var(--cc-navy); }
+
+  .cc-cream { background: var(--cc-cream); }
+
+  /* Player frame (overrides the shared bezel on this page only) */
+  .cc-player :global(.reel > div:first-child) {
+    border: 3px solid var(--cc-navy); border-radius: 2.2rem; background: #fff; padding: 0.55rem;
+    box-shadow: 0 8px 0 var(--cc-navy), 0 22px 40px rgba(31,95,224,.18);
+  }
+  .cc-player :global(.reel > div:first-child > div) { border-radius: 1.75rem; }
+  .cc-player :global(figcaption) { font-family: "Jost", sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--cc-navy); text-align: center; opacity: .75; }
+
+  /* Placeholder in the reel's look */
+  .cc-ph { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #8fd0ff 0%, var(--cc-sky) 45%, var(--cc-sky-2) 100%); color: var(--cc-navy); }
+  .cc-ph-rainbow { position: absolute; left: 50%; top: 24%; width: 150%; transform: translateX(-50%); }
+  .cc-ph-copy { position: absolute; inset-inline: 0; bottom: 0; padding: 1.4rem; text-align: center; background: linear-gradient(0deg, rgba(255,255,255,.92), rgba(255,255,255,0)); padding-top: 4rem; }
+  .cc-ph-pill { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; background: #fff; padding: 0.3rem 0.8rem; font-weight: 800; font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 2px 0 rgba(19,48,107,.15); }
+  .cc :global(.cc-ph-dot) { width: 8px; height: 8px; border-radius: 999px; background: var(--cc-pink); box-shadow: 0 0 0 3px rgba(255,126,182,.3); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cc :global(.cc-ph-dot) { animation: cc-pulse 1.4s ease-in-out infinite; }
+  }
+  @keyframes cc-pulse { 50% { transform: scale(.6); } }
+
+  /* Chapter buttons */
+  .cc-chapter {
+    display: flex; width: 100%; align-items: center; gap: 1.1rem; text-align: left;
+    border-radius: 1.6rem; padding: 1rem 1.1rem; background: #fff; color: var(--cc-navy);
+    border: 2.5px solid var(--cc-navy); box-shadow: 0 5px 0 var(--cc-navy);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease;
+  }
+  .cc-chapter:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--cc-navy); }
+  .cc-chapter:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--cc-navy); }
+  .cc-chapter:focus-visible { outline: 3px solid var(--cc-blue); outline-offset: 3px; }
+  .cc-chapter-time {
+    flex: none; display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 999px;
+    font-family: "Chewy", sans-serif; font-size: 1.45rem; color: var(--cc-navy);
+    border: 2.5px solid var(--cc-navy); background: var(--chip);
+  }
+  .cc-chapter-play { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: var(--cc-sky-2); color: var(--cc-navy); transition: background-color .2s, color .2s; }
+  .cc-chapter:hover .cc-chapter-play { background: var(--cc-blue); color: #fff; }
+  .cc-c-pink { --chip: var(--cc-pink); --soft: var(--cc-pink-soft); }
+  .cc-c-yellow { --chip: var(--cc-yellow); --soft: var(--cc-yellow-soft); }
+  .cc-c-mint { --chip: var(--cc-mint); --soft: var(--cc-mint-soft); }
+  .cc-c-blue { --chip: #7cc0ff; --soft: var(--cc-blue-soft); }
+  /* playing chapter (set by the player as aria-current) */
+  .cc .cc-chapter[aria-current="true"] { background: var(--soft); border-color: var(--cc-navy); }
+  .cc .cc-chapter[aria-current="true"] .cc-chapter-play { background: var(--cc-blue); color: #fff; }
+
+  /* Reasons */
+  .cc-reason { display: flex; gap: 1.2rem; border-radius: 1.8rem; padding: 1.5rem; border: 2.5px solid var(--cc-navy); background: var(--soft); }
+  .cc-reason-n { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: var(--chip); border: 2.5px solid var(--cc-navy); font-size: 1.5rem; }
+  .cc-r-pink { --chip: var(--cc-pink); --soft: var(--cc-pink-soft); }
+  .cc-r-yellow { --chip: var(--cc-yellow); --soft: var(--cc-yellow-soft); }
+  .cc-r-mint { --chip: var(--cc-mint); --soft: var(--cc-mint-soft); }
+
+  /* Pilot card */
+  .cc-pilot { border-radius: 2.4rem; background: radial-gradient(120% 140% at 0% 0%, #3f7bff 0%, var(--cc-blue) 45%, #1747b8 100%); border: 3px solid var(--cc-navy); box-shadow: 0 10px 0 var(--cc-navy); }
+  .cc-tick { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--cc-yellow); color: var(--cc-navy); font-weight: 800; font-size: 0.8rem; margin-top: 1px; }
+</style>

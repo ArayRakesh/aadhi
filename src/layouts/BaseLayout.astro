@@ -46,6 +46,7 @@ const {
         setTimeout(function () { document.documentElement.classList.remove("js-motion"); }, 2500); // safety net
       }
     </script>
+    <slot name="head" />
   </head>
   <body class="min-h-screen bg-canvas text-ink">
     <div class="grain" aria-hidden="true"></div>
