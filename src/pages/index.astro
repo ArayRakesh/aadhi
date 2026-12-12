@@ -1,0 +1,231 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ReelPlayer from "../components/ReelPlayer.astro";
+import fs from "node:fs";
+import path from "node:path";
+import { SITE, VIDEOS } from "../config";
+
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("3D pilot spot")}`;
+
+const allWork = [
+  { id: "encha", v: VIDEOS.encha, accent: "signal" as const,
+    body: "Why ceremonial matcha foams the way it does, taught through the whisk. One clear lesson, one product proof, built to loop." },
+  { id: "cleancult", v: VIDEOS.cleancult, accent: "cobalt" as const,
+    body: "Turning Clean Cult's 90%-less-plastic math into a 3-second visual gag, educational seesaw proof, and a brand-native punchline.", href: "/cleancult" },
+  { id: "hardware", v: VIDEOS.hardware, accent: "signal" as const,
+    body: "An exploded view that explains why the build costs more, then the click that proves it. Product proof a spec sheet can't give." },
+];
+
+// Only show cards whose video file is actually in /public/videos (no empty placeholder boxes).
+// `n` keeps each card's original number (Clean Cult stays "02").
+const hasVideo = (src: string) => fs.existsSync(path.join(process.cwd(), "public", src));
+const work = allWork.map((w, i) => ({ ...w, n: i + 1 })).filter((w) => hasVideo(w.v.src));
+const gridCls =
+  work.length === 1 ? "mx-auto grid max-w-sm gap-10" :
+  work.length === 2 ? "mx-auto grid max-w-3xl gap-10 sm:grid-cols-2 lg:gap-8" :
+  "grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8";
+
+const steps = [
+  { t: "T+00H", title: "Concept & Script", body: "I find the sharpest product angle, write the visual metaphor hook, and lock the educational beat sheet." },
+  { t: "T+24H", title: "Styleframes", body: "Three stills that lock how the story looks: light, palette, type. You approve before any animation starts." },
+  { t: "T+48H", title: "Motion pass", body: "The full story with voiceover timing and captions in place, plus three alternate ad hooks. One round of notes." },
+  { t: "T+72H", title: "Delivery", body: "Flagship story in 9:16 and 4:5, plus three 5-second Meta ad hooks, ready to post and test." },
+];
+
+const marquee = ["Visual metaphors", "Educational storytelling", "Brand-native humor", "Product proof", "Paid-ad hooks", "Built for saves & shares"];
+---
+
+<BaseLayout>
+  <SiteHeader />
+
+  <main>
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 md:grid-cols-[1.25fr_0.75fr] md:px-8 md:pb-28 md:pt-20">
+        <div>
+          <p data-hero class="meta mb-6 inline-flex items-center gap-2 text-muted">
+            <span class="inline-block h-px w-8 bg-ink"></span>{SITE.role}
+          </p>
+          <h1 data-hero class="display text-[clamp(2.7rem,7vw,5.6rem)]">
+            3D brand stories that educate, entertain, and <span class="relative whitespace-nowrap text-signal">sell.<svg class="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 75 1 150 6 T 298 4" stroke="#141413" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>
+          </h1>
+          <p data-hero class="mt-7 max-w-xl text-lg leading-relaxed text-muted">
+            I concept, script, and direct 30–60s 3D Reels for US consumer brands—turning product proof points into shareable social content and high-converting Meta ads in 72 hours.
+          </p>
+          <div data-hero class="mt-9 flex flex-wrap items-center gap-4">
+            <a href={mail} class="btn btn-primary">
+              Book a pilot
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            {work.length > 0 && <a href="#work" class="btn btn-ghost">Watch the work</a>}
+          </div>
+          <dl data-hero class="mt-12 grid max-w-xl grid-cols-3 border-y border-line">
+            <div class="py-4 pr-3">
+              <dt class="meta text-[0.62rem] text-muted">Concept to final cut</dt>
+              <dd class="display mt-1 text-base sm:text-xl">72 hours</dd>
+            </div>
+            <div class="border-x border-line px-4 py-4">
+              <dt class="meta text-[0.62rem] text-muted">Organic Reels &amp; Meta ads</dt>
+              <dd class="display mt-1 text-base sm:text-xl">1 spot + 3 hooks</dd>
+            </div>
+            <div class="py-4 pl-4">
+              <dt class="meta text-[0.62rem] text-muted">Deterministic, brand-safe 3D</dt>
+              <dd class="display mt-1 text-base sm:text-xl">Zero AI slop</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div data-hero class="relative mx-auto w-full max-w-[280px] md:max-w-[330px]">
+          <div class="absolute -left-6 top-10 z-10 hidden -rotate-6 rounded-md border-[1.5px] border-ink bg-cobalt px-3 py-1.5 shadow-[3px_3px_0_#141413] md:block">
+            <span class="meta text-[0.62rem] text-white">{SITE.turnaround}</span>
+          </div>
+          <div class="md:rotate-[1.5deg]">
+            <ReelPlayer id="hero" src={VIDEOS.cleancult.src} poster={VIDEOS.cleancult.poster} title={VIDEOS.cleancult.title} length={VIDEOS.cleancult.length} accent="cobalt" label={`Now playing · ${VIDEOS.cleancult.client} · ${VIDEOS.cleancult.title}`} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="overflow-hidden border-y-[1.5px] border-ink bg-stage py-4 text-canvas" aria-hidden="true">
+      <div class="marquee-track">
+        {[0, 1].map(() => (
+          <div class="flex shrink-0 items-center">
+            {marquee.map((m) => (
+              <span class="display flex items-center gap-8 pr-8 text-2xl md:text-3xl">
+                {m}<span class="h-2.5 w-2.5 rotate-45 bg-lime"></span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- WORK (hidden entirely until at least one reel file exists) -->
+    {work.length > 0 && (
+    <section id="work" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 md:px-8 md:py-32">
+      <div data-reveal class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="meta mb-4 text-signal">01 / Selected work</p>
+          <h2 class="display text-[clamp(2.2rem,5vw,3.8rem)]">Recent reels</h2>
+        </div>
+        <p class="max-w-sm text-muted">Spec pieces made independently to show the range. Not commissioned by the brands shown.</p>
+      </div>
+
+      <div class={gridCls}>
+        {work.map((w) => (
+          <article data-reveal class="flex flex-col">
+            <ReelPlayer id={`work-${w.id}`} src={w.v.src} poster={w.v.poster} title={w.v.title} length={w.v.length} accent={w.accent} />
+            <div class="mt-6 flex items-start justify-between gap-4">
+              <div>
+                <p class="meta text-muted">{String(w.n).padStart(2, "0")} · {w.v.client}</p>
+                <h3 class="display mt-2 text-2xl">{w.href ? <a href={w.href} class="hover:text-cobalt">{w.v.title}</a> : w.v.title}</h3>
+              </div>
+              <span class:list={["meta shrink-0 rounded-full border px-2.5 py-1 text-[0.6rem]", w.accent === "cobalt" ? "border-cobalt text-cobalt" : "border-line text-muted"]}>{w.v.length}</span>
+            </div>
+            <p class="mt-3 leading-relaxed text-muted">{w.body}</p>
+            <p class="meta mt-4 text-[0.62rem] text-muted/80">{w.v.tag}</p>
+            {w.href && <a href={w.href} class="meta mt-3 text-cobalt hover:underline">See the full breakdown →</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+    )}
+
+    <!-- PROCESS -->
+    <section id="process" class="scroll-mt-20 border-t border-line bg-card">
+      <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+        <div data-reveal class="mb-14 max-w-2xl">
+          <p class="meta mb-4 text-signal">02 / Process</p>
+          <h2 class="display text-[clamp(2.2rem,5vw,3.8rem)]">Brief to delivery in three days.</h2>
+          <p class="mt-5 text-lg text-muted">One director, one pipeline, no hand-offs. You see a decision point every 24 hours.</p>
+        </div>
+        <ol class="grid gap-5 md:grid-cols-4">
+          {steps.map((s, i) => (
+            <li data-reveal class="card relative flex flex-col p-6 transition-colors hover:border-ink">
+              <div class="flex items-center justify-between">
+                <span class="meta text-signal">{s.t}</span>
+                <span class="meta text-muted">0{i + 1}</span>
+              </div>
+              <div class="my-6 h-px bg-line"></div>
+              <h3 class="display text-2xl">{s.title}</h3>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-muted">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- PILOT -->
+    <section id="pilot" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 md:px-8 md:py-32">
+      <div data-reveal class="grid overflow-hidden rounded-2xl border-[1.5px] border-ink bg-card shadow-[6px_6px_0_#141413] md:grid-cols-[1.2fr_0.8fr]">
+        <div class="p-8 md:p-12">
+          <p class="meta mb-4 text-signal">03 / Pilot spot</p>
+          <h2 class="display text-[clamp(2rem,4.4vw,3.4rem)]">Start with one product, one spot.</h2>
+          <p class="mt-5 max-w-lg text-muted">A pilot is the easiest way to see if 3D stories lift your feed and your ads before committing to a series.</p>
+          <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">
+            {[
+              "Concept, script & 3D direction included",
+              "1 flagship 30–60s brand story (9:16 + 4:5)",
+              "3 alternate 5-second Meta ad hooks",
+              "Built for organic saves, shares & paid ROAS",
+              "72-hour delivery · 24h legal/copy edits",
+              "Flat $1,000 pilot · No retainer lock-in",
+            ].map((item) => (
+              <li class="flex items-start gap-3 text-[0.95rem]">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-signal"></span>{item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex flex-col justify-between gap-10 bg-stage p-8 text-canvas md:p-12">
+          <div class="space-y-5">
+            <div class="flex items-center gap-2.5">
+              <span class="live-dot"></span>
+              <span class="meta text-canvas">{SITE.availability}</span>
+            </div>
+            <div class="h-px bg-white/15"></div>
+            <p class="meta text-white/60">{SITE.turnaround}</p>
+            <p class="text-white/75">Send a product link. I'll reply with a concept and a script outline.</p>
+            <p class="meta text-[0.62rem] leading-relaxed text-white/50">Once the pilot wins: monthly retainers at $2,000–$3,000/mo for 3–4 stories/month.</p>
+          </div>
+          <a href={mail} class="btn btn-primary w-full justify-center !border-canvas !shadow-[3px_3px_0_#F5F6FA] hover:!shadow-[4px_4px_0_#F5F6FA]">Reserve a pilot slot</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mx-auto max-w-4xl px-5 pb-28 md:px-8">
+      <p data-reveal class="meta mb-8 text-signal">04 / Questions</p>
+      <div class="divide-y divide-line border-y border-line">
+        {[
+          { q: "What do you need from us?", a: "Product photos from a few angles, or CAD/STEP files if you have them. Plus your brand guide and any Reels you like. If you can ship a sample, great, but it's not required." },
+          { q: "Do you film anything?", a: "No. Every frame is built in 3D, which is why lighting, materials and camera moves stay consistent across a whole series." },
+          { q: "Can the spot carry our voiceover or captions?", a: "Yes. Framing leaves room for platform UI and on-screen captions, and timing can be cut to an existing voiceover." },
+        ].map((f) => (
+          <details data-reveal class="group py-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6">
+              <span class="display text-xl md:text-2xl">{f.q}</span>
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] border-ink transition-transform group-open:rotate-45">
+                <svg width="12" height="12" viewBox="0 0 12 12" stroke="#141413" stroke-width="1.8"><path d="M6 1v10M1 6h10"/></svg>
+              </span>
+            </summary>
+            <p class="mt-4 max-w-2xl leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- CLOSING BAND -->
+    <section class="border-t-[1.5px] border-ink bg-signal">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-center md:px-8">
+        <h2 data-reveal class="display max-w-2xl text-[clamp(2rem,4.5vw,3.6rem)] text-white">Ready to make your brand's story impossible to scroll past?</h2>
+        <a data-reveal href={mail} class="btn bg-white text-ink">Email {SITE.name.split(" ")[0]}</a>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

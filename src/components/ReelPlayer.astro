@@ -1,0 +1,225 @@
+---
+/**
+ * ReelPlayer — cinema-framed 9:16 vertical video.
+ *
+ * External seek hook: any element with  data-seek="<player id>"  data-time="<seconds>"
+ * will jump this player to that time and play. Chapter buttons get
+ * aria-current="true" while their section is playing.
+ * JS API: window.ArayReels.get("<id>").seek(seconds)
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+interface Props {
+  id: string;
+  src: string;
+  poster?: string;
+  title: string;
+  label?: string;
+  length?: string;
+  accent?: "signal" | "cobalt";
+  class?: string;
+}
+
+const { id, src, poster = "", title, label = "", length = "", accent = "signal", class: cls = "" } = Astro.props;
+const fileName = src.split("/").pop();
+const exists = fs.existsSync(path.join(process.cwd(), "public", src));
+const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
+---
+
+<figure
+  class:list={["reel group relative w-full", cls]}
+  data-reel={id}
+  data-missing={exists ? undefined : "true"}
+  style={`--reel-accent:${accentHex}`}
+>
+  <!-- Bezel -->
+  <div class="relative rounded-[1.6rem] border-[1.5px] border-ink bg-stage p-2 shadow-[5px_5px_0_#141413]">
+    <div class="relative aspect-[9/16] overflow-hidden rounded-[1.15rem] bg-[#0b0b0a]">
+      {exists && (
+        <video
+          class="reel-video absolute inset-0 h-full w-full object-cover"
+          src={src}
+          poster={poster || undefined}
+          preload="metadata"
+          muted
+          loop
+          playsinline
+          aria-label={title}
+        ></video>
+      )}
+
+      <!-- Placeholder / loading state -->
+      <div class="reel-placeholder absolute inset-0 flex flex-col justify-between p-5 text-white/80" aria-hidden={exists ? "true" : undefined}>
+        <div class="absolute inset-0 opacity-[0.12]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 70%)"></div>
+        <div class="relative flex items-center gap-2">
+          <span class="h-1.5 w-1.5 rounded-full" style="background:var(--reel-accent)"></span>
+          <span class="meta text-[0.62rem] text-white/60">{exists ? "Loading reel" : "Reel pending"}</span>
+        </div>
+        <div class="relative mx-auto grid place-items-center">
+          <div class="reel-cube h-16 w-16 rotate-45 rounded-md border border-white/25"></div>
+          <div class="absolute h-8 w-8 rotate-45 rounded-sm" style="background:var(--reel-accent);opacity:.85"></div>
+        </div>
+        <div class="relative">
+          <p class="display text-lg text-white">{title}</p>
+          {!exists && <p class="meta mt-1 text-[0.6rem] text-white/45">Add /public/videos/{fileName}</p>}
+        </div>
+      </div>
+
+      {exists && (
+        <>
+          <!-- Big play -->
+          <button type="button" class="reel-big absolute inset-0 grid place-items-center bg-black/10 transition-opacity" aria-label={`Play ${title}`}>
+            <span class="grid h-16 w-16 place-items-center rounded-full border-[1.5px] border-ink bg-white shadow-[3px_3px_0_#141413] transition-transform group-hover:-translate-x-px group-hover:-translate-y-px">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="#141413" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
+            </span>
+          </button>
+
+          <!-- Duration pill -->
+          <span class="reel-time meta pointer-events-none absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.62rem] text-white backdrop-blur-[2px]">{length || "--:--"}</span>
+
+          <!-- Controls -->
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-3 pt-10">
+            <div class="reel-progress mb-2.5 h-[3px] w-full cursor-pointer rounded-full bg-white/25" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="reel-bar h-full w-0 rounded-full" style="background:var(--reel-accent)"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="reel-toggle grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-white/10 text-white hover:bg-white/20" aria-label="Play">
+                <svg class="i-play" width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3.5v13l11-6.5z"/></svg>
+                <svg class="i-pause hidden" width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg>
+              </button>
+              <button type="button" class="reel-sound meta flex h-9 items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 text-[0.62rem] text-white hover:bg-white/20" aria-label="Turn sound on" aria-pressed="false">
+                <svg class="i-off" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l4 5m0-5l-4 5"/></svg>
+                <svg class="i-on hidden" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7a4.5 4.5 0 010 6M15.8 5a7.5 7.5 0 010 10"/></svg>
+                <span class="reel-sound-label">Sound off</span>
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+  {label && <figcaption class="meta mt-4 text-muted">{label}</figcaption>}
+</figure>
+
+<style>
+  .reel-cube { animation: spin 9s linear infinite; }
+  @keyframes spin { to { transform: rotate(405deg); } }
+  .reel[data-ready="true"] .reel-placeholder { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  .reel[data-playing="true"] .reel-big { opacity: 0; pointer-events: none; }
+  .reel[data-playing="true"] .i-play, .reel:not([data-playing="true"]) .i-pause { display: none; }
+  .reel[data-playing="true"] .i-pause { display: block; }
+  .reel[data-sound="true"] .i-off { display: none; }
+  .reel[data-sound="true"] .i-on { display: block; }
+  :global([data-seek][aria-current="true"]) { border-color: var(--border-ink); background: #fff; }
+  @media (prefers-reduced-motion: reduce) { .reel-cube { animation: none; } }
+</style>
+
+<script>
+  type Reel = { el: HTMLElement; video: HTMLVideoElement; seek: (t: number) => void; setSound: (on: boolean) => void };
+  const registry = new Map<string, Reel>();
+  (window as any).ArayReels = { get: (id: string) => registry.get(id) };
+
+  const fmt = (s: number) => {
+    if (!isFinite(s)) return "--:--";
+    const m = Math.floor(s / 60);
+    return `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  };
+
+  const showMissing = (el: HTMLElement) => {
+    el.dataset.missing = "true";
+    el.dataset.ready = "false";
+    el.querySelector(".reel-video")?.remove();
+    el.querySelectorAll<HTMLElement>(".reel-big, .reel-time, .reel-progress, .reel-toggle, .reel-sound").forEach((n) => (n.style.display = "none"));
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-reel]").forEach((el) => {
+    const id = el.dataset.reel!;
+    const video = el.querySelector<HTMLVideoElement>(".reel-video");
+    if (!video) return;
+
+    const bar = el.querySelector<HTMLElement>(".reel-bar")!;
+    const progress = el.querySelector<HTMLElement>(".reel-progress")!;
+    const timePill = el.querySelector<HTMLElement>(".reel-time")!;
+    const toggle = el.querySelector<HTMLButtonElement>(".reel-toggle")!;
+    const sound = el.querySelector<HTMLButtonElement>(".reel-sound")!;
+    const soundLabel = el.querySelector<HTMLElement>(".reel-sound-label")!;
+    const seekButtons = () => document.querySelectorAll<HTMLElement>(`[data-seek="${id}"]`);
+
+    const play = () => {
+      document.querySelectorAll<HTMLVideoElement>(".reel-video").forEach((v) => v !== video && !v.paused && v.muted === false && v.pause());
+      video.play().catch(() => {});
+    };
+    const seek = (t: number) => {
+      const go = () => {
+        const max = isFinite(video.duration) && video.duration > 0 ? video.duration - 0.05 : t;
+        video.currentTime = Math.max(0, Math.min(t, max));
+        play();
+      };
+      // iOS ignores currentTime until metadata is loaded
+      if (video.readyState >= 1) go();
+      else { video.addEventListener("loadedmetadata", go, { once: true }); video.load(); play(); }
+    };
+    const setSound = (on: boolean) => {
+      video.muted = !on;
+      el.dataset.sound = String(on);
+      sound.setAttribute("aria-pressed", String(on));
+      sound.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+      soundLabel.textContent = on ? "Sound on" : "Sound off";
+    };
+    registry.set(id, { el, video, seek, setSound });
+
+    video.addEventListener("loadedmetadata", () => { el.dataset.ready = "true"; timePill.textContent = fmt(video.duration); });
+    video.addEventListener("loadeddata", () => (el.dataset.ready = "true"));
+    video.addEventListener("error", () => showMissing(el));
+    video.addEventListener("play", () => { el.dataset.playing = "true"; toggle.setAttribute("aria-label", "Pause"); });
+    video.addEventListener("pause", () => { el.dataset.playing = "false"; toggle.setAttribute("aria-label", "Play"); });
+    video.addEventListener("timeupdate", () => {
+      const pct = video.duration ? (video.currentTime / video.duration) * 100 : 0;
+      bar.style.width = pct + "%";
+      progress.setAttribute("aria-valuenow", String(Math.round(pct)));
+      if (video.duration) timePill.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`;
+      const btns = [...seekButtons()].sort((a, b) => +a.dataset.time! - +b.dataset.time!);
+      let active: HTMLElement | undefined;
+      btns.forEach((b) => { if (video.currentTime >= +b.dataset.time! - 0.1) active = b; });
+      btns.forEach((b) => b.setAttribute("aria-current", String(b === active)));
+    });
+
+    el.querySelector(".reel-big")?.addEventListener("click", play);
+    toggle.addEventListener("click", () => (video.paused ? play() : video.pause()));
+    sound.addEventListener("click", () => {
+      const on = video.muted;
+      setSound(on);
+      if (on && video.paused) play();
+    });
+    const scrub = (clientX: number) => {
+      const r = progress.getBoundingClientRect();
+      if (video.duration) video.currentTime = ((clientX - r.left) / r.width) * video.duration;
+    };
+    progress.addEventListener("click", (e) => scrub(e.clientX));
+    progress.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") video.currentTime += 1;
+      if (e.key === "ArrowLeft") video.currentTime -= 1;
+    });
+
+    // Auto-play muted while on screen, pause when scrolled away (unless sound is on)
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && video.muted) play();
+        else if (!entry.isIntersecting) video.pause();
+      }, { threshold: 0.45 }).observe(el);
+    }
+  });
+
+  // External timestamp buttons
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-seek]");
+    if (!btn) return;
+    const reel = registry.get(btn.dataset.seek!);
+    if (!reel) return;
+    reel.setSound(true); // a tap is a user gesture, so unmuted playback is allowed
+    reel.seek(parseFloat(btn.dataset.time || "0"));
+    if (btn.dataset.scroll !== "false") reel.el.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+</script>

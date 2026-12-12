@@ -1,0 +1,35 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { SITE, VIDEOS } from "../config";
+interface Props { minimal?: boolean }
+const { minimal = false } = Astro.props;
+// The Work section only renders once a reel file exists; keep the nav link in step.
+const hasWork = Object.values(VIDEOS).some((v) => fs.existsSync(path.join(process.cwd(), "public", v.src)));
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-[6px]">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
+    <a href="/" class="flex items-center gap-2.5" aria-label={`${SITE.name}, home`}>
+      <span class="grid h-7 w-7 place-items-center rounded-md border-[1.5px] border-ink bg-signal shadow-[2px_2px_0_#141413]">
+        <span class="h-2.5 w-2.5 rotate-45 bg-white"></span>
+      </span>
+      <span class="display text-[1.15rem] tracking-[-0.03em]">{SITE.name}</span>
+    </a>
+
+    {!minimal && (
+      <nav class="hidden items-center gap-7 text-sm font-medium text-muted md:flex" aria-label="Main">
+        {hasWork && <a href="/#work" class="hover:text-ink">Work</a>}
+        <a href="/#process" class="hover:text-ink">Process</a>
+        <a href="/#pilot" class="hover:text-ink">Pilot</a>
+      </nav>
+    )}
+
+    <div class="flex items-center gap-3">
+      <span class="meta hidden items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-[0.64rem] text-ink sm:inline-flex">
+        <span class="live-dot"></span>{SITE.availability}
+      </span>
+      <a href={`mailto:${SITE.email}`} class="btn btn-primary !px-4 !py-2 text-sm">Book a pilot</a>
+    </div>
+  </div>
+</header>
