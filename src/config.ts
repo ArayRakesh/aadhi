@@ -15,7 +15,7 @@ export const SITE = {
 export const VIDEOS = {
   cleancult: {
     src: "/videos/cleancult-reel.mp4",
-    poster: "", // optional, e.g. "/videos/cleancult-poster.jpg"
+    poster: "/videos/cleancult-poster.jpg",
     title: "Bowling-Pin Proof",
     client: "Clean Cult",
     tag: "Unofficial spec spot",
@@ -41,8 +41,8 @@ export const VIDEOS = {
 
 // Chapter buttons on /cleancult. `t` is seconds into the video.
 export const CLEANCULT_CHAPTERS = [
-  { t: 0, label: "Visual Metaphor Hook", note: "A blue recycling bowling ball smashes 8 pink plastic jugs—earning the scroll-stop in 3 seconds." },
-  { t: 4, label: "Hero Carton + Contrast", note: "Introduces Clean Cult's iconic blue-and-white paper carton cleanly against single-use plastic clutter." },
-  { t: 16, label: "Educational Seesaw Proof", note: "A seesaw weighs the carton against plastic jugs, turning the 90%-less-plastic math into something you can see." },
-  { t: 25, label: "Brand-Native Punchline", note: "A playfully provocative closing line and logo lock-up, in Clean Cult's own voice." },
+  { t: 0, label: "How many get recycled?", note: "Ten pink laundry jugs set up like pins, and a blue recycling bowling ball rolling in. A visual question that earns the scroll-stop." },
+  { t: 4, label: "Only 2. The other 8? Gone.", note: "The strike sends eight jugs to landfill (EPA data on screen). The fix isn't a better blue bin; it's not buying the jug." },
+  { t: 16, label: "Yeah. Like milk.", note: "Clean Cult's carton takes the stage, then a seesaw weighs it against an 80 oz jug: 64 loads, 90% less plastic." },
+  { t: 25, label: "Done! Leave the jug. Join the Cult.", note: "Into the wash, the full scent lineup, and a sign-off in Clean Cult's own playfully provocative voice." },
 ];

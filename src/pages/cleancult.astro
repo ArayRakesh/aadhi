@@ -16,7 +16,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(`Clean Cult × $
 const askMail = `mailto:${SITE.email}?subject=${encodeURIComponent("Clean Cult: quick question")}`;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-const chapterColors = ["pink", "yellow", "mint", "blue"];
+const chapterColors = ["pink", "yellow", "blue", "mint"];
 
 const reasons = [
   { n: "A", color: "pink", title: "A metaphor earns the first 3 seconds", body: "A bowling ball through plastic jugs is a scroll-stop before anyone reads a word. The hook carries the message instead of decorating it." },
@@ -51,10 +51,16 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
     <section class="cc-sky relative overflow-hidden">
       <!-- rainbow + clouds + bubbles -->
       <svg class="cc-rainbow" viewBox="0 0 600 300" aria-hidden="true">
-        {["#ff6b8b", "#ffa94d", "#ffd43b", "#69db7c", "#4dabf7", "#b197fc"].map((c, i) => (
-          <path d={`M${30 + i * 22} 300 A ${270 - i * 22} ${270 - i * 22} 0 0 1 ${570 - i * 22} 300`} stroke={c} stroke-width="22" fill="none" />
+        {[["#f9cf2a", 0], ["#f08a24", 1], ["#3aa0e8", 2]].map(([c, i]) => (
+          <path d={`M${40 + +i * 44} 300 A ${260 - +i * 44} ${260 - +i * 44} 0 0 1 ${560 - +i * 44} 300`} stroke={c as string} stroke-width="44" fill="none" />
+        ))}
+        {[0, 1, 2, 3].map((i) => (
+          <path d={`M${18 + i * 44} 300 A ${282 - i * 44} ${282 - i * 44} 0 0 1 ${582 - i * 44} 300`} stroke="#1b1531" stroke-width="3" fill="none" />
         ))}
       </svg>
+      <!-- floor blobs -->
+      <span class="cc-blob" style="left:-6%;bottom:-30px;width:38%;height:90px" aria-hidden="true"></span>
+      <span class="cc-blob" style="right:-4%;bottom:-24px;width:30%;height:70px" aria-hidden="true"></span>
       <svg class="cc-cloud cc-float cc-desk-only" style="left:-2%;top:16%;width:190px" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
       <svg class="cc-cloud cc-float-slow cc-desk-only" style="right:4%;top:8%;width:150px" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
       <svg class="cc-cloud cc-float" style="right:-3%;bottom:10%;width:230px" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
@@ -73,10 +79,10 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
           </span>
           <span class="cc-chip">Unofficial spec pitch by {SITE.name} · Dec 2026</span>
         </div>
-        <h1 data-hero class="cc-display mx-auto mt-8 max-w-4xl text-[clamp(2.9rem,7.4vw,6rem)]">
-          90% less plastic, told in <span class="cc-rainbow-text">34 seconds</span> people actually watch.
+        <h1 data-hero class="cc-display cc-outline mx-auto mt-8 max-w-4xl text-[clamp(2.7rem,7vw,5.6rem)] uppercase tracking-[0.02em]">
+          <span class="cc-speed">90% less plastic,</span><br /> told in <span class="cc-hl">34 seconds</span> people actually watch.
         </h1>
-        <p data-hero class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed md:text-xl">
+        <p data-hero class="cc-caption mx-auto mt-8 max-w-2xl text-lg leading-relaxed md:text-xl">
           Hi Clean Cult team! Below is an unofficial 34-second 3D spec spot I wrote and directed for you, blending education, product proof and your playfully provocative voice so it lifts your organic feed and converts in paid social.
         </p>
         <div data-hero class="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -162,25 +168,23 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
     <!-- PILOT -->
     <section class="cc-cream px-5 pb-24 md:px-8 md:pb-32">
       <div data-reveal class="cc-pilot relative mx-auto max-w-5xl overflow-hidden">
-        <svg class="cc-cloud" style="right:-4%;top:-14%;width:220px;opacity:.18" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
-        <svg class="cc-cloud" style="left:-6%;bottom:-18%;width:260px;opacity:.14" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
         <div class="relative p-8 md:p-12">
           <div class="flex flex-wrap items-center gap-3">
             <span class="cc-chip cc-chip-yellow"><span class="cc-ph-dot"></span>{SITE.availability}</span>
             <span class="cc-chip cc-chip-ghost">{SITE.turnaround}</span>
           </div>
-          <p class="cc-kicker mt-8 !text-white/80">03 · Next step</p>
-          <h2 class="cc-display text-[clamp(2.2rem,4.8vw,3.6rem)] text-white">One story. Three ad hooks. 72 hours.</h2>
+          <p class="cc-kicker mt-8">03 · Next step</p>
+          <h2 class="cc-display cc-outline text-[clamp(2.2rem,4.8vw,3.6rem)]">One story. Three ad hooks. 72 hours.</h2>
           <ul class="mt-7 grid gap-3 sm:grid-cols-2">
             {pilotItems.map((item) => (
-              <li class="flex items-start gap-3 font-semibold text-white"><span class="cc-tick" aria-hidden="true">✓</span>{item}</li>
+              <li class="flex items-start gap-3 font-semibold text-[var(--cc-navy)]"><span class="cc-tick" aria-hidden="true">✓</span>{item}</li>
             ))}
           </ul>
           <div class="mt-10 flex flex-wrap items-center gap-4">
             <a href={mail} class="cc-btn cc-btn-yellow">Start the pilot</a>
             <a href={askMail} class="cc-btn cc-btn-white">Ask a question</a>
           </div>
-          <p class="mt-6 text-sm text-white/70">Or email <a href={`mailto:${SITE.email}`} class="font-semibold text-white underline decoration-2 underline-offset-4">{SITE.email}</a></p>
+          <p class="mt-6 text-sm opacity-80">Or email <a href={`mailto:${SITE.email}`} class="font-semibold underline decoration-2 underline-offset-4">{SITE.email}</a></p>
         </div>
       </div>
       <p class="mx-auto mt-8 max-w-3xl text-center text-sm opacity-70">
@@ -195,18 +199,22 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
 <style>
   .cc {
     /* Palette from the Clean Cult spec reel: swap here */
-    --cc-blue: #1f5fe0;
-    --cc-navy: #13306b;
-    --cc-sky: #bfe4ff;
-    --cc-sky-2: #eaf6ff;
-    --cc-cream: #fffaf0;
-    --cc-pink: #ff7eb6;
-    --cc-pink-soft: #ffe1ee;
-    --cc-yellow: #ffd23f;
-    --cc-yellow-soft: #fff3c4;
-    --cc-mint: #6fdcae;
-    --cc-mint-soft: #dcf7ea;
-    --cc-blue-soft: #dceaff;
+    /* sampled from the reel */
+    --cc-blue: #1f6fd6;      /* recycling ball / bin */
+    --cc-navy: #1b1531;      /* outline ink */
+    --cc-sky: #65c5e7;       /* sky backdrop */
+    --cc-sky-2: #a9e0f3;
+    --cc-cream: #fbf4e2;     /* stage floor */
+    --cc-pink: #f2386f;      /* the jugs */
+    --cc-pink-soft: #ffd9e5;
+    --cc-yellow: #f9cf2a;    /* rainbow + headline fill */
+    --cc-yellow-soft: #fdf2b8;
+    --cc-orange: #f08a24;
+    --cc-mint: #86deb4;      /* "Done!" backdrop */
+    --cc-mint-soft: #d9f5e8;
+    --cc-lilac: #c48fd9;     /* blue-bin backdrop */
+    --cc-blob: #b9a2f2;      /* floor blobs */
+    --cc-blue-soft: #d6effa;
 
     font-family: "Jost", ui-sans-serif, system-ui, sans-serif;
     font-weight: 400;
@@ -214,12 +222,21 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
     background: var(--cc-cream);
   }
   .cc :global(.cc-display) { font-family: "Chewy", "Jost", system-ui, sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 1.02; }
-  .cc-kicker { font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--cc-blue); margin-bottom: 0.75rem; }
+  .cc-kicker {
+    display: inline-block; font-family: "Chewy", sans-serif; font-size: 1.05rem; letter-spacing: 0.02em;
+    color: var(--cc-navy); background: var(--cc-blue-soft); border: 2.5px solid var(--cc-navy);
+    border-radius: 0.7rem; padding: 0.2rem 0.75rem; margin-bottom: 0.9rem; transform: rotate(-2deg);
+  }
+  .cc-caption {
+    background: rgba(255,255,255,.92); border: 2.5px solid var(--cc-navy); border-radius: 1.2rem;
+    padding: 1rem 1.4rem; box-shadow: 0 5px 0 var(--cc-navy); position: relative; z-index: 2;
+  }
 
   /* Sky, rainbow, clouds, bubbles */
-  .cc-sky { background: linear-gradient(180deg, var(--cc-sky) 0%, var(--cc-sky-2) 70%, var(--cc-cream) 100%); }
-  .cc-rainbow { position: absolute; left: 50%; bottom: -2px; width: min(1100px, 140vw); transform: translateX(-50%); opacity: 0.22; pointer-events: none; }
-  .cc :global(.cc-cloud) { position: absolute; fill: #fff; filter: drop-shadow(0 6px 0 rgba(19, 48, 107, 0.08)); pointer-events: none; }
+  .cc-sky { background: linear-gradient(180deg, var(--cc-sky) 0%, var(--cc-sky) 55%, var(--cc-sky-2) 85%, var(--cc-cream) 100%); }
+  .cc-rainbow { position: absolute; left: 50%; bottom: 40px; width: min(1100px, 150vw); transform: translateX(-50%); pointer-events: none; }
+  .cc-blob { position: absolute; z-index: 1; border-radius: 50%; background: var(--cc-blob); opacity: .55; pointer-events: none; }
+  .cc :global(.cc-cloud) { position: absolute; fill: #fff; stroke: var(--cc-navy); stroke-width: 2.5; stroke-linejoin: round; overflow: visible; pointer-events: none; }
   .cc :global(.cc-bubble) {
     position: absolute; border-radius: 999px; pointer-events: none;
     background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 14%, rgba(255,255,255,.25) 28%, rgba(180,215,255,.18) 62%, rgba(255,126,182,.25) 100%);
@@ -230,8 +247,23 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
     background: linear-gradient(90deg, #ff6b8b, #ffa94d, #f5b800, #3fbf6a, #3a96f0, #9b7bf5);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .cc h1 { color: var(--cc-navy); text-shadow: 0 3px 0 #fff; }
-  .cc h1 .cc-rainbow-text { text-shadow: none; filter: drop-shadow(0 3px 0 #fff); }
+  .cc :global(.cc-outline) {
+    color: #fff; -webkit-text-stroke: 0.14em var(--cc-navy); paint-order: stroke fill;
+    text-shadow: 0 0.09em 0 var(--cc-navy);
+  }
+  .cc h1 .cc-hl { color: var(--cc-yellow); }
+  .cc-speed { position: relative; display: inline-block; }
+  .cc-speed::before, .cc-speed::after {
+    content: ""; position: absolute; top: 50%; width: 0.5em; height: 0.75em; transform: translateY(-50%);
+    background:
+      linear-gradient(var(--cc-navy), var(--cc-navy)) 0 0 / 100% 0.09em no-repeat,
+      linear-gradient(var(--cc-navy), var(--cc-navy)) 0 50% / 100% 0.09em no-repeat,
+      linear-gradient(var(--cc-navy), var(--cc-navy)) 0 100% / 100% 0.09em no-repeat;
+    border-radius: 2px;
+  }
+  .cc-speed::before { left: -0.75em; transform: translateY(-50%) skewY(-18deg); }
+  .cc-speed::after { right: -0.75em; transform: translateY(-50%) skewY(18deg); }
+  @media (max-width: 767px) { .cc-speed::before, .cc-speed::after { display: none; } }
 
   @media (prefers-reduced-motion: no-preference) {
     .cc :global(.cc-float) { animation: cc-bob 6s ease-in-out infinite; }
@@ -240,10 +272,10 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
   @keyframes cc-bob { 50% { transform: translateY(-10px); } }
 
   /* Chips & buttons */
-  .cc-chip { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; padding: 0.4rem 0.95rem; font-weight: 600; font-size: 0.85rem; background: #fff; color: var(--cc-navy); box-shadow: 0 2px 0 rgba(19,48,107,.12); }
+  .cc-chip { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; padding: 0.4rem 0.95rem; font-weight: 600; font-size: 0.85rem; background: #fff; color: var(--cc-navy); border: 2px solid var(--cc-navy); }
   .cc-chip-blue { background: var(--cc-blue); color: #fff; }
   .cc-chip-yellow { background: var(--cc-yellow); color: var(--cc-navy); }
-  .cc-chip-ghost { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); }
+  .cc-chip-ghost { background: rgba(255,255,255,.55); color: var(--cc-navy); box-shadow: inset 0 0 0 2px var(--cc-navy); }
   .cc-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
     border-radius: 999px; padding: 0.95rem 1.7rem; font-weight: 800; font-size: 1rem; letter-spacing: 0.02em;
@@ -298,7 +330,7 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
   .cc-c-pink { --chip: var(--cc-pink); --soft: var(--cc-pink-soft); }
   .cc-c-yellow { --chip: var(--cc-yellow); --soft: var(--cc-yellow-soft); }
   .cc-c-mint { --chip: var(--cc-mint); --soft: var(--cc-mint-soft); }
-  .cc-c-blue { --chip: #7cc0ff; --soft: var(--cc-blue-soft); }
+  .cc-c-blue { --chip: var(--cc-sky); --soft: var(--cc-blue-soft); }
   /* playing chapter (set by the player as aria-current) */
   .cc .cc-chapter[aria-current="true"] { background: var(--soft); border-color: var(--cc-navy); }
   .cc .cc-chapter[aria-current="true"] .cc-chapter-play { background: var(--cc-blue); color: #fff; }
@@ -309,8 +341,10 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
   .cc-r-pink { --chip: var(--cc-pink); --soft: var(--cc-pink-soft); }
   .cc-r-yellow { --chip: var(--cc-yellow); --soft: var(--cc-yellow-soft); }
   .cc-r-mint { --chip: var(--cc-mint); --soft: var(--cc-mint-soft); }
+  .cc-chapter-time { color: var(--cc-navy); }
+  .cc-c-pink .cc-chapter-time { color: #fff; -webkit-text-stroke: 0.12em var(--cc-navy); paint-order: stroke fill; }
 
   /* Pilot card */
-  .cc-pilot { border-radius: 2.4rem; background: radial-gradient(120% 140% at 0% 0%, #3f7bff 0%, var(--cc-blue) 45%, #1747b8 100%); border: 3px solid var(--cc-navy); box-shadow: 0 10px 0 var(--cc-navy); }
+  .cc-pilot { border-radius: 2.4rem; background: radial-gradient(120% 140% at 0% 0%, #d7aee6 0%, var(--cc-lilac) 50%, #a974c4 100%); border: 3px solid var(--cc-navy); box-shadow: 0 10px 0 var(--cc-navy); }
   .cc-tick { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--cc-yellow); color: var(--cc-navy); font-weight: 800; font-size: 0.8rem; margin-top: 1px; }
 </style>

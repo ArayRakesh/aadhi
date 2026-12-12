@@ -32,6 +32,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
   class:list={["reel group relative w-full", cls]}
   data-reel={id}
   data-missing={exists ? undefined : "true"}
+  data-poster={exists && poster ? "true" : undefined}
   style={`--reel-accent:${accentHex}`}
 >
   <!-- Bezel -->
@@ -112,6 +113,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
 <style>
   .reel-cube { animation: spin 9s linear infinite; }
   @keyframes spin { to { transform: rotate(405deg); } }
+  .reel[data-poster="true"] .reel-placeholder { display: none; } /* a real poster frame beats the loading card */
   .reel[data-ready="true"] .reel-placeholder { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
   .reel[data-playing="true"] .reel-big { opacity: 0; pointer-events: none; }
   .reel[data-playing="true"] .i-play, .reel:not([data-playing="true"]) .i-pause { display: none; }
