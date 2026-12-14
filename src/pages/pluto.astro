@@ -1,0 +1,147 @@
+---
+/**
+ * /pluto: private spec pitch for Pluto Pillow, laid out to match the outreach email:
+ * press + HSA/FSA opener, the animated "how it works" reel, where it runs,
+ * final version by Wed Dec 16 (+ POD and PUFF), signed Aray Rakesh.
+ * Styled after plutopillow.com (see src/styles/pluto.css). noindex; not linked from home.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ReelPlayer from "../components/ReelPlayer.astro";
+import { SITE, VIDEOS } from "../config";
+import "../styles/pluto.css";
+
+const v = VIDEOS.pluto;
+const reply = `mailto:${SITE.email}?subject=${encodeURIComponent("Re: Pluto Pillow video")}`;
+const askMail = `mailto:${SITE.email}?subject=${encodeURIComponent("Pluto Pillow video: quick question")}`;
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+// On the reel's scene cuts
+const moments = [
+  { t: 0, label: "Your brain drains at night" },
+  { t: 5, label: "The glymphatic system" },
+  { t: 18, label: "The wash runs best on your side" },
+  { t: 25, label: "Too flat or too tall" },
+  { t: 32, label: "Pluto Pillow fixes that" },
+  { t: 38, label: "35+ custom variations" },
+  { t: 43, label: "Built for how you sleep" },
+];
+
+const uses = [
+  { n: "01", bg: "var(--pl-sky)", title: "Organic Instagram", body: "A sleep-science story people watch to the end, then send to the friend who never sleeps well." },
+  { n: "02", bg: "var(--pl-yellow)", title: "Your end-of-year FSA push", body: "Ready right away to run next to your HSA/FSA-eligible message while shoppers look for ways to use their balance." },
+  { n: "03", bg: "#ffd9d6", title: "January ads", body: "New year, better sleep: the same cut runs as paid social in January, no new production needed." },
+];
+---
+
+<BaseLayout
+  title={`For Pluto Pillow · ${SITE.name}`}
+  description={`A private spec video for Pluto Pillow from ${SITE.name}.`}
+  noIndex={true}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" />
+    <link rel="preload" as="image" href={v.poster} />
+  </Fragment>
+
+  <SiteHeader minimal />
+
+  <main class="pl">
+    <!-- OPENING + VIDEO -->
+    <section class="mx-auto grid max-w-6xl gap-x-16 gap-y-8 px-5 pb-16 pt-8 md:grid-cols-[1.05fr_0.95fr] md:grid-rows-[auto_auto_1fr] md:gap-y-0 md:px-8 md:pb-24 md:pt-16">
+      <!-- A: opener -->
+      <div data-hero class="md:col-start-1 md:row-start-1">
+        <span class="pl-chip pl-mono !text-[0.68rem]">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+          Private · For the Pluto Pillow team
+        </span>
+        <p class="pl-mono pl-press mt-6 text-[var(--pl-muted)]">
+          <span>Fresh off Shop TODAY</span><span class="pl-press-dot"></span><span>CNN Underscored</span><span class="pl-press-dot"></span><span>HSA/FSA eligible</span>
+        </p>
+        <h1 class="pl-display mt-4 text-[clamp(2.4rem,5.6vw,4.6rem)]">
+          Every pillow looks the same. <span class="pl-serif text-[1.08em]">Until you see how yours is built.</span>
+        </h1>
+      </div>
+
+      <!-- B: the video (right column on a laptop, straight after the opener on a phone) -->
+      <div data-hero class="relative md:col-start-2 md:row-span-3 md:row-start-1 md:self-start">
+        <div class="pl-glow" aria-hidden="true"></div>
+        <div class="pl-player relative mx-auto w-full max-w-[380px]">
+          <ReelPlayer id="pluto" src={v.src} poster={v.poster} title={`${v.client}: ${v.title}`} length={v.length} accent="cobalt" preload="auto" />
+        </div>
+        <p class="pl-mono mt-5 text-center !text-[0.7rem] text-[var(--pl-muted)]">{v.title} · {v.length} · Unofficial spec</p>
+      </div>
+
+      <!-- A2: the email's opener (under the video on a phone, under the headline on a laptop) -->
+      <div data-hero class="md:col-start-1 md:row-start-2 md:pt-5">
+        <p class="max-w-xl text-[1.02rem] leading-relaxed text-[var(--pl-ink-2)] md:text-lg">
+          Congrats on the Shop TODAY and CNN Underscored features, and the HSA/FSA banner on your site. Most people think every pillow is the same until they see how Pluto's 35+ custom builds match their sleep style and body stats, so I made a 47-second animated video that shows exactly that.
+        </p>
+      </div>
+
+      <!-- C: tap-to-jump -->
+      <div data-hero class="md:col-start-1 md:row-start-3 md:pt-8">
+        <p class="pl-mono text-[var(--pl-muted)]">Tap a moment to jump to it</p>
+        <ol class="mt-2 border-t border-[rgba(16,21,21,.14)]">
+          {moments.map((m) => (
+            <li>
+              <button type="button" data-seek="pluto" data-time={m.t} class="pl-moment">
+                <span class="pl-moment-t pl-mono !text-[0.72rem]">{fmt(m.t)}</span>
+                <span class="font-medium">{m.label}</span>
+                <svg class="pl-moment-play" width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- WHERE IT RUNS -->
+    <section class="border-t-[1.5px] border-[var(--pl-ink)] bg-white">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+        <div data-reveal class="max-w-2xl">
+          <p class="pl-mono text-[var(--pl-muted)]">Where it runs</p>
+          <h2 class="pl-display mt-3 text-[clamp(2rem,4.4vw,3.4rem)]">One video, <span class="pl-serif text-[1.08em]">working right away.</span></h2>
+        </div>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          {uses.map((u) => (
+            <article data-reveal class="pl-card flex flex-col gap-4" style={`background:${u.bg}`}>
+              <span class="pl-card-num pl-mono !text-[0.7rem] bg-white">{u.n}</span>
+              <h3 class="pl-display text-[1.6rem] leading-tight">{u.title}</h3>
+              <p class="leading-relaxed text-[var(--pl-ink-2)]">{u.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT + SIGN-OFF -->
+    <section class="px-5 py-16 md:px-8 md:py-24">
+      <div data-reveal class="pl-next mx-auto max-w-6xl p-8 md:p-14">
+        <p class="pl-mono text-[var(--pl-aqua)]">What's next</p>
+        <h2 class="pl-display mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Final version by <span class="pl-serif text-[1.08em] text-[var(--pl-yellow)]">Wednesday, Dec 16.</span></h2>
+        <ul class="mt-8 grid gap-4 md:grid-cols-3">
+          {["Any copy or product changes, folded in.", "Final files for Instagram, the FSA push and January ads.", "More videos for the POD and PUFF."].map((item) => (
+            <li class="flex items-start gap-3 text-[1.02rem] text-white/90"><span class="pl-tick" aria-hidden="true">✓</span>{item}</li>
+          ))}
+        </ul>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href={reply} class="pl-btn pl-btn-yellow">Reply with notes</a>
+          <a href={askMail} class="pl-btn pl-btn-white">Ask a question</a>
+        </div>
+        <p class="mt-6 text-sm text-white/70">Or email <a href={`mailto:${SITE.email}`} class="font-medium text-white underline decoration-1 underline-offset-4">{SITE.email}</a></p>
+      </div>
+
+      <div data-reveal class="mx-auto mt-14 max-w-6xl text-center">
+        <p class="pl-serif text-[clamp(2.2rem,5vw,3.4rem)] leading-none">Thanks,<br />{SITE.name}</p>
+        <p class="pl-mono mt-4 text-[var(--pl-muted)]">{SITE.role}</p>
+      </div>
+      <p class="mx-auto mt-12 max-w-3xl text-center text-sm text-[var(--pl-muted)]">
+        Unofficial spec work by {SITE.name}. Not commissioned by or affiliated with Pluto Pillow; brand names belong to their owners.
+      </p>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

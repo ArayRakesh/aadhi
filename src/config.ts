@@ -29,6 +29,14 @@ export const VIDEOS = {
     tag: "Unofficial spec spot",
     length: "1:24",
   },
+  pluto: {
+    src: "/videos/pluto-pillow-reel.mp4",
+    poster: "/videos/pluto-pillow-poster.jpg",
+    title: "How the Pluto Pillow works",
+    client: "Pluto Pillow",
+    tag: "Unofficial spec spot",
+    length: "0:47",
+  },
   encha: {
     src: "/videos/encha-reel.mp4",
     poster: "",
