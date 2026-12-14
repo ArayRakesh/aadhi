@@ -1,0 +1,20 @@
+---
+// /cleancult-castile: private spec pitch for Clean Cult (Pure Castile Soap reel). Layout and styles: CleanCultPitch.
+import CleanCultPitch from "../components/CleanCultPitch.astro";
+import { VIDEOS, CASTILE_CHAPTERS } from "../config";
+---
+
+<CleanCultPitch
+  id="castile"
+  video={VIDEOS.castile}
+  chapters={CASTILE_CHAPTERS}
+  pageTitle="For Clean Cult · Castile · Aray Rakesh"
+  mailSubject="Clean Cult Castile × Aray Rakesh: pilot"
+  headline={{ lead: "Pure castile soap,", pre: "in a", hl: "carton", post: "people actually remember." }}
+  intro="Hi Clean Cult team! Here's a second unofficial 3D spec spot, 84 seconds on Pure Castile Soap: from the slippery-bottle problem to your milk-line factory story, built to teach, to sell, and to get sent to the 12-bottle friend."
+  reasons={[
+    { n: "A", color: "pink", title: "The problem is the hook", body: "Everyone has fought a slippery bottle and guessed at a mop bucket. Opening on that small, familiar frustration earns the next 80 seconds." },
+    { n: "B", color: "yellow", title: "Numbers people can picture", body: "8–14% soap, 1 carton = 32 spray bottles, 26× more per truck. Each stat gets its own object on screen, so it lands as a picture, not a footnote." },
+    { n: "C", color: "mint", title: "Your factory story, made fun", body: "Built for milk, gravity fill, high-pH seals, 16 patents: the engineering behind the carton becomes a satisfying mini-sequence instead of a press release." },
+  ]}
+/>

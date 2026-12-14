@@ -21,6 +21,14 @@ export const VIDEOS = {
     tag: "Unofficial spec spot",
     length: "0:34",
   },
+  castile: {
+    src: "/videos/cleancult-castile-reel.mp4",
+    poster: "/videos/cleancult-castile-poster.jpg",
+    title: "Castile in a Carton",
+    client: "Clean Cult",
+    tag: "Unofficial spec spot",
+    length: "1:24",
+  },
   encha: {
     src: "/videos/encha-reel.mp4",
     poster: "",
@@ -45,4 +53,15 @@ export const CLEANCULT_CHAPTERS = [
   { t: 4, label: "Only 2. The other 8? Gone.", note: "The strike sends eight jugs to landfill (EPA data on screen). The fix isn't a better blue bin; it's not buying the jug." },
   { t: 16, label: "Yeah. Like milk.", note: "Clean Cult's carton takes the stage, then a seesaw weighs it against an 80 oz jug: 64 loads, 90% less plastic." },
   { t: 25, label: "Done! Leave the jug. Join the Cult.", note: "Into the wash, the full scent lineup, and a sign-off in Clean Cult's own playfully provocative voice." },
+];
+
+// Chapter buttons on /cleancult-castile. `t` is seconds into the video.
+export const CASTILE_CHAPTERS = [
+  { t: 0, label: "Slippery plastic bottle.", note: "The everyday problem: a bottle that slides out of your hand, and zero clue how much goes in the mop bucket." },
+  { t: 10, label: "Pure castile soap. In a carton.", note: "The carton takes the rainbow stage. Yeah. Like milk." },
+  { t: 17, label: "Most hand soaps: 8–14% soap.", note: "The formula proof: concentrated soap made from coconut and olive oil, plus aloe and vitamin E." },
+  { t: 28, label: "1 carton = 32 spray bottles.", note: "One carton, many jobs: about 50¢ a bottle, 21 loads of laundry, one very muddy dog. And don't mix it with vinegar." },
+  { t: 43, label: "Built for milk.", note: "The factory story: a rebuilt milk line, gravity fill, nozzles that don't clog, seals made for high pH, 16 patents later." },
+  { t: 62, label: "26× more per truck.", note: "90% less plastic, more soap per shipment, then on shelf at Sprouts and Amazon for $14.99." },
+  { t: 72, label: "Some cults are toxic. Not us.", note: "The punchline and sign-off: send this to the 12-bottle friend, and start with fresh peppermint." },
 ];
