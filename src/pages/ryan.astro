@@ -1,0 +1,191 @@
+---
+/**
+ * /ryan: private page for Clean Cult's CEO, laid out to match the outreach email:
+ * 1) Pure Castile Soap reel (the carton-line rebuild story), 2) the 34-second laundry
+ * detergent reel, then where they run and the Wednesday Dec 16 finals offer.
+ * noindex + X-Robots-Tag; not linked from the home page.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ReelPlayer from "../components/ReelPlayer.astro";
+import { SITE, VIDEOS } from "../config";
+import "../styles/cleancult.css";
+
+const reply = `mailto:${SITE.email}?subject=${encodeURIComponent("Re: Clean Cult reels")}`;
+const askMail = `mailto:${SITE.email}?subject=${encodeURIComponent("Clean Cult reels: quick question")}`;
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+const reels = [
+  {
+    id: "ryan-castile", n: "01", v: VIDEOS.castile, name: "Pure Castile Soap", color: "yellow",
+    kicker: "The carton-line rebuild",
+    body: "How a milk-carton line was rebuilt for soap: standard fillers made two feet of foam, and the high pH ate through normal seals. Sixteen patents later, it's on the shelf.",
+    moments: [
+      { t: 0, label: "Slippery bottle" },
+      { t: 10, label: "In a carton" },
+      { t: 43, label: "Built for milk" },
+      { t: 46, label: "Two feet of foam" },
+      { t: 56, label: "Seals for high pH" },
+      { t: 64, label: "Sprouts & Amazon" },
+    ],
+    autoplay: "always" as const, preload: "auto" as const,
+  },
+  {
+    id: "ryan-laundry", n: "02", v: VIDEOS.cleancult, name: "Laundry Detergent", color: "pink",
+    kicker: "34 seconds · 64-load carton",
+    body: "A blue recycling bowling ball, eight jugs that never make it back, then the 64-load carton with 90% less plastic. Built to stop the scroll in the first three seconds.",
+    moments: [
+      { t: 0, label: "How many get recycled?" },
+      { t: 4, label: "8 out of 10, gone" },
+      { t: 16, label: "Yeah. Like milk." },
+      { t: 19, label: "80 oz vs 64 loads" },
+      { t: 24, label: "90% less plastic" },
+    ],
+    autoplay: "narrow" as const, preload: "metadata" as const,
+  },
+];
+
+const uses = [
+  { color: "pink", title: "Organic Instagram Reels", body: "Vertical 9:16 stories with a hook in the first seconds, made to be watched through, saved and sent." },
+  { color: "yellow", title: "Paid ads, right away", body: "The same cuts run as paid social as they are, no new production needed to start testing." },
+  { color: "mint", title: "Amazon", body: "Product proof that works as listing video next to the carton itself." },
+];
+
+const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 0 0 1 22 14 15 15 0 0 1-1 30z";
+---
+
+<BaseLayout
+  title={`For Ryan · Clean Cult · ${SITE.name}`}
+  description={`Two private Clean Cult spec reels from ${SITE.name}.`}
+  noIndex={true}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Jost:wght@400;600;800&display=swap" />
+    <link rel="preload" as="image" href={VIDEOS.castile.poster} />
+  </Fragment>
+
+  <SiteHeader minimal />
+
+  <main class="cc">
+    <!-- GREETING (kept short so the reels are close to the top on a phone) -->
+    <section class="cc-sky relative overflow-hidden">
+      <svg class="cc-cloud cc-float cc-desk-only" style="left:-2%;top:22%;width:180px" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+      <svg class="cc-cloud cc-float-slow cc-desk-only" style="right:3%;top:12%;width:150px" viewBox="0 0 125 64" aria-hidden="true"><path d={cloud} /></svg>
+      {[{ l: "9%", t: "70%", s: 30 }, { l: "86%", t: "62%", s: 24 }, { l: "52%", t: "8%", s: 14 }].map((b, i) => (
+        <span class:list={["cc-bubble", i % 2 ? "cc-float-slow" : "cc-float"]} style={`left:${b.l};top:${b.t};width:${b.s}px;height:${b.s}px`} aria-hidden="true"></span>
+      ))}
+
+      <div class="relative mx-auto max-w-5xl px-5 pb-12 pt-6 text-center md:px-8 md:pb-14 md:pt-9">
+        <div data-hero class="flex justify-center">
+          <span class="cc-chip">
+            <svg width="11" height="11" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+            Private · For Ryan at Clean Cult<span class="hidden sm:inline">&nbsp;· from {SITE.name}</span>
+          </span>
+        </div>
+        <h1 data-hero class="cc-display cc-outline mx-auto mt-5 max-w-4xl text-[clamp(2rem,5vw,3.6rem)] uppercase tracking-[0.02em]">
+          <span class="cc-speed">Hi Ryan!</span><br /> Two <span class="cc-hl">carton</span> stories, ready to post.
+        </h1>
+        <p data-hero class="cc-caption ryan-note mx-auto mt-5 max-w-2xl text-[0.95rem] leading-snug md:text-base">
+          The two spec reels from my email, in the same order. Tap any moment to jump to it.
+        </p>
+      </div>
+
+      <svg class="absolute inset-x-0 bottom-0 h-8 w-full md:h-12" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30 Q 120 0 240 30 T 480 30 T 720 30 T 960 30 T 1200 30 T 1440 30 V60 H0z" fill="var(--cc-cream)" />
+      </svg>
+    </section>
+
+    <!-- THE TWO REELS: side by side on a laptop, one after the other on a phone -->
+    <section id="reels" class="cc-cream scroll-mt-20">
+      <div class="mx-auto grid max-w-6xl gap-16 px-5 pb-14 pt-6 md:grid-cols-2 md:gap-12 md:px-8 md:pb-20 md:pt-8">
+        {reels.map((r) => (
+          <article data-hero class="flex flex-col items-center">
+            <div class="mb-4 flex w-full max-w-[360px] items-center gap-3">
+              <span class:list={["ryan-num cc-display", `cc-r-${r.color}`]}>{r.n}</span>
+              <div class="min-w-0 text-left">
+                <h2 class="cc-display text-[1.9rem] leading-none">{r.name}</h2>
+                <p class="mt-1 text-sm font-semibold opacity-75">{r.kicker} · {r.v.length}</p>
+              </div>
+            </div>
+            <div class="cc-player w-full max-w-[360px]">
+              <ReelPlayer id={r.id} src={r.v.src} poster={r.v.poster} title={`${r.v.client}: ${r.name}`} length={r.v.length} accent="cobalt" autoplay={r.autoplay} preload={r.preload} />
+            </div>
+            <p class="mt-7 w-full max-w-[360px] text-left leading-relaxed">{r.body}</p>
+            <div class="mt-5 flex w-full max-w-[360px] flex-wrap gap-2" role="group" aria-label={`Jump to a moment in ${r.name}`}>
+              {r.moments.map((m) => (
+                <button type="button" data-seek={r.id} data-time={m.t} class="ryan-moment">
+                  <span class="ryan-moment-t">{fmt(m.t)}</span>{m.label}
+                </button>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- WHERE THEY RUN -->
+    <section class="cc-cream px-5 pb-16 md:px-8 md:pb-20">
+      <div class="mx-auto max-w-5xl">
+        <div data-reveal class="text-center">
+          <p class="cc-kicker">Where they run</p>
+          <h2 class="cc-display text-[clamp(2rem,4.4vw,3.2rem)]">One set of files, three places to post.</h2>
+        </div>
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          {uses.map((u) => (
+            <article data-reveal class:list={["cc-reason flex-col !gap-2", `cc-r-${u.color}`]}>
+              <h3 class="cc-display text-[1.5rem] leading-tight">{u.title}</h3>
+              <p class="leading-relaxed">{u.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT STEP -->
+    <section class="cc-cream px-5 pb-24 md:px-8 md:pb-28">
+      <div data-reveal class="cc-pilot relative mx-auto max-w-5xl overflow-hidden">
+        <div class="relative p-8 md:p-12">
+          <p class="cc-kicker">What's next</p>
+          <h2 class="cc-display cc-outline text-[clamp(2rem,4.6vw,3.4rem)]">Final versions by Wednesday, Dec 16.</h2>
+          <ul class="mt-7 grid gap-3 sm:grid-cols-3">
+            {["Copy or legal changes? Send them and I'll fold them in.", "Finals cut for Instagram, paid ads and Amazon.", "More spots across your other cartons."].map((item) => (
+              <li class="flex items-start gap-3 font-semibold text-[var(--cc-navy)]"><span class="cc-tick" aria-hidden="true">✓</span>{item}</li>
+            ))}
+          </ul>
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a href={reply} class="cc-btn cc-btn-yellow">Reply with notes</a>
+            <a href={askMail} class="cc-btn cc-btn-white">Ask a question</a>
+          </div>
+          <p class="mt-6 text-sm opacity-80">Or email <a href={`mailto:${SITE.email}`} class="font-semibold underline decoration-2 underline-offset-4">{SITE.email}</a></p>
+        </div>
+      </div>
+      <p class="mx-auto mt-8 max-w-3xl text-center text-sm opacity-70">
+        Unofficial spec work by {SITE.name}, an independent 3D director. Not commissioned by or affiliated with Clean Cult; brand names belong to their owners.
+      </p>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .ryan-note { padding: 0.6rem 1.1rem; }
+  .ryan-num {
+    flex: none; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 999px;
+    background: var(--chip); border: 2.5px solid var(--cc-navy); box-shadow: 0 4px 0 var(--cc-navy); font-size: 1.45rem;
+  }
+  .ryan-moment {
+    display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+    background: #fff; color: var(--cc-navy); border: 2px solid var(--cc-navy); box-shadow: 0 3px 0 var(--cc-navy);
+    font-weight: 600; font-size: 0.88rem; line-height: 1.2; text-align: left;
+    transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease;
+  }
+  .ryan-moment:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--cc-navy); }
+  .ryan-moment:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--cc-navy); }
+  .ryan-moment:focus-visible { outline: 3px solid var(--cc-blue); outline-offset: 2px; }
+  .ryan-moment-t { border-radius: 999px; background: var(--cc-blue-soft); padding: 0.1rem 0.45rem; font-family: "Chewy", sans-serif; font-size: 0.95rem; font-weight: 400; }
+  /* the moment that's playing (the player sets aria-current) */
+  .cc .ryan-moment[aria-current="true"] { background: var(--cc-yellow); }
+  .cc .ryan-moment[aria-current="true"] .ryan-moment-t { background: #fff; }
+</style>

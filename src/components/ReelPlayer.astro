@@ -19,9 +19,13 @@ interface Props {
   length?: string;
   accent?: "signal" | "cobalt";
   class?: string;
+  /** "always" (default): muted autoplay while on screen. "narrow": only on phone widths,
+      so two reels side by side on a laptop don't both start. */
+  autoplay?: "always" | "narrow";
+  preload?: "metadata" | "auto";
 }
 
-const { id, src, poster = "", title, label = "", length = "", accent = "signal", class: cls = "" } = Astro.props;
+const { id, src, poster = "", title, label = "", length = "", accent = "signal", class: cls = "", autoplay = "always", preload = "metadata" } = Astro.props;
 const fileName = src.split("/").pop();
 const exists = fs.existsSync(path.join(process.cwd(), "public", src));
 const customPlaceholder = Astro.slots.has("placeholder");
@@ -31,6 +35,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
 <figure
   class:list={["reel group relative w-full", cls]}
   data-reel={id}
+  data-autoplay={autoplay}
   data-missing={exists ? undefined : "true"}
   data-poster={exists && poster ? "true" : undefined}
   style={`--reel-accent:${accentHex}`}
@@ -43,7 +48,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
           class="reel-video absolute inset-0 h-full w-full object-cover"
           src={src}
           poster={poster || undefined}
-          preload="metadata"
+          preload={preload}
           muted
           loop
           playsinline
@@ -155,8 +160,11 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
     const soundLabel = el.querySelector<HTMLElement>(".reel-sound-label")!;
     const seekButtons = () => document.querySelectorAll<HTMLElement>(`[data-seek="${id}"]`);
 
-    const play = () => {
-      document.querySelectorAll<HTMLVideoElement>(".reel-video").forEach((v) => v !== video && !v.paused && v.muted === false && v.pause());
+    // user = started by a tap/click: then every other reel pauses, not just unmuted ones
+    let userAt = 0;
+    const play = (user = true) => {
+      if (user) userAt = Date.now();
+      document.querySelectorAll<HTMLVideoElement>(".reel-video").forEach((v) => v !== video && !v.paused && (user || v.muted === false) && v.pause());
       video.play().catch(() => {});
     };
     const seek = (t: number) => {
@@ -194,7 +202,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
       btns.forEach((b) => b.setAttribute("aria-current", String(b === active)));
     });
 
-    el.querySelector(".reel-big")?.addEventListener("click", play);
+    el.querySelector(".reel-big")?.addEventListener("click", () => play());
     toggle.addEventListener("click", () => (video.paused ? play() : video.pause()));
     sound.addEventListener("click", () => {
       const on = video.muted;
@@ -213,10 +221,12 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
 
     // Auto-play muted while on screen, pause when scrolled away (unless sound is on)
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const autoOk = () => el.dataset.autoplay !== "narrow" || window.matchMedia("(max-width: 767px)").matches;
     if (!reduce && "IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting && video.muted) play();
-        else if (!entry.isIntersecting) video.pause();
+        if (entry.isIntersecting && video.muted && autoOk()) play(false);
+        // don't let a scroll that was still settling cancel a tap that just started playback
+        else if (!entry.isIntersecting && Date.now() - userAt > 1200) video.pause();
       }, { threshold: 0.45 }).observe(el);
     }
   });
