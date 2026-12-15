@@ -9,6 +9,8 @@ const json = (status, body) =>
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });
 
+class BadSecret extends Error {}
+
 async function isHuman(token, secret, ip, hostname) {
   const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
@@ -16,6 +18,10 @@ async function isHuman(token, secret, ip, hostname) {
     body: JSON.stringify({ secret, response: token, remoteip: ip }),
   });
   const data = await res.json();
+  const codes = data["error-codes"] || [];
+  if (!data.success) console.warn("turnstile rejected:", codes.join(", "));
+  // Our key is wrong, not the visitor: say so instead of asking them to try again.
+  if (codes.some((c) => c.endsWith("-input-secret"))) throw new BadSecret(codes.join(", "));
   return data.success === true && data.hostname === hostname;
 }
 
@@ -35,11 +41,12 @@ async function contact(request, env) {
 
   try {
     const token = String(form.get("cf-turnstile-response") || "");
-    if (!token || !(await isHuman(token, env.TURNSTILE_SECRET, request.headers.get("cf-connecting-ip"), url.hostname)))
+    if (!token || !(await isHuman(token, env.TURNSTILE_SECRET.trim(), request.headers.get("cf-connecting-ip"), url.hostname)))
       return json(400, { error: "The spam check didn't pass. Please try again." });
     await env.EMAIL.send(new EmailMessage(FROM, env.CONTACT_TO, buildMime({ from: FROM, to: env.CONTACT_TO, ...data })));
   } catch (err) {
     console.error("contact form failed:", err?.message);
+    if (err instanceof BadSecret) return json(503, { error: "The form has a setup problem on our side. Please use the email address below." });
     return json(502, { error: "Your message didn't send. Please try again in a minute." });
   }
   return json(200, { ok: true });
