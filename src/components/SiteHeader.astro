@@ -25,7 +25,7 @@ const hasWork = Object.values(VIDEOS).some((v) => fs.existsSync(path.join(proces
       <span class="meta hidden items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-[0.64rem] text-ink sm:inline-flex">
         <span class="live-dot"></span>{SITE.availability}
       </span>
-      <a href={`mailto:${SITE.email}`} class="btn btn-primary !px-4 !py-2 text-sm">Book a pilot</a>
+      <a href="/contact" class="btn btn-primary !px-4 !py-2 text-sm">Book a pilot</a>
     </div>
   </div>
 </header>

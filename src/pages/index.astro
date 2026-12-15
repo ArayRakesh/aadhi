@@ -7,8 +7,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { SITE, VIDEOS } from "../config";
 
-const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("3D pilot spot")}`;
-
 const allWork = [
   { id: "encha", v: VIDEOS.encha, accent: "signal" as const,
     body: "Why ceremonial matcha foams the way it does, taught through the whisk. One clear lesson, one product proof, built to loop." },
@@ -55,7 +53,7 @@ const marquee = ["Visual metaphors", "Educational storytelling", "Brand-native h
             {SITE.tagline} {SITE.name} concepts, scripts and directs 30–60s 3D Reels for US consumer brands, turning product proof points into shareable social content and high-converting Meta ads in 72 hours.
           </p>
           <div data-hero class="mt-9 flex flex-wrap items-center gap-4">
-            <a href={mail} class="btn btn-primary">
+            <a href="/contact" class="btn btn-primary">
               Book a pilot
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
@@ -194,7 +192,7 @@ const marquee = ["Visual metaphors", "Educational storytelling", "Brand-native h
             <p class="text-white/75">Send a product link. I'll reply with a concept and a script outline.</p>
             <p class="meta text-[0.62rem] leading-relaxed text-white/50">Once the pilot wins: monthly retainers at $2,000–$3,000/mo for 3–4 stories/month.</p>
           </div>
-          <a href={mail} class="btn btn-primary w-full justify-center !border-canvas !shadow-[3px_3px_0_#F5F6FA] hover:!shadow-[4px_4px_0_#F5F6FA]">Reserve a pilot slot</a>
+          <a href="/contact" class="btn btn-primary w-full justify-center !border-canvas !shadow-[3px_3px_0_#F5F6FA] hover:!shadow-[4px_4px_0_#F5F6FA]">Reserve a pilot slot</a>
         </div>
       </div>
     </section>
@@ -225,7 +223,7 @@ const marquee = ["Visual metaphors", "Educational storytelling", "Brand-native h
     <section class="border-t-[1.5px] border-ink bg-signal">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-center md:px-8">
         <h2 data-reveal class="display max-w-2xl text-[clamp(2rem,4.5vw,3.6rem)] text-white">Ready to make your brand's story impossible to scroll past?</h2>
-        <a data-reveal href={mail} class="btn bg-white text-ink">Email {SITE.name}</a>
+        <a data-reveal href="/contact" class="btn bg-white text-ink">Contact {SITE.name}</a>
       </div>
     </section>
   </main>
