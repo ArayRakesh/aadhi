@@ -10,7 +10,6 @@ export const SITE = {
   tagline: "Everyday physics, sliced open in 3D.",
   director: "Aray Rakesh",             // the person: signs the pitch pages
   directorRole: "3D Commercial Director, Dazmo",
-  email: "arayrakesh01@gmail.com",     // shown in the footer until the contact form is proven
   availability: "Q1 2027 PILOT SLOTS OPEN",
   turnaround: "72-HOUR TURNAROUND",
 };

@@ -46,7 +46,7 @@ async function contact(request, env) {
     await env.EMAIL.send(new EmailMessage(FROM, env.CONTACT_TO, buildMime({ from: FROM, to: env.CONTACT_TO, ...data })));
   } catch (err) {
     console.error("contact form failed:", err?.message);
-    if (err instanceof BadSecret) return json(503, { error: "The form has a setup problem on our side. Please use the email address below." });
+    if (err instanceof BadSecret) return json(503, { error: "The form has a setup problem on our side. Please email hello@dazmo.space instead." });
     return json(502, { error: "Your message didn't send. Please try again in a minute." });
   }
   return json(200, { ok: true });
