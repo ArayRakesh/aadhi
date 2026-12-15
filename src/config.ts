@@ -5,6 +5,7 @@
 export const SITE = {
   name: "Dazmo",                       // the studio: wordmark, page titles, home page
   url: "https://dazmo.space",
+  turnstileSiteKey: "0x4AAAAAAGxFRfeaa4AC-PY-", // public; the secret lives in Cloudflare
   role: "3D Motion Studio",
   tagline: "Everyday physics, sliced open in 3D.",
   director: "Aray Rakesh",             // the person: signs the pitch pages

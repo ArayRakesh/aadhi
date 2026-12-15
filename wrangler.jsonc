@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aadhi",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // Static pages are served first; only paths with no file (such as /api/contact) reach the Worker.
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  // Delivers the contact form through Cloudflare Email Routing (free).
+  "send_email": [{ "name": "EMAIL" }],
+  // CONTACT_TO (variable) and TURNSTILE_SECRET (secret) live in the dashboard, not in this public repo.
+  "keep_vars": true
+}

@@ -1,0 +1,98 @@
+---
+/**
+ * Contact form. Posts to /api/contact (worker/index.js), which emails it on.
+ * Links can pass ?about=<page> so the email says which pitch page it came from.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { SITE } from "../config";
+---
+
+<BaseLayout title={`Contact · ${SITE.name}`} description={`Send ${SITE.name} a product link, notes on a video, or a question.`}>
+  <Fragment slot="head">
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </Fragment>
+  <SiteHeader minimal />
+
+  <main class="dot-grid">
+    <section class="mx-auto grid max-w-6xl gap-12 px-5 py-14 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-24">
+      <div data-hero class="min-w-0">
+        <p class="meta mb-5 text-signal">Contact</p>
+        <h1 class="display text-[clamp(2.6rem,6vw,4.6rem)]">Tell us what you're making.</h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">Send a product link, notes on a video, or a question. {SITE.director} reads every message and replies by email.</p>
+      </div>
+
+      <div data-hero class="min-w-0 rounded-2xl border-[1.5px] border-ink bg-card p-6 shadow-[6px_6px_0_#101114] md:p-9">
+        <form id="contact-form" action="/api/contact" method="post" class="grid gap-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="field"><span>Name</span><input name="name" autocomplete="name" maxlength="100" required /></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+          </div>
+          <label class="field"><span>Brand (optional)</span><input name="brand" autocomplete="organization" maxlength="120" /></label>
+          <label class="field"><span>Message</span><textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+          <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <input type="hidden" name="about" />
+          <div class="cf-turnstile min-h-[65px]" data-sitekey={SITE.turnstileSiteKey} data-theme="light" data-size="flexible"></div>
+          {/* The flexible widget needs 300px; runs before the async Turnstile script renders it. */}
+          <script is:inline>if (innerWidth < 420) document.querySelector(".cf-turnstile").dataset.size = "compact";</script>
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="submit" class="btn btn-primary disabled:opacity-60">Send message</button>
+            <p id="contact-status" role="status" class="text-sm font-medium text-[#c4210f]"></p>
+          </div>
+          <noscript><p class="text-sm text-muted">This form needs JavaScript for its spam check.</p></noscript>
+        </form>
+        <div id="contact-done" class="hidden py-10" tabindex="-1">
+          <p class="tag tag-lime">[Sent]</p>
+          <h2 class="display mt-5 text-4xl">Thanks, got it.</h2>
+          <p class="mt-4 text-muted">The reply will come to the email address you gave.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .field { display: grid; gap: 0.45rem; }
+  .field span { font-weight: 600; font-size: 0.9rem; }
+  .field input, .field textarea {
+    width: 100%; padding: 0.8rem 0.9rem; border: 1.5px solid var(--border-ink); border-radius: 0.6rem;
+    background: var(--bg-canvas); font: inherit; font-size: 1rem; resize: vertical;
+  }
+  .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; background: #fff; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+  const status = document.querySelector<HTMLElement>("#contact-status")!;
+  const done = document.querySelector<HTMLElement>("#contact-done")!;
+  const button = form.querySelector<HTMLButtonElement>("button")!;
+  const about = new URLSearchParams(location.search).get("about") ?? "";
+  if (/^[a-z0-9-]{1,40}$/.test(about)) (form.elements.namedItem("about") as HTMLInputElement).value = about;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (!data.get("cf-turnstile-response")) { status.textContent = "Waiting for the spam check. Try again in a second."; return; }
+    status.textContent = "";
+    button.disabled = true;
+    button.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, { method: "POST", body: data });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error);
+      form.classList.add("hidden");
+      done.classList.remove("hidden");
+      done.focus();
+    } catch (err) {
+      status.textContent = err instanceof Error && err.message && !(err instanceof TypeError) && !(err instanceof SyntaxError)
+        ? err.message : "Your message didn't send. Please try again.";
+      (window as any).turnstile?.reset();
+    } finally {
+      button.disabled = false;
+      button.textContent = "Send message";
+    }
+  });
+</script>
