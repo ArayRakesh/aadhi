@@ -23,7 +23,7 @@ import { SITE } from "../config";
         <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">Send a product link, notes on a video, or a question. {SITE.director} reads every message and replies by email.</p>
       </div>
 
-      <div data-hero class="min-w-0 rounded-2xl border-[1.5px] border-ink bg-card p-6 shadow-[6px_6px_0_#101114] md:p-9">
+      <div data-hero class="min-w-0 rounded-2xl border border-line bg-card p-6 md:p-9">
         <form id="contact-form" action="/api/contact" method="post" class="grid gap-5">
           <div class="grid gap-5 sm:grid-cols-2">
             <label class="field"><span>Name</span><input name="name" autocomplete="name" maxlength="100" required /></label>

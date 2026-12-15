@@ -10,6 +10,7 @@ export const SITE = {
   tagline: "Everyday physics, sliced open in 3D.",
   director: "Aray Rakesh",             // the person: signs the pitch pages
   directorRole: "3D Commercial Director, Dazmo",
+  email: "arayrakesh01@gmail.com",     // shown in the footer until the contact form is proven
   availability: "Q1 2027 PILOT SLOTS OPEN",
   turnaround: "72-HOUR TURNAROUND",
 };
@@ -40,6 +41,22 @@ export const VIDEOS = {
     client: "Pluto Pillow",
     tag: "Unofficial spec spot",
     length: "0:47",
+  },
+  slumbercloud: {
+    src: "/videos/slumbercloud-reel.mp4",
+    poster: "/videos/slumbercloud-poster.jpg",
+    title: "From Spacesuit to Bed",
+    client: "Slumber Cloud",
+    tag: "Unofficial spec spot",
+    length: "1:00",
+  },
+  carepod: {
+    src: "/videos/carepod-reel.mp4",
+    poster: "/videos/carepod-poster.jpg",
+    title: "Drier than the Sahara",
+    client: "Carepod",
+    tag: "Unofficial spec spot",
+    length: "1:03",
   },
   encha: {
     src: "/videos/encha-reel.mp4",

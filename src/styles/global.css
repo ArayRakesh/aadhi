@@ -45,6 +45,7 @@ body { font-family: var(--font-sans); }
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.04;
+    text-wrap: balance;
   }
   .meta {
     font-family: var(--font-mono);
@@ -69,6 +70,8 @@ body { font-family: var(--font-sans); }
   .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border-ink); }
   .btn:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; }
   .btn-primary { background: var(--accent-primary); color: #fff; }
+  /* The hard shadow belongs to the main button only */
+  .btn-ghost, .btn-ghost:hover, .btn-ghost:active { box-shadow: none; }
   .btn-ghost { background: var(--bg-card); color: var(--ink-primary); }
 
   /* Bracketed spec tags from the Dazmo kit */
@@ -108,14 +111,10 @@ body { font-family: var(--font-sans); }
   50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(0, 0); }
 }
 
-/* Marquee */
-.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
 /* Animation pre-states: only hidden when JS is running and motion is allowed */
 .js-motion [data-hero], .js-motion [data-reveal] { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain, .marquee-track, .live-dot::after { animation: none !important; }
+  .grain, .live-dot::after { animation: none !important; }
   .btn { transition: none; }
 }

@@ -3,203 +3,137 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import ReelPlayer from "../components/ReelPlayer.astro";
-import fs from "node:fs";
-import path from "node:path";
 import { SITE, VIDEOS } from "../config";
 
-const allWork = [
-  { id: "encha", v: VIDEOS.encha, accent: "signal" as const,
-    body: "Why ceremonial matcha foams the way it does, taught through the whisk. One clear lesson, one product proof, built to loop." },
-  { id: "cleancult", v: VIDEOS.cleancult, accent: "cobalt" as const,
-    body: "Turning Clean Cult's 90%-less-plastic math into a 3-second visual gag, educational seesaw proof, and a brand-native punchline.", href: "/cleancult" },
-  { id: "hardware", v: VIDEOS.hardware, accent: "signal" as const,
-    body: "An exploded view that explains why the build costs more, then the click that proves it. Product proof a spec sheet can't give." },
+const work = [
+  { id: "pluto", v: VIDEOS.pluto, body: "Your brain rinses itself overnight. The film shows how, then why the way you sleep matters." },
+  { id: "slumbercloud", v: VIDEOS.slumbercloud, body: "NASA-funded glove research, told as the reason a mattress pad keeps you cool." },
+  { id: "cleancult", v: VIDEOS.cleancult, body: "Ten laundry jugs, one recycling bowling ball, and a carton that uses 90% less plastic." },
+  { id: "carepod", v: VIDEOS.carepod, body: "A heated bedroom turns into a desert, so dry winter air is something you can see." },
 ];
 
-// Only show cards whose video file is actually in /public/videos (no empty placeholder boxes).
-// `n` keeps each card's original number (Clean Cult stays "02").
-const hasVideo = (src: string) => fs.existsSync(path.join(process.cwd(), "public", src));
-const work = allWork.map((w, i) => ({ ...w, n: i + 1 })).filter((w) => hasVideo(w.v.src));
-const gridCls =
-  work.length === 1 ? "mx-auto grid max-w-sm gap-10" :
-  work.length === 2 ? "mx-auto grid max-w-3xl gap-10 sm:grid-cols-2 lg:gap-8" :
-  "grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8";
-
+// Every frame and line in the process section comes from the finished Pluto Pillow film.
 const steps = [
-  { t: "T+00H", title: "Concept & Script", body: "I find the sharpest product angle, write the visual metaphor hook, and lock the educational beat sheet." },
-  { t: "T+24H", title: "Styleframes", body: "Three stills that lock how the story looks: light, palette, type. You approve before any animation starts." },
-  { t: "T+48H", title: "Motion pass", body: "The full story with voiceover timing and captions in place, plus three alternate ad hooks. One round of notes." },
-  { t: "T+72H", title: "Delivery", body: "Flagship story in 9:16 and 4:5, plus three 5-second Meta ad hooks, ready to post and test." },
+  { when: "Start", title: "Script", body: "We find the sharpest product angle and write the visual idea that carries it." },
+  { when: "Day 1", title: "Styleframes", body: "Three stills lock the light, palette and type. You approve them before anything moves." },
+  { when: "Day 2", title: "Motion", body: "The full story with voiceover timing and captions, plus three ad hooks. One round of notes." },
+  { when: "Day 3", title: "Final cut", body: "The story in 9:16 and 4:5 with three 5-second Meta hooks, ready to post." },
 ];
 
-const marquee = ["Visual metaphors", "Educational storytelling", "Brand-native humor", "Product proof", "Paid-ad hooks", "Built for saves & shares"];
+const pilot = ["One 30–60s brand story, in 9:16 and 4:5", "Three alternate 5-second Meta ad hooks", "Concept, script and 3D direction", "Legal and copy edits turned around in 24 hours"];
+const monthly = ["3–4 stories a month", "One consistent look across the series", "Starts after a pilot, once you know it works"];
 ---
 
 <BaseLayout>
   <SiteHeader />
 
   <main>
-    <!-- HERO -->
-    <section class="dot-grid relative overflow-hidden">
-      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 md:grid-cols-[1.25fr_0.75fr] md:px-8 md:pb-28 md:pt-20">
-        <div>
-          <p data-hero class="meta mb-6 inline-flex items-center gap-2 text-muted">
-            <span class="inline-block h-px w-8 bg-ink"></span>{SITE.role}
-          </p>
-          <h1 data-hero class="display text-[clamp(2.7rem,7vw,5.6rem)]">
-            3D brand stories that educate, entertain, and <span class="relative whitespace-nowrap text-signal">sell.<svg class="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 75 1 150 6 T 298 4" stroke="#101114" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>
+    <!-- HERO: silent loop cut from the Pluto Pillow and Slumber Cloud films -->
+    <section class="hero relative isolate overflow-hidden text-white">
+      <div class="hero-media">
+        <video id="hero-loop" class="h-full w-full object-cover" src="/videos/hero-loop.mp4" poster="/videos/hero-loop-poster.jpg" muted loop playsinline preload="auto" aria-label="Close-ups from two Dazmo films: a glass brain lighting up, a spacesuit glove passing from sun into shadow, and a pillow separating into layers"></video>
+      </div>
+      <div class="hero-copy mx-auto flex max-w-7xl flex-col justify-center px-5 md:px-8">
+        <div class="max-w-[38rem]">
+          <h1 data-hero class="display text-[clamp(2.6rem,5.4vw,4.9rem)]">
+            3D brand stories that educate, entertain, and <span class="text-lime">sell.</span>
           </h1>
-          <p data-hero class="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-            {SITE.tagline} {SITE.name} concepts, scripts and directs 30–60s 3D Reels for US consumer brands, turning product proof points into shareable social content and high-converting Meta ads in 72 hours.
+          <p data-hero class="mt-6 max-w-md text-lg leading-relaxed text-white/75">
+            {SITE.tagline} We write, direct and deliver 30–60s films for US consumer brands in 72 hours.
           </p>
-          <div data-hero class="mt-9 flex flex-wrap items-center gap-4">
-            <a href="/contact" class="btn btn-primary">
-              Book a pilot
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
-            {work.length > 0 && <a href="#work" class="btn btn-ghost">Watch the work</a>}
-          </div>
-          <div data-hero class="mt-9 flex flex-wrap gap-2.5" aria-hidden="true">
-            <span class="tag">[Code-driven 3D]</span><span class="tag tag-lime">[Shipped in 72h]</span><span class="tag">[Zero AI slop]</span>
-          </div>
-          <dl data-hero class="mt-12 grid max-w-xl grid-cols-3 border-y border-line bg-canvas">
-            <div class="py-4 pr-3">
-              <dt class="meta text-[0.62rem] text-muted">Concept to final cut</dt>
-              <dd class="display mt-1 text-base sm:text-xl">72 hours</dd>
-            </div>
-            <div class="border-x border-line px-4 py-4">
-              <dt class="meta text-[0.62rem] text-muted">Organic Reels &amp; Meta ads</dt>
-              <dd class="display mt-1 text-base sm:text-xl">1 spot + 3 hooks</dd>
-            </div>
-            <div class="py-4 pl-4">
-              <dt class="meta text-[0.62rem] text-muted">Deterministic, brand-safe 3D</dt>
-              <dd class="display mt-1 text-base sm:text-xl">Zero AI slop</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div data-hero class="relative mx-auto w-full max-w-[280px] md:max-w-[330px]">
-          <div class="absolute -left-6 top-10 z-10 hidden -rotate-6 rounded-md border-[1.5px] border-ink bg-cobalt px-3 py-1.5 shadow-[3px_3px_0_#101114] md:block">
-            <span class="meta text-[0.62rem] text-white">{SITE.turnaround}</span>
-          </div>
-          <div class="md:rotate-[1.5deg]">
-            <ReelPlayer id="hero" src={VIDEOS.cleancult.src} poster={VIDEOS.cleancult.poster} title={VIDEOS.cleancult.title} length={VIDEOS.cleancult.length} accent="cobalt" label={`Now playing · ${VIDEOS.cleancult.client} · ${VIDEOS.cleancult.title}`} />
+          <div data-hero class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="/contact" class="btn btn-primary">Book a pilot</a>
+            <a href="#work" class="font-semibold underline decoration-white/40 underline-offset-[6px] hover:decoration-white">Watch the work</a>
           </div>
         </div>
       </div>
+      <button id="hero-toggle" type="button" class="absolute bottom-5 right-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-black/40 text-white hover:bg-black/70 md:right-8" aria-label="Pause background video">
+        <svg class="i-pause" width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg>
+        <svg class="i-play" width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
+      </button>
     </section>
 
-    <!-- MARQUEE STRIP -->
-    <div class="overflow-hidden border-y-[1.5px] border-ink bg-stage py-4 text-canvas" aria-hidden="true">
-      <div class="marquee-track">
-        {[0, 1].map(() => (
-          <div class="flex shrink-0 items-center">
-            {marquee.map((m) => (
-              <span class="display flex items-center gap-8 pr-8 text-2xl md:text-3xl">
-                {m}<span class="h-2.5 w-2.5 rotate-45 bg-lime"></span>
-              </span>
-            ))}
-          </div>
-        ))}
+    <!-- WORK -->
+    <section id="work" class="mx-auto max-w-7xl scroll-mt-16 px-5 py-24 md:px-8 md:py-32">
+      <div data-reveal class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <h2 class="display text-[clamp(2.2rem,5vw,3.8rem)]">Selected films</h2>
+        <p class="max-w-sm text-muted">Spec films we made on our own to show the range. Not commissioned by the brands shown.</p>
       </div>
-    </div>
-
-    <!-- WORK (hidden entirely until at least one reel file exists) -->
-    {work.length > 0 && (
-    <section id="work" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 md:px-8 md:py-32">
-      <div data-reveal class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <p class="meta mb-4 text-signal">01 / Selected work</p>
-          <h2 class="display text-[clamp(2.2rem,5vw,3.8rem)]">Recent reels</h2>
-        </div>
-        <p class="max-w-sm text-muted">Spec pieces made independently to show the range. Not commissioned by the brands shown.</p>
-      </div>
-
-      <div class={gridCls}>
+      <div class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
         {work.map((w) => (
-          <article data-reveal class="flex flex-col">
-            <ReelPlayer id={`work-${w.id}`} src={w.v.src} poster={w.v.poster} title={w.v.title} length={w.v.length} accent={w.accent} />
-            <div class="mt-6 flex items-start justify-between gap-4">
-              <div>
-                <p class="meta text-muted">{String(w.n).padStart(2, "0")} · {w.v.client}</p>
-                <h3 class="display mt-2 text-2xl">{w.href ? <a href={w.href} class="hover:text-cobalt">{w.v.title}</a> : w.v.title}</h3>
-              </div>
-              <span class:list={["meta shrink-0 rounded-full border px-2.5 py-1 text-[0.6rem]", w.accent === "cobalt" ? "border-cobalt text-cobalt" : "border-line text-muted"]}>{w.v.length}</span>
-            </div>
-            <p class="mt-3 leading-relaxed text-muted">{w.body}</p>
-            <p class="meta mt-4 text-[0.62rem] text-muted/80">{w.v.tag}</p>
-            {w.href && <a href={w.href} class="meta mt-3 text-cobalt hover:underline">See the full breakdown →</a>}
+          <article data-reveal class="mx-auto w-full max-w-sm">
+            <ReelPlayer id={`work-${w.id}`} src={w.v.src} poster={w.v.poster} title={w.v.title} length={w.v.length} autoplay="narrow" />
+            <p class="mt-6 text-sm font-medium text-muted">{w.v.client}</p>
+            <h3 class="display mt-1 text-[1.6rem]">{w.v.title}</h3>
+            <p class="mt-3 text-[0.95rem] leading-relaxed text-muted">{w.body}</p>
           </article>
         ))}
       </div>
     </section>
-    )}
 
     <!-- PROCESS -->
-    <section id="process" class="scroll-mt-20 border-t border-line bg-card">
+    <section id="process" class="scroll-mt-16 bg-stage text-white">
       <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-        <div data-reveal class="mb-14 max-w-2xl">
-          <p class="meta mb-4 text-signal">02 / Process</p>
-          <h2 class="display text-[clamp(2.2rem,5vw,3.8rem)]">Brief to delivery in three days.</h2>
-          <p class="mt-5 text-lg text-muted">One director, one pipeline, no hand-offs. You see a decision point every 24 hours.</p>
+        <div data-reveal class="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <h2 class="display max-w-2xl text-[clamp(2.2rem,5vw,3.8rem)]">You see it take shape every day.</h2>
+          <p class="max-w-sm text-white/65">The lines and frames below are all from our Pluto Pillow spec film.</p>
         </div>
-        <ol class="grid gap-5 md:grid-cols-4">
+        <ol class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li data-reveal class="card relative flex flex-col p-6 transition-colors hover:border-ink">
-              <div class="flex items-center justify-between">
-                <span class="meta text-signal">{s.t}</span>
-                <span class="meta text-muted">0{i + 1}</span>
+            <li data-reveal>
+              <div class="frame">
+                {i === 0 && <p class="px-6 text-[1.35rem] font-medium leading-snug">“Every night, your brain runs a dishwasher, and the way you sleep may change how well it drains.”</p>}
+                {i === 1 && <img src="/images/process-still.jpg" alt="Still of a pillow separated into layers" width="640" height="800" loading="lazy" />}
+                {i === 2 && <div class="strip">{[1, 2, 3].map((n) => <img src={`/images/process-motion-${n}.jpg`} alt={["The pillow closed", "The pillow starting to open", "The pillow fully open"][n - 1]} width="480" height="320" loading="lazy" />)}</div>}
+                {i === 3 && <img src="/images/process-final.jpg" class="whole" alt="Finished vertical frame with a caption" width="540" height="960" loading="lazy" />}
               </div>
-              <div class="my-6 h-px bg-line"></div>
-              <h3 class="display text-2xl">{s.title}</h3>
-              <p class="mt-3 text-[0.95rem] leading-relaxed text-muted">{s.body}</p>
+              <p class="mt-6 text-sm font-medium text-lime">{s.when}</p>
+              <h3 class="display mt-1 text-2xl">{s.title}</h3>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-white/65">{s.body}</p>
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <!-- PILOT -->
-    <section id="pilot" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 md:px-8 md:py-32">
-      <div data-reveal class="grid overflow-hidden rounded-2xl border-[1.5px] border-ink bg-card shadow-[6px_6px_0_#101114] md:grid-cols-[1.2fr_0.8fr]">
-        <div class="p-8 md:p-12">
-          <p class="meta mb-4 text-signal">03 / Pilot spot</p>
-          <h2 class="display text-[clamp(2rem,4.4vw,3.4rem)]">Start with one product, one spot.</h2>
-          <p class="mt-5 max-w-lg text-muted">A pilot is the easiest way to see if 3D stories lift your feed and your ads before committing to a series.</p>
-          <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">
-            {[
-              "Concept, script & 3D direction included",
-              "1 flagship 30–60s brand story (9:16 + 4:5)",
-              "3 alternate 5-second Meta ad hooks",
-              "Built for organic saves, shares & paid ROAS",
-              "72-hour delivery · 24h legal/copy edits",
-              "Flat $1,000 pilot · No retainer lock-in",
-            ].map((item) => (
-              <li class="flex items-start gap-3 text-[0.95rem]">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-signal"></span>{item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="flex flex-col justify-between gap-10 bg-stage p-8 text-canvas md:p-12">
-          <div class="space-y-5">
-            <div class="flex items-center gap-2.5">
-              <span class="live-dot"></span>
-              <span class="meta text-canvas">{SITE.availability}</span>
-            </div>
-            <div class="h-px bg-white/15"></div>
-            <p class="meta text-white/60">{SITE.turnaround}</p>
-            <p class="text-white/75">Send a product link. I'll reply with a concept and a script outline.</p>
-            <p class="meta text-[0.62rem] leading-relaxed text-white/50">Once the pilot wins: monthly retainers at $2,000–$3,000/mo for 3–4 stories/month.</p>
+    <!-- PRICING -->
+    <section id="pilot" class="mx-auto max-w-7xl scroll-mt-16 px-5 py-24 md:px-8 md:py-32">
+      <h2 data-reveal class="display mb-12 max-w-3xl text-[clamp(2.2rem,5vw,3.8rem)]">Start with one product, one film.</h2>
+      <div data-reveal class="grid overflow-hidden rounded-2xl border border-line bg-card md:grid-cols-[1.2fr_1fr]">
+        {[
+          { name: "Pilot", price: "$1,000", unit: "flat", note: "The easiest way to see what a 3D story does for your feed and your ads. No retainer.", items: pilot, main: true },
+          { name: "Monthly", price: "$2,000–$3,000", unit: "a month", note: "For brands that want a steady series after the pilot.", items: monthly, main: false },
+        ].map((o) => (
+          <div class:list={["flex flex-col p-7 md:p-11", !o.main && "border-t border-line bg-canvas md:border-l md:border-t-0"]}>
+            <h3 class="text-lg font-semibold">{o.name}</h3>
+            <p class="mt-3 flex flex-wrap items-baseline gap-x-3"><span class="display text-[clamp(2.2rem,4vw,3.4rem)]">{o.price}</span><span class="text-muted">{o.unit}</span></p>
+            <p class="mt-4 max-w-md text-muted">{o.note}</p>
+            <ul class="mb-10 mt-7 grid gap-3">
+              {o.items.map((t) => <li class="flex gap-3"><svg class="mt-1.5 shrink-0 text-signal" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 3.5"/></svg>{t}</li>)}
+            </ul>
+            <a href="/contact" class:list={["btn mt-auto self-start", o.main ? "btn-primary" : "btn-ghost"]}>{o.main ? "Book a pilot" : "Ask about monthly"}</a>
           </div>
-          <a href="/contact" class="btn btn-primary w-full justify-center !border-canvas !shadow-[3px_3px_0_#F5F6FA] hover:!shadow-[4px_4px_0_#F5F6FA]">Reserve a pilot slot</a>
+        ))}
+      </div>
+    </section>
+
+    <!-- DIRECTOR -->
+    <section class="border-t border-line bg-card">
+      <div data-reveal class="mx-auto grid max-w-7xl gap-8 px-5 py-20 md:grid-cols-[1fr_1.3fr] md:px-8 md:py-28">
+        <div>
+          <h2 class="display text-[clamp(2rem,4vw,3rem)]">{SITE.director}</h2>
+          <p class="mt-2 text-muted">{SITE.directorRole}</p>
+        </div>
+        <div class="max-w-2xl text-lg leading-relaxed text-muted">
+          <p class="text-[1.45rem] font-medium leading-snug text-ink">Aray directs every {SITE.name} film, from the first line of the script to the final render.</p>
+          <p class="mt-5">The person who answers your message is the person making your film, so nothing gets lost in a hand-off. Every shot is built in code-driven 3D, which keeps your product accurate from frame to frame. Zero AI slop.</p>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="mx-auto max-w-4xl px-5 pb-28 md:px-8">
-      <p data-reveal class="meta mb-8 text-signal">04 / Questions</p>
+    <section class="border-t border-line"><div class="mx-auto max-w-4xl px-5 py-24 md:px-8">
+      <h2 data-reveal class="display mb-8 text-[clamp(2rem,4vw,3rem)]">Questions</h2>
       <div class="divide-y divide-line border-y border-line">
         {[
           { q: "What do you need from us?", a: "Product photos from a few angles, or CAD/STEP files if you have them. Plus your brand guide and any Reels you like. If you can ship a sample, great, but it's not required." },
@@ -209,7 +143,7 @@ const marquee = ["Visual metaphors", "Educational storytelling", "Brand-native h
           <details data-reveal class="group py-6">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6">
               <span class="display text-xl md:text-2xl">{f.q}</span>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] border-ink transition-transform group-open:rotate-45">
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line transition-transform group-open:rotate-45">
                 <svg width="12" height="12" viewBox="0 0 12 12" stroke="#101114" stroke-width="1.8"><path d="M6 1v10M1 6h10"/></svg>
               </span>
             </summary>
@@ -217,16 +151,51 @@ const marquee = ["Visual metaphors", "Educational storytelling", "Brand-native h
           </details>
         ))}
       </div>
-    </section>
+    </div></section>
 
     <!-- CLOSING BAND -->
-    <section class="border-t-[1.5px] border-ink bg-signal">
-      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-center md:px-8">
-        <h2 data-reveal class="display max-w-2xl text-[clamp(2rem,4.5vw,3.6rem)] text-white">Ready to make your brand's story impossible to scroll past?</h2>
-        <a data-reveal href="/contact" class="btn bg-white text-ink">Contact {SITE.name}</a>
+    <section class="bg-signal">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-20 md:flex-row md:items-center md:px-8">
+        <h2 data-reveal class="display max-w-2xl text-[clamp(2rem,4.5vw,3.6rem)] text-white">Send a product link. We'll reply with a concept.</h2>
+        <a data-reveal href="/contact" class="btn btn-ghost">Contact {SITE.name}</a>
       </div>
     </section>
   </main>
 
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  .hero { background: #03050b; }
+  .hero-copy { position: relative; z-index: 1; min-height: min(calc(100svh - 4rem), 52rem); padding-block: 4rem; }
+  .hero-media { position: absolute; inset: 0 0 0 auto; width: 64%;
+    mask-image: linear-gradient(90deg, transparent, #000 38%, #000 88%, transparent), linear-gradient(transparent, #000 14%, #000 84%, transparent); mask-composite: intersect; }
+  .hero-media video { object-position: 50% 50%; }
+  #hero-toggle .i-play, #hero-toggle[data-paused="true"] .i-pause { display: none; }
+  #hero-toggle[data-paused="true"] .i-play { display: block; }
+  .frame { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 0.9rem; background: #05080f; }
+  .frame > img, .strip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame > .whole { object-fit: contain; }
+  .strip { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 3px; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 767px) {
+    .hero-media { position: relative; width: 100%; aspect-ratio: 1080 / 820;
+      mask-image: linear-gradient(transparent, #000 10%, #000 80%, transparent); }
+    .hero-copy { min-height: 0; padding-block: 0.5rem 4.5rem; }
+  }
+</style>
+
+<script>
+  const loop = document.querySelector<HTMLVideoElement>("#hero-loop")!;
+  const toggle = document.querySelector<HTMLButtonElement>("#hero-toggle")!;
+  let wanted = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sync = () => {
+    toggle.dataset.paused = String(loop.paused);
+    toggle.setAttribute("aria-label", loop.paused ? "Play background video" : "Pause background video");
+  };
+  loop.addEventListener("play", sync);
+  loop.addEventListener("pause", sync);
+  toggle.addEventListener("click", () => { wanted = loop.paused; wanted ? loop.play().catch(() => {}) : loop.pause(); });
+  new IntersectionObserver(([e]) => (e.isIntersecting && wanted ? loop.play().catch(() => {}) : loop.pause()), { threshold: 0.1 }).observe(loop);
+  sync();
+</script>

@@ -8,8 +8,9 @@ const year = new Date().getFullYear();
   <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-8">
     <p class="text-[2rem]"><span class="sr-only">{SITE.name}</span><Wordmark /></p>
     <p class="meta text-muted">{SITE.role} · Directed by {SITE.director}</p>
-    <div class="meta flex items-center gap-5 text-muted">
+    <div class="meta flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
       <a href="/contact" class="hover:text-signal">Contact</a>
+      <a href={`mailto:${SITE.email}`} class="hover:text-signal">{SITE.email}</a>
       <span>© {year}</span>
     </div>
   </div>

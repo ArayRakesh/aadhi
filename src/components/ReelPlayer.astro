@@ -41,7 +41,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
   style={`--reel-accent:${accentHex}`}
 >
   <!-- Bezel -->
-  <div class="relative rounded-[1.6rem] border-[1.5px] border-ink bg-stage p-2 shadow-[5px_5px_0_#101114]">
+  <div class="relative rounded-[1.6rem] border-[1.5px] border-ink bg-stage p-2 shadow-[0_24px_48px_-24px_rgba(16,17,20,.45)]">
     <div class="relative aspect-[9/16] overflow-hidden rounded-[1.15rem] bg-[#0b0b0a]">
       {exists && (
         <video
@@ -83,7 +83,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
         <>
           <!-- Big play -->
           <button type="button" class="reel-big absolute inset-0 grid place-items-center bg-black/10 transition-opacity" aria-label={`Play ${title}`}>
-            <span class="grid h-16 w-16 place-items-center rounded-full border-[1.5px] border-ink bg-white shadow-[3px_3px_0_#101114] transition-transform group-hover:-translate-x-px group-hover:-translate-y-px">
+            <span class="grid h-16 w-16 place-items-center rounded-full bg-white/95 transition-transform group-hover:scale-105">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="#101114" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
             </span>
           </button>
