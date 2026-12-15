@@ -3,8 +3,12 @@
 // ─────────────────────────────────────────────────────────────
 
 export const SITE = {
-  name: "Aray Rakesh",
-  role: "Independent 3D Commercial Director",
+  name: "Dazmo",                       // the studio: wordmark, page titles, home page
+  url: "https://dazmo.space",
+  role: "3D Motion Studio",
+  tagline: "Everyday physics, sliced open in 3D.",
+  director: "Aray Rakesh",             // the person: signs the pitch pages
+  directorRole: "3D Commercial Director, Dazmo",
   email: "arayrakesh01@gmail.com",
   availability: "Q1 2027 PILOT SLOTS OPEN",
   turnaround: "72-HOUR TURNAROUND",

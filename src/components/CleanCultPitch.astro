@@ -3,7 +3,7 @@
  * Clean Cult spec-pitch page, shared by /cleancult and /cleancult-castile.
  * Styled in the look of the Clean Cult spec reels (rainbow, outlined clouds, bubbles,
  * bright colour, Chewy + Jost). Everything is scoped under .cc so the shared
- * Aray Rakesh styles are untouched. Swap palette values in the `.cc` block below.
+ * site styles are untouched. Swap palette values in the `.cc` block below.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
@@ -88,7 +88,7 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
             <svg width="11" height="11" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
             Private link
           </span>
-          <span class="cc-chip">Unofficial spec pitch by {SITE.name} · Dec 2026</span>
+          <span class="cc-chip">Unofficial spec pitch by {SITE.director}, {SITE.name} · Dec 2026</span>
         </div>
         <h1 data-hero class="cc-display cc-outline mx-auto mt-8 max-w-4xl text-[clamp(2.7rem,7vw,5.6rem)] uppercase tracking-[0.02em]">
           <span class="cc-speed">{headline.lead}</span><br /> {headline.pre} <span class="cc-hl">{headline.hl}</span> {headline.post}
@@ -199,7 +199,7 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
         </div>
       </div>
       <p class="mx-auto mt-8 max-w-3xl text-center text-sm opacity-70">
-        Unofficial spec work by {SITE.name}, an independent 3D director. Not commissioned by or affiliated with Clean Cult; brand names belong to their owners.
+        Unofficial spec work by {SITE.director} at {SITE.name}. Not commissioned by or affiliated with Clean Cult; brand names belong to their owners.
       </p>
     </section>
   </main>

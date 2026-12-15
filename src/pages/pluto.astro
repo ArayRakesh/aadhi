@@ -2,7 +2,7 @@
 /**
  * /pluto: private spec pitch for Pluto Pillow, laid out to match the outreach email:
  * press + HSA/FSA opener, the animated "how it works" reel, where it runs,
- * final version by Wed Dec 16 (+ POD and PUFF), signed Aray Rakesh.
+ * final version by Wed Dec 16 (+ POD and PUFF), signed Aray Rakesh, Dazmo.
  * Styled after plutopillow.com (see src/styles/pluto.css). noindex; not linked from home.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -134,11 +134,11 @@ const uses = [
       </div>
 
       <div data-reveal class="mx-auto mt-14 max-w-6xl text-center">
-        <p class="pl-serif text-[clamp(2.2rem,5vw,3.4rem)] leading-none">Thanks,<br />{SITE.name}</p>
-        <p class="pl-mono mt-4 text-[var(--pl-muted)]">{SITE.role}</p>
+        <p class="pl-serif text-[clamp(2.2rem,5vw,3.4rem)] leading-none">Thanks,<br />{SITE.director}</p>
+        <p class="pl-mono mt-4 text-[var(--pl-muted)]">{SITE.directorRole}</p>
       </div>
       <p class="mx-auto mt-12 max-w-3xl text-center text-sm text-[var(--pl-muted)]">
-        Unofficial spec work by {SITE.name}. Not commissioned by or affiliated with Pluto Pillow; brand names belong to their owners.
+        Unofficial spec work by {SITE.director} at {SITE.name}. Not commissioned by or affiliated with Pluto Pillow; brand names belong to their owners.
       </p>
     </section>
   </main>

@@ -3,12 +3,12 @@
 @theme {
   --color-canvas: #f5f6fa;
   --color-card: #ffffff;
-  --color-line: #e2e5ee;
-  --color-ink: #141413;
-  --color-muted: #57534e;
+  --color-line: #d9dce6;
+  --color-ink: #101114;
+  --color-muted: #5d6170;
   --color-signal: #1d5bff;
   --color-cobalt: #1d5bff;
-  --color-stage: #111110;
+  --color-stage: #101114;
   --color-live: #ccff00;
   --color-lime: #ccff00;
 
@@ -20,14 +20,14 @@
 :root {
   --bg-canvas: #f5f6fa;
   --bg-card: #ffffff;
-  --border-subtle: #e2e5ee;
-  --border-ink: #141413;
-  --ink-primary: #141413;
-  --ink-muted: #57534e;
+  --border-subtle: #d9dce6;
+  --border-ink: #101114;
+  --ink-primary: #101114;
+  --ink-muted: #5d6170;
   --accent-primary: #1d5bff;
   --accent-lime: #ccff00;
   --accent-blue: #1d5bff;
-  --stage-dark: #111110;
+  --stage-dark: #101114;
 }
 
 html {
@@ -71,13 +71,24 @@ body { font-family: var(--font-sans); }
   .btn-primary { background: var(--accent-primary); color: #fff; }
   .btn-ghost { background: var(--bg-card); color: var(--ink-primary); }
 
+  /* Bracketed spec tags from the Dazmo kit */
+  .tag {
+    display: inline-flex; align-items: center; padding: 0.4rem 0.6rem; border-radius: 0.4rem;
+    border: 1.5px solid var(--border-ink); background: var(--bg-card); color: var(--ink-primary);
+    font-family: var(--font-mono); font-weight: 600; font-size: 0.7rem; line-height: 1; text-transform: uppercase;
+  }
+  .tag-lime { background: var(--accent-lime); }
+
+  /* Gallery-white dot grid */
+  .dot-grid { background-image: radial-gradient(rgba(16,17,20,.09) 1.5px, transparent 1.6px); background-size: 24px 24px; }
+
   .card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 1rem;
   }
 
-  .live-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; background: #ccff00; box-shadow: 0 0 0 1.5px #141413; flex: none; }
+  .live-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; background: #ccff00; box-shadow: 0 0 0 1.5px #101114; flex: none; }
   .live-dot::after {
     content: ""; position: absolute; inset: -4px; border-radius: inherit;
     background: #ccff00; opacity: 0.55; animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite;

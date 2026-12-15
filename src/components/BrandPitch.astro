@@ -116,11 +116,11 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "
       </div>
 
       <div data-reveal class="mx-auto mt-14 max-w-6xl text-center">
-        <p class="bp-display text-[clamp(2.2rem,5vw,3.4rem)]">Thanks,<br />{SITE.name}</p>
-        <p class="bp-label bp-muted mt-4">{SITE.role}</p>
+        <p class="bp-display text-[clamp(2.2rem,5vw,3.4rem)]">Thanks,<br />{SITE.director}</p>
+        <p class="bp-label bp-muted mt-4">{SITE.directorRole}</p>
       </div>
       <p class="bp-muted mx-auto mt-12 max-w-3xl text-center text-sm">
-        Unofficial spec work by {SITE.name}. Not commissioned by or affiliated with {p.brand}; brand names belong to their owners.
+        Unofficial spec work by {SITE.director} at {SITE.name}. Not commissioned by or affiliated with {p.brand}; brand names belong to their owners.
       </p>
     </section>
   </main>

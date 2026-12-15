@@ -1,4 +1,4 @@
-# Aray Rakesh: portfolio site
+# Dazmo: studio site (dazmo.space)
 
 Astro + Tailwind + GSAP. Builds to plain static files for Cloudflare Pages.
 
