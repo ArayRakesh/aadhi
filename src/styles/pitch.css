@@ -1,0 +1,93 @@
+/* Shared look for the brand pitch pages (layout from /pluto). Each brand block below sets
+   colors, type and shape taken from that brand's own site; the rules after them only read variables. */
+
+/* 360 Cookware: olive and lime on warm cream, elegant display serif, pill buttons */
+.bp[data-brand="360cookware"] {
+  --ink: #121212; --muted: #5d5d50; --page: #fcfbf7; --band: #faf5eb; --surface: #ffffff;
+  --line: rgba(96,109,34,.28); --accent: #606d22; --mark: #a6bb3a; --hover: rgba(166,187,58,.2); --active: #dfe7b4;
+  --card-1: #edf1d6; --card-2: #ffffff; --card-3: #f3e6cd;
+  --deep: #3c4516; --deep-accent: #cfe07a; --btn: #cfe07a; --btn-ink: #23290b;
+  --display: "Gilda Display", Georgia, serif; --body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --d-weight: 400; --d-track: -.02em; --d-lead: 1.06; --accent-style: normal;
+  --radius: 1rem; --frame: #1b1c14; --glow: rgba(166,187,58,.5);
+}
+/* Carepod: white, cobalt and pale blue, one clean sans, soft rounded panels */
+.bp[data-brand="carepod"] {
+  --ink: #000000; --muted: #595959; --page: #ffffff; --band: #f9f6f0; --surface: #ffffff;
+  --line: rgba(0,0,0,.12); --accent: #0000c9; --mark: #0000c9; --hover: #f1f7ff; --active: #e1edfa;
+  --card-1: #e1edfa; --card-2: #ffffff; --card-3: #f3e7cf;
+  --deep: #0000c9; --deep-accent: #cfe3ff; --btn: #ffffff; --btn-ink: #0000c9;
+  --display: "Google Sans Flex", "Google Sans", system-ui, sans-serif; --body: "Google Sans Flex", "Google Sans", system-ui, sans-serif;
+  --d-weight: 500; --d-track: -.045em; --d-lead: 1.03; --accent-style: normal;
+  --radius: 1.5rem; --frame: #f1ede6; --glow: rgba(225,237,250,1);
+}
+/* Slumber Cloud: midnight and cream, amber spark, Inria Serif with italics */
+.bp[data-brand="slumbercloud"] {
+  --ink: #1b1b33; --muted: #62626f; --page: #fdfaf2; --band: #f5f1e8; --surface: #ffffff;
+  --line: rgba(27,27,51,.16); --accent: #984631; --mark: #fbac16; --hover: rgba(251,172,22,.14); --active: #ffe2a8;
+  --card-1: #ffffff; --card-2: #ffe9bf; --card-3: #e3e5f0;
+  --deep: #1b1b33; --deep-accent: #ffc95c; --btn: #fdfaf2; --btn-ink: #1b1b33;
+  --display: "Inria Serif", Georgia, serif; --body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --d-weight: 400; --d-track: -.025em; --d-lead: 1.06; --accent-style: italic;
+  --radius: .75rem; --frame: #1b1b33; --glow: rgba(251,172,22,.32);
+}
+/* UPLIFT Desk: deep blue on white, sky-blue rule from the logo, editorial serif over Open Sans */
+.bp[data-brand="upliftdesk"] {
+  --ink: #1a1a1a; --muted: #5c5c5c; --page: #ffffff; --band: #f2f5f8; --surface: #ffffff;
+  --line: rgba(8,64,111,.2); --accent: #08406f; --mark: #3fa9dc; --hover: #f0f6fa; --active: #d5e9f5;
+  --card-1: #ffffff; --card-2: #ffffff; --card-3: #ffffff;
+  --deep: #0a2f52; --deep-accent: #8fd0f0; --btn: #ffffff; --btn-ink: #08406f;
+  --display: "Newsreader", Georgia, serif; --body: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --d-weight: 500; --d-track: -.03em; --d-lead: 1.03; --accent-style: normal;
+  --radius: .4rem; --frame: #12100e; --glow: rgba(63,169,220,.3);
+}
+
+.bp { overflow-x: clip; font-family: var(--body); color: var(--ink); background: var(--page); -webkit-font-smoothing: antialiased; }
+.bp-display { font-family: var(--display); font-weight: var(--d-weight); letter-spacing: var(--d-track); line-height: var(--d-lead); text-wrap: balance; }
+.bp-accent { color: var(--accent); font-style: var(--accent-style); }
+.bp h1 .bp-accent { display: block; }
+.bp-label { font-size: .8rem; font-weight: 600; line-height: 1.5; }
+.bp-muted { color: var(--muted); }
+
+.bp-chip { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .4rem .85rem; background: var(--surface); border: 1px solid var(--line); color: var(--accent); }
+.bp-facts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; color: var(--muted); }
+.bp-dot { width: 5px; height: 5px; border-radius: 999px; background: var(--mark); }
+
+.bp-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: .9rem 1.7rem; font-size: .98rem; font-weight: 600; transition: transform .15s ease, opacity .15s ease; }
+.bp-btn:hover { transform: translateY(-2px); }
+.bp-btn:active { transform: none; opacity: .85; }
+.bp-btn:focus-visible { outline: 3px solid var(--deep-accent); outline-offset: 3px; }
+.bp-btn-main { background: var(--btn); color: var(--btn-ink); }
+.bp-btn-alt { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
+
+/* player frame */
+.bp-player .reel { --reel-accent: var(--mark) !important; }
+.bp-player .reel > div:first-child { background: var(--frame); border: 1px solid var(--line); border-radius: 2rem; padding: .45rem; box-shadow: 0 30px 60px -24px rgba(0,0,0,.45); }
+.bp-player .reel > div:first-child > div { border-radius: 1.6rem; }
+.bp-glow { position: absolute; inset: 6% -8% 2%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); pointer-events: none; }
+
+/* tap-to-jump moments */
+.bp-moments { border-top: 1px solid var(--line); }
+.bp-moment { display: flex; width: 100%; align-items: center; gap: .9rem; text-align: left; padding: .7rem .2rem; border-bottom: 1px solid var(--line); color: var(--ink); transition: background-color .2s ease, padding .2s ease; }
+.bp-moment:hover { background: var(--hover); padding-left: .6rem; }
+.bp-moment:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bp-moment-t { flex: none; width: 3.2rem; border-radius: 999px; padding: .15rem 0; text-align: center; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid var(--line); background: var(--surface); color: var(--accent); }
+.bp-moment-play { margin-left: auto; margin-right: .6rem; flex: none; color: var(--accent); opacity: .4; transition: opacity .2s; }
+.bp-moment:hover .bp-moment-play, .bp-moment[aria-current="true"] .bp-moment-play { opacity: 1; }
+.bp .bp-moment[aria-current="true"] { background: var(--active); padding-left: .6rem; }
+
+/* cards, next panel */
+.bp-band { background: var(--band); }
+.bp-card { border-radius: var(--radius); padding: 1.6rem; border: 1px solid var(--line); }
+.bp-card-1 { background: var(--card-1); }
+.bp-card-2 { background: var(--card-2); }
+.bp-card-3 { background: var(--card-3); }
+.bp-card-num { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: var(--accent); color: #fff; }
+.bp-next { border-radius: calc(var(--radius) * 1.4); background: var(--deep); color: #fff; }
+.bp-next .bp-accent, .bp-next-label { color: var(--deep-accent); }
+.bp-tick { flex: none; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 999px; background: var(--deep-accent); color: var(--deep); font-weight: 700; font-size: .75rem; margin-top: 1px; }
+
+/* UPLIFT's logo underline, on the headline's second line */
+.bp[data-brand="upliftdesk"] h1 .bp-accent { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: .14em; }
+
+@media (prefers-reduced-motion: reduce) { .bp *, .bp *::before { transition: none !important; } }

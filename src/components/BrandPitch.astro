@@ -1,0 +1,129 @@
+---
+/**
+ * Shared private spec-pitch page: same layout, structure and flow as /pluto,
+ * themed per brand through [data-brand] in src/styles/pitch.css. Content: src/pitches.ts.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import ReelPlayer from "./ReelPlayer.astro";
+import { SITE } from "../config";
+import type { Pitch } from "../pitches";
+import "../styles/pitch.css";
+
+interface Props { pitch: Pitch }
+const { pitch: p } = Astro.props;
+const v = p.video;
+const reply = `mailto:${SITE.email}?subject=${encodeURIComponent(`Re: ${p.brand} video`)}`;
+const askMail = `mailto:${SITE.email}?subject=${encodeURIComponent(`${p.brand} video: quick question`)}`;
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+---
+
+<BaseLayout
+  title={`For ${p.brand} · ${SITE.name}`}
+  description={`A private spec video for ${p.brand} from ${SITE.name}.`}
+  noIndex={true}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${p.fonts}&display=swap`} />
+    <link rel="preload" as="image" href={v.poster} />
+  </Fragment>
+
+  <SiteHeader minimal />
+
+  <main class="bp" data-brand={p.slug}>
+    <!-- OPENING + VIDEO -->
+    <section class="mx-auto grid max-w-6xl gap-x-16 gap-y-8 px-5 pb-16 pt-8 md:grid-cols-[1.05fr_0.95fr] md:grid-rows-[auto_auto_1fr] md:gap-y-0 md:px-8 md:pb-24 md:pt-16">
+      <!-- A: opener -->
+      <div data-hero class="md:col-start-1 md:row-start-1">
+        <span class="bp-chip bp-label">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+          Private · For the {p.brand} team
+        </span>
+        <p class="bp-label bp-facts mt-6">
+          {p.facts.map((f, i) => (<>{i > 0 && <span class="bp-dot" aria-hidden="true"></span>}<span>{f}</span></>))}
+        </p>
+        <h1 class="bp-display mt-4 text-[clamp(2.3rem,5.2vw,4.2rem)]">
+          {p.headline[0]} <span class="bp-accent">{p.headline[1]}</span>
+        </h1>
+      </div>
+
+      <!-- B: the video (right column on a laptop, straight after the opener on a phone) -->
+      <div data-hero class="relative md:col-start-2 md:row-span-3 md:row-start-1 md:self-start">
+        <div class="bp-glow" aria-hidden="true"></div>
+        <div class="bp-player relative mx-auto w-full max-w-[380px]">
+          <ReelPlayer id={p.slug} src={v.src} poster={v.poster} title={`${p.brand}: ${v.title}`} length={v.length} accent="cobalt" preload="auto" />
+        </div>
+        <p class="bp-label bp-muted mt-5 text-center">{v.title} · {v.length} · Unofficial spec</p>
+      </div>
+
+      <!-- A2: opener copy (under the video on a phone, under the headline on a laptop) -->
+      <div data-hero class="md:col-start-1 md:row-start-2 md:pt-5">
+        <p class="max-w-xl text-[1.02rem] leading-relaxed md:text-lg">{p.opener}</p>
+      </div>
+
+      <!-- C: tap-to-jump -->
+      <div data-hero class="md:col-start-1 md:row-start-3 md:pt-8">
+        <p class="bp-label bp-muted">Tap a moment to jump to it</p>
+        <ol class="bp-moments mt-2">
+          {p.moments.map((m) => (
+            <li>
+              <button type="button" data-seek={p.slug} data-time={m.t} class="bp-moment">
+                <span class="bp-moment-t">{fmt(m.t)}</span>
+                <span class="font-medium">{m.label}</span>
+                <svg class="bp-moment-play" width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- WHERE IT RUNS -->
+    <section class="bp-band">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+        <div data-reveal class="max-w-2xl">
+          <p class="bp-label bp-muted">Where it runs</p>
+          <h2 class="bp-display mt-3 text-[clamp(2rem,4.4vw,3.4rem)]">One video, <span class="bp-accent">working right away.</span></h2>
+        </div>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          {p.uses.map((u, i) => (
+            <article data-reveal class={`bp-card bp-card-${i + 1} flex flex-col gap-4`}>
+              <span class="bp-card-num">0{i + 1}</span>
+              <h3 class="bp-display text-[1.6rem] !leading-tight">{u.title}</h3>
+              <p class="leading-relaxed">{u.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT + SIGN-OFF -->
+    <section class="px-5 py-16 md:px-8 md:py-24">
+      <div data-reveal class="bp-next mx-auto max-w-6xl p-8 md:p-14">
+        <p class="bp-label bp-next-label">What's next</p>
+        <h2 class="bp-display mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Final version <span class="bp-accent">within 72 hours of your notes.</span></h2>
+        <ul class="mt-8 grid gap-4 md:grid-cols-3">
+          {p.next.map((item) => (
+            <li class="flex items-start gap-3 text-[1.02rem] text-white/90"><span class="bp-tick" aria-hidden="true">✓</span>{item}</li>
+          ))}
+        </ul>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href={reply} class="bp-btn bp-btn-main">Reply with notes</a>
+          <a href={askMail} class="bp-btn bp-btn-alt">Ask a question</a>
+        </div>
+        <p class="mt-6 text-sm text-white/80">Or email <a href={`mailto:${SITE.email}`} class="font-medium text-white underline decoration-1 underline-offset-4">{SITE.email}</a></p>
+      </div>
+
+      <div data-reveal class="mx-auto mt-14 max-w-6xl text-center">
+        <p class="bp-display text-[clamp(2.2rem,5vw,3.4rem)]">Thanks,<br />{SITE.name}</p>
+        <p class="bp-label bp-muted mt-4">{SITE.role}</p>
+      </div>
+      <p class="bp-muted mx-auto mt-12 max-w-3xl text-center text-sm">
+        Unofficial spec work by {SITE.name}. Not commissioned by or affiliated with {p.brand}; brand names belong to their owners.
+      </p>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
