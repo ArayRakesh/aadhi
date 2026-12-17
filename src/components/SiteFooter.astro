@@ -1,14 +1,16 @@
 ---
 import Wordmark from "./Wordmark.astro";
 import { SITE } from "../config";
+interface Props { /** The page already ends on the big name */ signed?: boolean }
+const { signed = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-line bg-canvas text-ink">
+<footer class:list={["bg-canvas text-ink", !signed && "border-t border-line"]}>
   <div class="wrap flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
     <div>
-      <p class="text-[2.4rem] leading-none"><span class="sr-only">{SITE.name}</span><Wordmark /></p>
-      <p class="mt-4 text-sm text-muted">{SITE.role}. Directed by {SITE.director}. © {year}</p>
+      {!signed && <p class="mb-4 text-[2.4rem] leading-none"><span class="sr-only">{SITE.name}</span><Wordmark /></p>}
+      <p class="text-sm text-muted">{SITE.role}. Directed by {SITE.director}. © {year}</p>
     </div>
     <nav class="flex flex-wrap gap-x-7 gap-y-2 text-[0.95rem] text-muted" aria-label="Footer">
       <a href="/#work" class="py-1 hover:text-ink">Films</a>

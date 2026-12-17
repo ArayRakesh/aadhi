@@ -1,0 +1,30 @@
+---
+/**
+ * Letters with film moving inside them. The film sits behind a white sheet with black letters,
+ * and "screen" blending turns the black into a window. Only works on a white background.
+ * Footage: public/videos/type-loop.mp4, graded dark so the words stay readable.
+ */
+---
+
+<span class="film-text">
+  <video data-type-loop src="/videos/type-loop.mp4" poster="/videos/type-loop.jpg" muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
+  <span class="sheet"><slot /></span>
+</span>
+
+<style>
+  .film-text { position: relative; display: block; width: fit-content; isolation: isolate; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .film-text video { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: cover; }
+  .sheet { position: relative; display: block; margin-bottom: -0.14em; padding-bottom: 0.14em; background: #fff; color: #000; mix-blend-mode: screen; }
+</style>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const watch = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting }) => {
+    const v = target as HTMLVideoElement;
+    // The opening row's pause button stops these too
+    if (isIntersecting && !still && !document.documentElement.hasAttribute("data-still")) v.play().catch(() => {});
+    else v.pause();
+  }));
+  document.querySelectorAll("[data-type-loop]").forEach((v) => watch.observe(v));
+  addEventListener("dazmo:motion", () => document.querySelectorAll<HTMLVideoElement>("[data-type-loop]").forEach((v) => { watch.unobserve(v); watch.observe(v); }));
+</script>

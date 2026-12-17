@@ -5,31 +5,35 @@ import SiteFooter from "../components/SiteFooter.astro";
 import WelcomeBack from "../components/WelcomeBack.astro";
 import FilmPlayer from "../components/FilmPlayer.astro";
 import OpenUp from "../components/OpenUp.astro";
+import LookInside from "../components/LookInside.astro";
+import FilmText from "../components/FilmText.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { SITE } from "../config";
 import { FILMS, CATEGORIES } from "../films";
 
 // The opening row, in order. Pick films that look good next to each other.
 const slices = ["zalto", "carepod", "smith", "humanscale", "audeze", "stanley", "bigberkey", "cleancult"].map((id) => FILMS.find((f) => f.id === id)!);
+// The films section takes on this color while someone points at the film
+const tints: Record<string, string> = { zalto: "#dcdcf5", smith: "#fbd9cd", carepod: "#f8e9c0", audeze: "#f1e2c4", humanscale: "#f7dfb6", stanley: "#d3e8f2", bigberkey: "#cbe9ee", pluto: "#d5e6f5", slumbercloud: "#d6e1f7", "360cookware": "#fcdcbd", artoftea: "#f3d5c8", upliftdesk: "#eaded2", cleancult: "#fbe59d", castile: "#d3efe2" };
 const SHOWN = 7; // films in the grid before "Show all films"
 
 // Four reasons good products get passed over, each told with a different film.
 // Clips are cut from the reels in public/videos.
 const reasons = [
-  { color: "#f4e3b8", film: "carepod", thought: "My throat hurts because it's cold out.",
-    title: "They don't know they have the problem",
+  { color: "#f4e3b8", deep: "#5b2c00", hot: "#b04300", film: "carepod", thought: "My throat hurts because it's cold out.",
+    title: "They don't know they <em>have the problem</em>",
     body: "It isn't the cold. It's what heating does to winter air. So the film fills a warm bedroom with desert sand, and dry air becomes something you can see. By the time the humidifier appears, you already want one.",
     gain: "You reach people who were never searching for you." },
-  { color: "#d9d6ee", film: "zalto", thought: "It's a wine glass. How different can it be?",
-    title: "It looks like all the others",
+  { color: "#d9d6ee", deep: "#231a66", hot: "#4a35d4", film: "zalto", thought: "It's a wine glass. How different can it be?",
+    title: "It looks like <em>all the others</em>",
     body: "So the film shows the part you can't see: the vapor rising off the wine. In the right glass it gathers in a ring at the rim and leaves the middle calm. You smell the wine, not the alcohol.",
     gain: "You get compared on what you do better, instead of what you cost." },
-  { color: "#cfe3e6", film: "bigberkey", thought: "A filter is a filter.",
-    title: "The facts are too big to picture",
+  { color: "#cfe3e6", deep: "#053c47", hot: "#00748a", film: "bigberkey", thought: "A filter is a filter.",
+    title: "The facts are <em>too big to picture</em>",
     body: "Nobody can imagine how much surface is packed inside carbon. So the film lays two teaspoons of it out as a football field, then flies you through the tunnels inside.",
     gain: "People remember it, and they repeat it to someone else." },
-  { color: "#e3d8cb", film: "upliftdesk", thought: "I can get a desk for $250.",
-    title: "It costs more today and less later",
+  { color: "#e3d8cb", deep: "#4a1f17", hot: "#b23a1c", film: "upliftdesk", thought: "I can get a desk for $250.",
+    title: "It costs more today and <em>less later</em>",
     body: "The film buys the $250 desk once. Then again. Then a third time. Next to it stands one desk with a 15-year warranty, and the cheap one is suddenly the expensive one.",
     gain: "You can hold your price and skip the discount." },
 ];
@@ -67,9 +71,9 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <!-- Opening: point at a film to open it, click to watch it -->
     <section class="hero">
       <div class="wrap hero-top">
-        <h1 data-hero class="display">We show people what your product photos can't.</h1>
+        <h1 data-hero class="display">We show people <FilmText>what your product photos can't.</FilmText></h1>
         <div data-hero class="hero-side">
-          <p class="text-lg leading-relaxed text-muted">Some products are better for reasons nobody can see. {SITE.name} is a 3D film studio that finds that reason and turns it into a short film people understand, remember and pass on.</p>
+          <p class="text-lg leading-relaxed text-muted"><strong class="font-semibold text-ink">{SITE.name} is the 3D film studio for products that are better than they look.</strong> We find the part nobody can see and turn it into a short film people understand, remember and pass on.</p>
           <div class="mt-6 flex flex-wrap items-center gap-3">
             <a href="#contact" data-topic="pilot" class="btn btn-primary">Start a project</a>
             <a href="#open" class="btn btn-quiet">See what we mean</a>
@@ -99,19 +103,19 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 
     <!-- APPROACH: four reasons people don't buy -->
     <section id="story" class="scroll-mt-16 pt-24 md:pt-40">
-      <div class="wrap grid gap-x-16 gap-y-6 pb-16 md:grid-cols-[1.5fr_1fr] md:items-end md:pb-28">
-        <h2 data-reveal class="display h2">Every good product has its own reason for being overlooked.</h2>
-        <p class="text-lg leading-relaxed text-muted">So no two films start the same way. We begin with what the shopper is thinking, then build the film that changes their mind. Here are four.</p>
+      <div class="wrap pb-20 md:pb-36">
+        <h2 id="light" class="display">{"Every good product has its own reason for being overlooked.".split(" ").map((w) => <><span>{w}</span>{" "}</>)}</h2>
+        <p data-reveal class="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:mt-12 md:text-xl md:leading-relaxed">So no two films start the same way. We begin with what the shopper is thinking, then build the film that changes their mind. Here are four.</p>
       </div>
       <ol>
         {reasons.map((r, i) => (
-          <li class="beat" style={`background:${r.color}`}>
+          <li class="beat" style={`background:${r.color};--deep:${r.deep};--hot:${r.hot}`}>
             <div class="wrap beat-in">
               <div>
-                <p class="text-lg md:text-xl">The shopper thinks: “{r.thought}”</p>
-                <h3 class="display mt-4 max-w-[14ch] text-[clamp(2.1rem,4.6vw,4.2rem)]">{r.title}</h3>
+                <p class="thought"><span class="sr-only">The shopper thinks: </span>“{r.thought}”</p>
+                <h3 class="display tone mt-6 max-w-[13ch] text-[clamp(2.4rem,5.4vw,5.2rem)]" set:html={r.title} />
                 <p class="mt-6 max-w-xl text-lg leading-relaxed md:text-xl md:leading-relaxed">{r.body}</p>
-                <p class="mt-6 max-w-xl text-lg font-semibold md:text-xl">{r.gain}</p>
+                <p class="gain-line">{r.gain}</p>
                 <button type="button" class="watch" data-watch={r.film}>
                   <span><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg></span>
                   Watch the film
@@ -126,13 +130,16 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 
     <!-- WHAT IT DOES FOR THE BUSINESS -->
     <section id="results" class="wrap scroll-mt-16 py-24 md:py-40">
-      <h2 data-reveal class="display h2 max-w-[17ch]">When people get it, the business feels it.</h2>
+      <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
+        <h2 data-reveal class="display h2 tone teal">The best ambassador your brand <em>will ever have.</em></h2>
+        <p data-reveal class="text-lg leading-relaxed text-muted">Your film explains your product the same way every time, at any hour, to people you'll never meet.</p>
+      </div>
       <div class="results">
-        <div class="results-clip" data-reveal><video data-clip data-src="/videos/story/tea.mp4" poster="/videos/story/tea.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <LookInside />
         <dl>
           {gains.map((g) => (
             <div class="gain" data-reveal>
-              <dt class="display text-[clamp(1.6rem,2.5vw,2.3rem)]">{g.title}</dt>
+              <dt class="display tone teal text-[clamp(1.7rem,2.8vw,2.6rem)]">{g.title}</dt>
               <dd class="mt-4 text-lg leading-relaxed text-muted">{g.body}</dd>
             </div>
           ))}
@@ -143,9 +150,9 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <!-- FILMS -->
     <section id="work" class="scroll-mt-16 bg-card py-24 md:py-36">
       <div class="wrap">
-        <div class="flex flex-col justify-between gap-7 md:flex-row md:items-end">
+        <div class="grid gap-8 md:gap-10">
           <div>
-            <h2 data-reveal class="display h2">Films</h2>
+            <h2 data-reveal class="display h2 tone red max-w-[20ch]">See how interesting a <em>water filter</em> can be.</h2>
             <p class="mt-4 max-w-lg text-lg text-muted">Best with sound. These are concept films we made on our own initiative. They weren't commissioned by the brands shown.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter films">
@@ -157,7 +164,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
         <ul class="grid-films mt-12 md:mt-16">
           {FILMS.map((f, i) => (
             <li data-cat={f.category} data-extra={i >= SHOWN ? "" : undefined} hidden={i >= SHOWN} style={`view-transition-name:film-${f.id}`}>
-              <button type="button" class="film" data-watch={f.id}>
+              <button type="button" class="film" data-watch={f.id} data-tint={tints[f.id]}>
                 <span class="film-frame">
                   <img src={f.poster} alt="" width="720" height="1280" loading="lazy" />
                   <video data-src={f.preview} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
@@ -182,7 +189,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <!-- CRAFT -->
     <section id="process" class="wrap scroll-mt-16 py-24 md:py-40">
       <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
-        <h2 data-reveal class="display h2">Every second on screen is a decision.</h2>
+        <h2 data-reveal class="display h2 tone blue">Every second on screen <em>is a decision.</em></h2>
         <p class="text-lg leading-relaxed text-muted">{SITE.director} directs each film personally, from the first question to the final frame. The person you talk to is the person making it.</p>
       </div>
       <ol class="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:mt-20 md:gap-x-6 lg:grid-cols-4">
@@ -194,7 +201,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
               {i === 2 && <div class="strip">{[1, 2, 3].map((n) => <img src={`/images/process-motion-${n}.jpg`} alt={["The pillow closed", "The pillow starting to open", "The pillow fully open"][n - 1]} width="480" height="320" loading="lazy" />)}</div>}
               {i === 3 && <img src="/images/process-final.jpg" class="whole" alt="Finished vertical frame with a caption" width="540" height="960" loading="lazy" />}
             </div>
-            <h3 class="display mt-6 text-xl md:text-2xl">{s.title}</h3>
+            <h3 class="display tone blue mt-6 text-xl md:text-2xl">{s.title}</h3>
             <p class="mt-3 text-[0.97rem] leading-relaxed text-muted">{s.body}</p>
           </li>
         ))}
@@ -205,7 +212,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <section id="pricing" class="scroll-mt-16 bg-[#cfe0f7] py-24 md:py-36">
       <div class="wrap">
         <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
-          <h2 data-reveal class="display h2">Start with one film. Build from there.</h2>
+          <h2 data-reveal class="display h2 tone cobalt">Start with one film. <em>Build from there.</em></h2>
           <p class="text-lg leading-relaxed">Everything is included: the idea, the script, the 3D, the voiceover timing and every version you need to post and advertise.</p>
         </div>
 
@@ -264,7 +271,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 
     <!-- QUESTIONS -->
     <section id="questions" class="wrap grid scroll-mt-16 gap-x-16 gap-y-10 py-24 md:py-40 lg:grid-cols-[1fr_1.5fr]">
-      <h2 data-reveal class="display h2">Questions</h2>
+      <h2 data-reveal class="display h2 tone cobalt">Good questions, <em>straight answers.</em></h2>
       <div class="divide-y divide-line border-y border-line">
         {faqs.map((f, i) => (
           <details class="group" open={i === 0}>
@@ -282,23 +289,43 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <section id="contact" class="scroll-mt-16 bg-[#f4e3b8] py-24 md:py-36">
       <div class="wrap grid gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <h2 data-reveal class="display h2">What do people not get about your product?</h2>
+          <h2 data-reveal class="display h2 tone rust">What do people <em>not get</em> about your product?</h2>
           <p class="mt-7 max-w-md text-lg leading-relaxed md:text-xl md:leading-relaxed">Tell us in a sentence or two, and add a link. {SITE.director} reads every message and replies by email with an idea for your film.</p>
         </div>
         <div class="rounded-[1.6rem] bg-white p-6 md:p-10"><ContactForm /></div>
       </div>
     </section>
+    <div class="sign-off" aria-hidden="true"><FilmText>dazmo</FilmText></div>
   </main>
 
-  <SiteFooter />
+  <div id="cursor" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3.5v13l11-6.5z"/></svg>Play</div>
+  <SiteFooter signed />
   <FilmPlayer />
 </BaseLayout>
 
 <style>
-  .h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); letter-spacing: -0.035em; line-height: 1.02; }
+  .h2 { font-size: clamp(2.6rem, 6vw, 5.8rem); letter-spacing: -0.04em; line-height: 1; }
+  /* Each section's words take two colors from the film it shows: one deep, one bright */
+  .tone { color: var(--deep); font-weight: 600; }
+  .tone :global(em) { font-style: normal; color: var(--hot); }
+  .teal { --deep: #053c47; --hot: #00849c; }
+  .red { --deep: #5a1208; --hot: #d93a1a; }
+  .blue { --deep: #0c2a4d; --hot: #1f7ac4; }
+  .cobalt { --deep: #0b1f66; --hot: #1d5bff; }
+  .rust { --deep: #5b2c00; --hot: #b04300; }
+
+  #light { max-width: 13ch; font-size: clamp(3rem, 9.2vw, 9.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; color: var(--color-cobalt); }
+
+  .sign-off { overflow: hidden; padding: clamp(3rem, 8vw, 8rem) 0 clamp(1rem, 3vw, 3rem); }
+  .sign-off :global(.film-text) { margin-inline: auto; font-family: "Bricolage Grotesque", var(--font-display); font-size: 31vw; font-weight: 800; letter-spacing: -0.055em; line-height: 0.95; }
+
+  .sign-off :global(.sheet) { padding-right: 0.07em; }
+
+  #cursor { position: fixed; left: 0; top: 0; z-index: 30; display: flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.25rem; border-radius: 999px; background: var(--color-cobalt); color: #fff; font-weight: 600; pointer-events: none; opacity: 0; scale: 0.6; transition: opacity 0.2s ease, scale 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  #cursor[data-on] { opacity: 1; scale: 1; }
 
   .hero-top { display: grid; gap: 1.6rem; padding-block: 1.8rem 2.2rem; }
-  .hero h1 { font-size: clamp(2.8rem, 5.9vw, 6.4rem); letter-spacing: -0.04em; line-height: 0.98; }
+  .hero h1 { font-size: clamp(2.9rem, 5.9vw, 6.5rem); letter-spacing: -0.045em; color: #0b1f66; line-height: 0.98; }
   @media (min-width: 900px) { .hero-top { grid-template-columns: minmax(0, 1.75fr) minmax(20rem, 1fr); align-items: end; gap: 4rem; padding-block: 2.6rem 2.8rem; } }
 
   /* One film is open at its own 9:16 shape; the rest share what's left, edge to edge. */
@@ -321,12 +348,16 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   #slices-toggle[data-paused] .i-play { display: block; }
 
   /* Each reason slides over the last, on screens tall enough to show a whole one. */
+  .beat { border-radius: 1.8rem 1.8rem 0 0; color: var(--deep); }
+  .beat + .beat { margin-top: -1.8rem; }
+  .thought { display: inline-block; padding: 0.7rem 1.2rem; border-radius: 1.3rem 1.3rem 1.3rem 0.3rem; background: #fff; font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 500; }
+  .gain-line { max-width: 36rem; margin-top: 1.6rem; color: var(--hot); font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
   .beat-in { display: grid; gap: 2.4rem; padding-block: 3.5rem; }
   .beat-clip { justify-self: center; height: min(62svh, 34rem); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 1.4rem; }
   .beat-clip video { width: 100%; height: 100%; object-fit: cover; }
   .watch { display: inline-flex; align-items: center; gap: 0.9rem; margin-top: 1.8rem; font-size: 1.05rem; font-weight: 600; }
-  .watch span { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: var(--color-ink); color: #fff; transition: background-color 0.2s ease; }
-  .watch:hover span { background: var(--color-cobalt); }
+  .watch span { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: var(--hot); color: #fff; transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .watch:hover span { scale: 1.12; }
   @media (min-width: 900px) {
     .beat-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5rem; min-height: calc(100svh - 4rem); }
     .beat-clip { height: min(calc(100svh - 9rem), 46rem); margin-right: clamp(0rem, 5vw, 5rem); }
@@ -334,19 +365,17 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   @media (min-width: 900px) and (min-height: 700px) { .beat { position: sticky; top: 4rem; } }
 
   .results { display: grid; gap: 2.5rem; margin-top: 3rem; }
-  .results-clip { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.6rem; background: #2a1109; }
-  .results-clip video { width: 100%; height: 100%; object-fit: cover; }
   .gain { padding-block: 2rem; border-top: 1px solid var(--color-line); }
   @media (min-width: 900px) {
     .results { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 6rem; margin-top: 5rem; }
-    .results-clip { border-radius: 2rem; }
     .gain { padding-block: 2.6rem; }
     .gain:first-child { border-top: 0; }
   }
 
+  #work { transition: background-color 0.6s ease; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .filters button { min-height: 2.75rem; padding: 0.55rem 1.1rem; border-radius: 999px; font-weight: 500; transition: background-color 0.2s ease; }
-  .filters button:hover { background: #e2e5ea; }
+  .filters button:hover { background: rgb(20 22 28 / 0.08); }
   .filters button[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
 
   .grid-films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 0.9rem; }
@@ -372,6 +401,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .plan { border-radius: 1.8rem; padding: clamp(1.5rem, 3.2vw, 3rem); }
   .plan-first { display: grid; gap: 2.5rem; background: #fff; }
   .plan-month { display: flex; flex-direction: column; background: var(--color-cobalt); color: #fff; }
+  .plan-first .price { color: var(--color-cobalt); }
   .price { margin-top: 1.2rem; font-size: clamp(4rem, 7.4vw, 6.6rem); letter-spacing: -0.05em; line-height: 0.95; }
   .price-sm { max-width: 8ch; font-size: clamp(2.8rem, 4.5vw, 4rem); line-height: 1; }
   .ticks { display: grid; gap: 0.8rem; margin-block: 1.9rem 2.4rem; }
@@ -398,6 +428,9 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 </style>
 
 <script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const canHover = matchMedia("(hover: hover)").matches;
@@ -426,6 +459,8 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     moving = on;
     toggle.toggleAttribute("data-paused", !on);
     toggle.setAttribute("aria-label", on ? "Pause moving previews" : "Play moving previews");
+    document.documentElement.toggleAttribute("data-still", !on);
+    dispatchEvent(new Event("dazmo:motion"));
     run();
   };
   toggle.addEventListener("click", () => setMoving(!moving));
@@ -458,6 +493,36 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   pay.addEventListener("input", count);
   pay.addEventListener("submit", (e) => e.preventDefault());
   count();
+
+  // Words that light up, and panels that slide over each other, tied to the scroll
+  if (!reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo("#light span", { opacity: 0.16 }, { opacity: 1, stagger: 0.5, ease: "none", scrollTrigger: { trigger: "#light", start: "top 78%", end: "bottom 55%", scrub: 0.4 } });
+    const beats = gsap.utils.toArray<HTMLElement>(".beat");
+    beats.forEach((beat, i) => {
+      gsap.fromTo(beat.querySelector(".beat-clip"), { y: 110, rotate: 4 }, { y: 0, rotate: 0, ease: "none", scrollTrigger: { trigger: beat, start: "top 95%", end: "top 15%", scrub: 0.4 } });
+      const next = beats[i + 1];
+      if (next && matchMedia("(min-width: 900px) and (min-height: 700px)").matches)
+        gsap.to(beat.querySelector(".beat-in"), { scale: 0.93, opacity: 0.35, ease: "none", scrollTrigger: { trigger: next, start: "top 85%", end: "top 10%", scrub: 0.3 } });
+    });
+  }
+
+  // "Play" follows the mouse over films
+  const cursor = document.querySelector<HTMLElement>("#cursor")!;
+  if (canHover) addEventListener("pointermove", (e) => {
+    const over = e.pointerType === "mouse" && (e.target as Element).closest?.(".slice, .film-frame");
+    cursor.toggleAttribute("data-on", !!over);
+    if (over) cursor.style.translate = `${e.clientX + 14}px ${e.clientY + 14}px`;
+  }, { passive: true });
+
+  // The films section takes the color of the film being looked at
+  const work = document.querySelector<HTMLElement>("#work")!;
+  document.querySelectorAll<HTMLElement>("[data-tint]").forEach((f) => {
+    const on = () => { work.style.backgroundColor = f.dataset.tint!; };
+    f.addEventListener("pointerenter", on);
+    f.addEventListener("focus", on);
+  });
+  work.addEventListener("pointerleave", () => { work.style.backgroundColor = ""; });
 
   // Film grid: preview on hover
   document.querySelectorAll<HTMLElement>(".film").forEach((card) => {

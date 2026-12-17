@@ -1,0 +1,68 @@
+---
+/**
+ * A lens over a product: the solid version on top, the see-through version inside the lens.
+ * Both stills come from the Big Berkey concept film and are registered to each other
+ * (public/images/lens-out.webp and lens-in.webp).
+ * Until someone touches it, the lens wanders by itself so it's never missed on a phone.
+ */
+---
+
+<div class="look">
+  <button type="button" id="lens" aria-pressed="false" aria-label="Look inside the whole product">
+    <img src="/images/lens-out.webp" alt="A steel water filter" width="900" height="1125" loading="lazy" draggable="false" />
+    <img class="inside" src="/images/lens-in.webp" alt="" width="900" height="1125" loading="lazy" draggable="false" />
+    <span class="ring" aria-hidden="true"></span>
+  </button>
+  <p class="mouse">Move over it to look inside. Click to see it all.</p>
+  <p class="touch">Slide across it to look inside. Tap to see it all.</p>
+</div>
+
+<style>
+  .look { --x: 50%; --y: 34%; --r: 7.5rem; }
+  #lens { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.6rem; cursor: none; touch-action: pan-y; user-select: none; }
+  #lens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .inside { clip-path: circle(var(--r) at var(--x) var(--y)); }
+  #lens[aria-pressed="true"] .inside { clip-path: circle(150% at var(--x) var(--y)); transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: -50% -50%; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1.2rem 3rem rgb(5 60 71 / 0.35), inset 0 0 1.6rem rgb(5 60 71 / 0.25); pointer-events: none; transition: opacity 0.3s ease; }
+  #lens[aria-pressed="true"] .ring { opacity: 0; }
+  .touch { display: none; }
+  @media (hover: none) { .mouse { display: none; } .touch { display: block; } }
+  .look p { margin-top: 1rem; color: var(--color-muted); }
+  @media (max-width: 899px) { .look { --r: 5.4rem; } }
+  @media (min-width: 900px) { #lens { border-radius: 2rem; } }
+  @media (prefers-reduced-motion: reduce) { #lens[aria-pressed="true"] .inside { transition: none; } }
+</style>
+
+<script>
+  const lens = document.querySelector<HTMLButtonElement>("#lens")!;
+  const box = lens.parentElement!;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let x = 0.5, y = 0.34, tx = x, ty = y, held = false, seen = false, running = false;
+
+  const frame = (now: number) => {
+    if (!seen) { running = false; return; }
+    if (!held && !reduce) {
+      tx = 0.5 + Math.sin(now / 1500) * 0.2;
+      ty = 0.46 + Math.sin(now / 2300) * 0.2;
+    }
+    x += (tx - x) * 0.14;
+    y += (ty - y) * 0.14;
+    box.style.setProperty("--x", `${(x * 100).toFixed(2)}%`);
+    box.style.setProperty("--y", `${(y * 100).toFixed(2)}%`);
+    requestAnimationFrame(frame);
+  };
+  const follow = (e: PointerEvent) => {
+    const r = lens.getBoundingClientRect();
+    held = true;
+    tx = (e.clientX - r.left) / r.width;
+    ty = (e.clientY - r.top) / r.height;
+  };
+  lens.addEventListener("pointermove", follow);
+  lens.addEventListener("pointerdown", follow);
+  lens.addEventListener("pointerleave", () => { held = false; });
+  lens.addEventListener("click", () => lens.setAttribute("aria-pressed", String(lens.getAttribute("aria-pressed") !== "true")));
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    if (seen && !running) { running = true; requestAnimationFrame(frame); }
+  }).observe(lens);
+</script>
