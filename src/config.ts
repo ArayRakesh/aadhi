@@ -6,15 +6,35 @@ export const SITE = {
   name: "Dazmo",                       // the studio: wordmark, page titles, home page
   url: "https://dazmo.space",
   turnstileSiteKey: "0x4AAAAAAGxFRfeaa4AC-PY-", // public; the secret lives in Cloudflare
-  role: "3D Film Studio",
-  tagline: "We show people what your product photos can't.",
+  role: "Content Strategy & 3D Films",
+  tagline: "We get products watched, shared and bought.",
   director: "Aray Rakesh",             // the person: signs the pitch pages
-  directorRole: "3D Commercial Director, Dazmo",
+  directorRole: "Content Strategist & 3D Director, Dazmo",
   availability: "Q1 2027 PILOT SLOTS OPEN",
   turnaround: "72-HOUR TURNAROUND",
   pilotPrice: "$1,000",
-  monthlyPrice: "$2,000 to $5,000",
 };
+
+// The Christmas offer. At `ends` every page goes back to the normal first package by itself.
+export const OFFER = {
+  ends: "2026-12-26T05:00:00Z",        // midnight at the end of December 25, US Eastern time
+  endsLabel: "December 25",
+};
+
+// Monthly plans, in the order they show. The price per film is worked out from price and films.
+// `not` lists what a plan leaves out, so people can see what the next one adds.
+export const PLANS = [
+  { name: "Starter", price: 2000, films: 2, line: "Keeps your page active with new films.",
+    items: ["Opening hooks and three ad cuts for every film", "Posting guidance: timing, caption, hashtags and cover"],
+    not: ["Monthly content strategy", "Monthly results review"] },
+  { name: "Growth", price: 2500, films: 4, best: true, line: "A film a week, with a strategy behind it.",
+    items: ["A content strategy plan every month: angles, audience and topics", "Opening hooks and three ad cuts for every film", "Posting guidance: timing, caption, hashtags and cover", "A monthly review of your Instagram views, saves and shares, so the next films build on what worked", "One consistent look people start to recognize"],
+    not: [] },
+  { name: "Scale", price: 5000, films: 6, line: "We run the whole thing for you.",
+    items: ["Everything in Growth", "We post the films on your accounts for you", "We plan and manage the posting schedule"],
+    not: [] },
+];
+export const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 // Video files live in /public/videos. Drop an .mp4 in with the exact name below.
 // Missing files show a dark studio placeholder instead of a broken player.

@@ -2,13 +2,14 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import OfferBar from "../components/OfferBar.astro";
 import WelcomeBack from "../components/WelcomeBack.astro";
 import FilmPlayer from "../components/FilmPlayer.astro";
 import OpenUp from "../components/OpenUp.astro";
 import LookInside from "../components/LookInside.astro";
 import FilmText from "../components/FilmText.astro";
 import ContactForm from "../components/ContactForm.astro";
-import { SITE } from "../config";
+import { SITE, OFFER, PLANS, usd } from "../config";
 import { FILMS, CATEGORIES } from "../films";
 
 // The opening row, in order. Pick films that look good next to each other.
@@ -39,39 +40,51 @@ const reasons = [
 ];
 
 const gains = [
-  { title: "More of the right people find you", body: "A film that teaches something gets watched by people who weren't shopping, and sent to the friend who needs it. That's reach an ordinary product ad has to pay for." },
-  { title: "They understand why you're different", body: "One idea, shown clearly, does the work of a long product page. Shoppers arrive already knowing what makes yours better." },
+  { title: "More of the right people find you", body: "A film that teaches something gets watched by people who weren't shopping, and sent to the friend who needs it. On Instagram, those shares are what carry you past your own followers." },
+  { title: "They stop, watch and respond", body: "The opening is written to stop the scroll and the story to hold them to the end. Along the way they learn what makes yours better, which gives them something to save, comment on and pass along." },
   { title: "You have more ways to win the sale", body: "Use the full film on your product page and in email, and run three different openings as ads. Keep spending on the one that brings in orders." },
 ];
 
+const strategy = [
+  { title: "Before the film, the plan", body: "We look at your product, your buyers and your Instagram, then choose the angle people are most likely to watch, save and share." },
+  { title: "In the film, the hook", body: "The first two seconds are written to stop the scroll. The story keeps people to the end, and gives them a reason to want the product." },
+  { title: "After the film, the reach", body: "You get the caption, hashtags, cover and posting time. On Growth and Scale, we review your numbers every month and plan the next films around what worked." },
+];
+
 const steps = [
-  { title: "Find the reason", body: "We look for the one thing shoppers need to understand about your product, and write the story around it." },
+  { title: "Plan the strategy", body: "We work out who should see this, the one thing they need to understand, and the hook that will make them stop. The story is written around it." },
   { title: "Design the look", body: "We build the product in 3D and settle the light, colors and type in three stills. You approve them before anything moves." },
   { title: "Bring it to life", body: "Camera, motion, voiceover and captions are timed to the story. You see the whole film and give your notes." },
-  { title: "Finish every version", body: "The final film in both shapes, with three openings made for testing as ads." },
+  { title: "Get it seen", body: "You get the film in both shapes and three openings to test as ads, plus the caption, hashtags, cover and posting time to go with it." },
 ];
 
-// Everything in the first film. Only list what every first film really gets.
+// Everything in the first package. Only list what every first package really gets.
 const included = [
-  { title: "The idea", items: ["The one reason worth filming, found for you", "An original story and script", "Three different openings, each with its own way in"] },
+  { title: "Content strategy", items: ["The angle most worth filming, found for you", "Who it's for, and why they'd share it", "A plan for what to film next, and why"] },
+  { title: "Hooks for reach", items: ["An opening written to stop the scroll", "An original story and script that holds people to the end", "Three different 5-second openings, ready to test as ads"] },
+  { title: "Posting guidance", items: ["When and where to post it", "Caption and hashtags, ready to paste", "A cover image made to earn the tap"] },
   { title: "The 3D", items: ["Your product built in 3D, from photos or CAD files", "Light, color and camera moves designed around it", "Three stills to approve before anything moves"] },
-  { title: "The finished film", items: ["30–60 seconds, with voiceover and captions timed to the story", "Full film in 9:16 and 4:5, for social, ads and your product page", "Three 5-second cuts, ready to test as ads"] },
-  { title: "The service", items: [`Directed personally by ${SITE.director}`, "A round of notes on the full film", "Legal and copy edits within 24 hours", "Delivered within 72 hours of starting"] },
+  { title: "The finished film", items: ["30–60 seconds, with voiceover and captions timed to the story", "Full film in 9:16 for Reels, TikTok and Shorts", "Full film in 4:5 for your feed, ads and product page"] },
+  { title: "The service", items: [`Directed personally by ${SITE.director}`, "A round of notes on the full film", "Legal and copy edits within 24 hours", "Each film delivered within 72 hours of starting it"] },
 ];
 
-const faqs = [
+const faqs: { q: string; a: string; offer?: "on" }[] = [
+  { q: "Are you a 3D studio or a content strategist?", a: "Both, and that's the point. A beautiful film does little if nobody sees it, and a good strategy needs something worth watching. We plan the angle and the hook, make the film, then help you post it so it reaches more people." },
+  { q: "How does the Christmas offer work?", offer: "on", a: `Book the ${SITE.pilotPrice} package by the end of ${OFFER.endsLabel}, US Eastern time, and you get two full films instead of one. The second gets its own script and hooks, and it can be for the same product or a different one.` },
+  { q: "Can you promise a number of views or sales?", a: "No, and be careful with anyone who does. No one controls what Instagram shows people. What we control is what earns reach: a strong hook, a story worth finishing and sharing, and good posting. On Growth and Scale we also review your numbers every month and adjust." },
   { q: "Which product should we start with?", a: "The one that sells best when you explain it in person. If customers say “oh, now I get it” after half a minute with you, that's the film to make first." },
-  { q: "We already have product videos and creator content. Why add this?", a: "Keep them. They show what your product looks like and who loves it. These films explain why it works, and they go where a camera can't: inside a material, into the air of a room, or fifteen years into the future." },
+  { q: "We already have product videos and creator content. Why add this?", a: "Keep them. They show what your product looks like and who loves it. These films give people a reason to stop and share, because they go where a camera can't: inside a material, into the air of a room, or fifteen years into the future. We plan them to work alongside what you already post." },
   { q: "Where can we use the film?", a: "On Reels, TikTok and Shorts, as paid ads, on your product page and in your emails. You get it in 9:16 and 4:5, plus three 5-second openings to test against each other." },
   { q: "How do you make sure it fits our brand?", a: "You approve three stills before anything moves, so the look is settled early. Then you see the full film and give a round of notes. Legal and copy edits are turned around in 24 hours." },
   { q: "What do you need from us?", a: "Product photos from a few angles, or CAD/STEP files if you have them, plus your brand guide. If you can send a sample, great, but it isn't required." },
   { q: "How soon can we have it?", a: "Most of the thinking happens before we animate anything. Once we start, you see stills on day one and the moving film on day two, and the finished film is delivered within 72 hours." },
-  { q: "What happens after the first film?", a: `If you want to keep going, monthly work gives you 3–4 films a month with one consistent look, for ${SITE.monthlyPrice} a month. If not, there's no retainer to cancel.` },
+  { q: "What happens after the first package?", a: `If you want to keep going, there are three monthly plans: ${PLANS.map((p) => `${p.name} with ${p.films} films for ${usd(p.price)}`).join(", ")}. Most of the value is in Growth. If one package was enough, there's no retainer to cancel.` },
 ];
 const arrow = "M4 10h12M11 5l5 5-5 5";
 ---
 
 <BaseLayout>
+  <OfferBar />
   <WelcomeBack />
   <SiteHeader cta={{ href: "#contact", label: "Start a project" }} />
 
@@ -79,9 +92,9 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <!-- Opening: point at a film to open it, click to watch it -->
     <section class="hero">
       <div class="wrap hero-top">
-        <h1 data-hero class="display">We show people <FilmText>what your product photos can't.</FilmText></h1>
+        <h1 data-hero class="display">We get products <FilmText>watched, shared and bought.</FilmText></h1>
         <div data-hero class="hero-side">
-          <p class="text-lg leading-relaxed text-muted"><strong class="font-semibold text-ink">{SITE.name} is the 3D film studio for products that are better than they look.</strong> We find the part nobody can see and turn it into a short film people understand, remember and pass on.</p>
+          <p class="text-lg leading-relaxed text-muted"><strong class="font-semibold text-ink">{SITE.name} is your content strategist and 3D film studio in one.</strong> We find the angle, make the film and help you post it, so your brand earns more reach, more views and more sales.</p>
           <div class="mt-6 flex flex-wrap items-center gap-3">
             <a href="#contact" data-topic="pilot" class="btn btn-primary">Start a project</a>
             <a href="#open" class="btn btn-quiet">See what we mean</a>
@@ -113,7 +126,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <section id="story" class="scroll-mt-16 pt-24 md:pt-40">
       <div class="wrap pb-20 md:pb-36">
         <h2 id="light" class="display">{"Every good product has its own reason for being overlooked.".split(" ").map((w) => <><span>{w}</span>{" "}</>)}</h2>
-        <p data-reveal class="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:mt-12 md:text-xl md:leading-relaxed">So no two films start the same way. We begin with what the shopper is thinking, then build the film that changes their mind. Here are four.</p>
+        <p data-reveal class="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:mt-12 md:text-xl md:leading-relaxed">So no two films start the same way. The strategy comes first: what the shopper is thinking, what would make them stop, and what they'd send to a friend. Then we build the film that changes their mind. Here are four.</p>
       </div>
       <ol>
         {reasons.map((r, i) => (
@@ -136,11 +149,24 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
       </ol>
     </section>
 
+    <!-- STRATEGY: more than the film -->
+    <section id="strategy" class="scroll-mt-16 bg-[#0b1f66] py-24 text-white md:py-36">
+      <div class="wrap">
+        <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
+          <h2 data-reveal class="display h2 tone sky">A great film nobody sees <em>sells nothing.</em></h2>
+          <p class="text-lg leading-relaxed text-white/85">So we don't hand you a video and disappear. We're the content strategist behind it too, from the first idea to the day it's posted.</p>
+        </div>
+        <dl class="strategy">
+          {strategy.map((s) => <div><dt class="display text-[clamp(1.6rem,2.4vw,2.2rem)]">{s.title}</dt><dd class="mt-4 text-lg leading-relaxed text-white/85">{s.body}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
     <!-- WHAT IT DOES FOR THE BUSINESS -->
     <section id="results" class="wrap scroll-mt-16 py-24 md:py-40">
       <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
         <h2 data-reveal class="display h2 tone teal">The best ambassador your brand <em>will ever have.</em></h2>
-        <p data-reveal class="text-lg leading-relaxed text-muted">Your film explains your product the same way every time, at any hour, to people you'll never meet.</p>
+        <p data-reveal class="text-lg leading-relaxed text-muted">Good content brings you reach, engagement and sales, at any hour, from people you'll never meet.</p>
       </div>
       <div class="results">
         <LookInside />
@@ -198,7 +224,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <section id="process" class="wrap scroll-mt-16 py-24 md:py-40">
       <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
         <h2 data-reveal class="display h2 tone blue">Every second on screen <em>is a decision.</em></h2>
-        <p class="text-lg leading-relaxed text-muted">{SITE.director} directs each film personally, from the first question to the final frame. The person you talk to is the person making it.</p>
+        <p class="text-lg leading-relaxed text-muted">{SITE.director} plans the strategy and directs each film personally. The person you talk to is the person making it.</p>
       </div>
       <ol class="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:mt-20 md:gap-x-6 lg:grid-cols-4">
         {steps.map((s, i) => (
@@ -220,18 +246,24 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <section id="pricing" class="scroll-mt-16 bg-[#cfe0f7] py-24 md:py-36">
       <div class="wrap">
         <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
-          <h2 data-reveal class="display h2 tone cobalt">Start with one film. <em>Build from there.</em></h2>
-          <p class="text-lg leading-relaxed">Everything is included: the idea, the script, the 3D, the voiceover timing and every version you need to post and advertise.</p>
+          <h2 data-reveal class="display h2 tone cobalt">Start with {SITE.pilotPrice}. <em>Grow every month.</em></h2>
+          <p class="text-lg leading-relaxed">Every package is made to bring your brand reach, views and engagement on Instagram, as well as explain your product. Your first one includes the strategy, the hooks, the film and how to post it.</p>
         </div>
 
         <div class="plans">
           <article class="plan plan-first">
             <div class="plan-text">
-              <h3 class="text-xl font-semibold">Your first film</h3>
+              <h3 class="text-xl font-semibold">Your first package</h3>
               <p class="display price">{SITE.pilotPrice}</p>
-              <p class="mt-4 max-w-sm text-lg leading-relaxed text-muted">One product, one fixed price, no retainer.</p>
-              <p class="mb-8 mt-6 max-w-[19rem] text-xl font-semibold leading-snug text-[#0b1f66]">No shoot to book, no crew to hire, no samples you have to send.</p>
-              <a href="#contact" data-topic="pilot" class="btn btn-primary">Start with one film</a>
+              <p class="mt-4 max-w-sm text-lg leading-relaxed text-muted" data-offer="off">One film with the strategy behind it. One fixed price, no retainer.</p>
+              <div class="xmas" data-offer="on">
+                <p class="font-semibold">Christmas offer</p>
+                <p class="display mt-1 text-[clamp(1.9rem,3vw,2.7rem)]">2 films instead of 1</p>
+                <p class="mt-3 leading-relaxed">The second is another full <span class="whitespace-nowrap">30–60</span> second film with its own script and hooks, for the same product or a different one.</p>
+                <p class="deadline">Book by {OFFER.endsLabel}<span class="whitespace-nowrap" data-days-left data-ends={OFFER.ends}></span></p>
+              </div>
+              <p class="mb-8 mt-6 max-w-sm text-xl font-semibold leading-snug text-[#0b1f66]">No shoot to book, no crew to hire, no samples you have to send.</p>
+              <a href="#contact" data-topic="pilot" class="btn btn-primary"><span data-offer="on">Get 2 films for {SITE.pilotPrice}</span><span data-offer="off">Start with one film</span></a>
             </div>
             <figure class="gives">
               <div class="gives-row">
@@ -246,7 +278,8 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
           </article>
 
           <div class="plan included">
-            <h4 class="display tone cobalt text-[clamp(1.5rem,2.2vw,2rem)]">Everything in your <em>first film</em></h4>
+            <h4 class="display tone cobalt text-[clamp(1.5rem,2.2vw,2rem)]">Everything in your <em>first package</em></h4>
+            <p class="mt-3 text-lg text-muted" data-offer="on">Until {OFFER.endsLabel}, you get two films made this way.</p>
             <div class="included-grid">
               {included.map((g) => (
                 <div>
@@ -257,16 +290,31 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
             </div>
           </div>
 
-          <article class="plan plan-month">
-            <h3 class="text-xl font-semibold">Monthly</h3>
-            <p class="display price price-sm">{SITE.monthlyPrice}</p>
-            <p class="mt-2 text-lg">a month, based on how many films you need</p>
-            <p class="mt-6 text-lg leading-relaxed">For brands with more than one story to tell. Each film builds on the last, so people start to recognize yours.</p>
-            <ul class="ticks">
-              {["3–4 films a month", "One consistent look across the series", "Starts after your first film"].map((t) => <li>{t}</li>)}
-            </ul>
-            <a href="#contact" data-topic="monthly" class="btn btn-white mt-auto self-start">Talk about monthly</a>
-          </article>
+        </div>
+
+        <div class="monthly-top">
+          <h3 class="display tone cobalt text-[clamp(2rem,3.8vw,3.4rem)]">Then keep people <em>coming back.</em></h3>
+          <p class="text-lg leading-relaxed">One film gets you noticed. New ones every month give people a reason to follow you. Plans start after your first package.</p>
+        </div>
+        <div class="months">
+          {PLANS.map((p) => (
+            <article class:list={["plan month", p.best && "best"]}>
+              <div class="flex min-h-9 items-center justify-between gap-3">
+                <h4 class="text-xl font-semibold">{p.name}</h4>
+                {p.best && <span class="badge">Best value</span>}
+              </div>
+              <p class="display price price-sm">{usd(p.price)}</p>
+              <p class="mt-2 text-lg">a month</p>
+              <p class="count"><strong class="display">{p.films} films</strong> <span>{usd(p.price / p.films)} a film</span></p>
+              <p class="mt-5 text-lg leading-relaxed">{p.line}</p>
+              {p.best && <p class="why">Only {usd(p.price - PLANS[0].price)} more than {PLANS[0].name}, with twice the films and the strategy included.</p>}
+              <ul class="ticks">
+                {p.items.map((t) => <li>{t}</li>)}
+                {p.not.map((t) => <li class="no"><span><span class="sr-only">Not included: </span>{t}</span></li>)}
+              </ul>
+              <a href="#contact" data-topic="monthly" data-plan={p.name} class:list={["btn mt-auto", p.best ? "btn-white" : "btn-quiet"]}>Choose {p.name}</a>
+            </article>
+          ))}
         </div>
 
         <form id="payback" class="payback" data-price={SITE.pilotPrice}>
@@ -292,7 +340,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
       <h2 data-reveal class="display h2 tone cobalt">Good questions, <em>straight answers.</em></h2>
       <div class="divide-y divide-line border-y border-line">
         {faqs.map((f, i) => (
-          <details class="group" open={i === 0}>
+          <details class="group" open={i === 0} data-offer={f.offer}>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold md:text-[1.35rem]">
               {f.q}
               <svg class="shrink-0 transition-transform group-open:rotate-45" width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg>
@@ -308,7 +356,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
       <div class="wrap grid gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <h2 data-reveal class="display h2 tone rust">What do people <em>not get</em> about your product?</h2>
-          <p class="mt-7 max-w-md text-lg leading-relaxed md:text-xl md:leading-relaxed">Tell us in a sentence or two, and add a link. {SITE.director} reads every message and replies by email with an idea for your film.</p>
+          <p class="mt-7 max-w-md text-lg leading-relaxed md:text-xl md:leading-relaxed">Tell us in a sentence or two, and add a link. {SITE.director} reads every message and replies by email with an idea to get it seen.</p>
         </div>
         <div class="rounded-[1.6rem] bg-white p-6 md:p-10"><ContactForm /></div>
       </div>
@@ -330,6 +378,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .red { --deep: #5a1208; --hot: #d93a1a; }
   .blue { --deep: #0c2a4d; --hot: #1f7ac4; }
   .cobalt { --deep: #0b1f66; --hot: #1d5bff; }
+  .sky { --deep: #fff; --hot: #9dbcff; }
   .rust { --deep: #5b2c00; --hot: #b04300; }
 
   #light { max-width: 13ch; font-size: clamp(3rem, 9.2vw, 9.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; color: var(--color-cobalt); }
@@ -346,9 +395,10 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .hero h1 { font-size: clamp(2.9rem, 5.9vw, 6.5rem); letter-spacing: -0.045em; color: #0b1f66; line-height: 0.98; }
   @media (min-width: 900px) { .hero-top { grid-template-columns: minmax(0, 1.75fr) minmax(20rem, 1fr); align-items: end; gap: 4rem; padding-block: 2.6rem 2.8rem; } }
 
+  :global(html:not(.offer-over)) .slices { --bar: 2.9rem; }
   /* One film is open at its own 9:16 shape; the rest share what's left, edge to edge. */
   .slices-box { position: relative; padding-inline: 6px; }
-  .slices { --h: clamp(24rem, calc(100svh - 24.5rem), 46rem); display: flex; gap: 6px; height: var(--h); }
+  .slices { --h: clamp(24rem, calc(100svh - 24.5rem - var(--bar, 0rem)), 46rem); display: flex; gap: 6px; height: var(--h); }
   .slice { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 1.2rem; background: #e9ebef; transition: flex 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
   .slice[data-open] { flex: 0 0 calc(var(--h) * 9 / 16); }
   .slice video { position: absolute; top: 0; left: 50%; width: calc(var(--h) * 9 / 16); min-width: 100%; max-width: none; height: 100%; translate: -50% 0; object-fit: cover; }
@@ -418,10 +468,34 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .plans { display: grid; gap: 1.2rem; margin-top: 3.5rem; }
   .plan { border-radius: 1.8rem; padding: clamp(1.5rem, 3.2vw, 3rem); }
   .plan-first { display: grid; gap: 2.5rem; background: #fff; }
-  .plan-month { display: flex; flex-direction: column; background: var(--color-cobalt); color: #fff; }
+  .strategy { display: grid; gap: 2.2rem 3rem; margin-top: 3.5rem; }
+  .strategy > div { padding-top: 1.6rem; border-top: 1px solid rgb(255 255 255 / 0.3); }
+  @media (min-width: 900px) { .strategy { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 5rem; } }
+
+  .xmas { width: 100%; max-width: 27rem; margin-top: 1.6rem; padding: 1.4rem 1.5rem; border-radius: 1.2rem; background: #b3261e; color: #fff; }
+  .deadline { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.35); font-size: 1.1rem; font-weight: 700; }
+
+  .monthly-top { display: grid; gap: 1rem 4rem; margin-top: clamp(3.5rem, 7vw, 6rem); }
+  .months { display: grid; gap: 1.2rem; margin-top: 2.4rem; }
+  .month { display: flex; flex-direction: column; background: #fff; }
+  .month .btn { align-self: stretch; }
+  .best { background: var(--color-cobalt); color: #fff; }
+  .badge { padding: 0.4rem 0.95rem; border-radius: 999px; background: var(--color-lime); color: var(--color-ink); font-size: 0.95rem; font-weight: 700; }
+  .count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--color-line); }
+  .count strong { font-size: 1.7rem; }
+  .best .count { border-color: rgb(255 255 255 / 0.35); }
+  .why { margin-top: 1.1rem; font-size: 1.1rem; font-weight: 600; line-height: 1.45; }
+  .ticks li.no { color: var(--color-muted); }
+  .ticks li.no::before { mask: none; height: 2px; width: 0.8rem; margin: 0.72rem 0.15rem 0; }
+  @media (min-width: 900px) { .monthly-top { grid-template-columns: 1.5fr 1fr; align-items: end; } }
+  @media (min-width: 1000px) {
+    .months { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr); align-items: center; }
+    .month { padding: 2.2rem; }
+    .best { padding-block: 3.2rem; }
+  }
   .plan-first .price { color: var(--color-cobalt); }
   .price { margin-top: 1.2rem; font-size: clamp(4rem, 7.4vw, 6.6rem); letter-spacing: -0.05em; line-height: 0.95; }
-  .price-sm { max-width: 8ch; font-size: clamp(2.8rem, 4.5vw, 4rem); line-height: 1; }
+  .price-sm { font-size: clamp(2.8rem, 4.5vw, 4rem); line-height: 1; }
   .ticks { display: grid; gap: 0.8rem; margin-block: 1.9rem 2.4rem; }
   .ticks li { display: flex; gap: 0.8rem; line-height: 1.45; }
   .ticks li::before { content: ""; flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.18rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5l4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -430,10 +504,10 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .included .ticks { margin-block: 0.9rem 0; }
   .included .ticks li::before { color: var(--color-cobalt); }
   @media (min-width: 640px) { .included-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 3rem; } }
-  @media (min-width: 1100px) { .included { grid-column: 1 / -1; grid-row: 2; } .included-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
+  @media (min-width: 1000px) { .included-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.8rem 3rem; } }
   .btn-white { background: #fff; color: var(--color-ink); }
   .btn-white:hover { background: #e6edff; }
-  .gives { display: grid; gap: 1.1rem; align-content: center; min-width: 0; margin: 0; }
+  .gives { display: grid; gap: 1.1rem; align-content: center; width: 100%; max-width: 34rem; min-width: 0; margin: 0; justify-self: end; }
   .gives-row { display: grid; grid-template-columns: 4fr 5.69fr; gap: 0.8rem; align-items: end; }
   .gives-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gives img { width: 100%; border-radius: 1rem; object-fit: cover; object-position: 50% 6%; }
@@ -442,7 +516,6 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .gives .r45 { aspect-ratio: 4 / 5; }
   .gives span { display: block; margin-top: 0.5rem; font-size: 0.86rem; color: var(--color-muted); }
   @media (min-width: 640px) { .plan-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); } .plan-first .btn { margin-top: auto; } }
-  @media (min-width: 1100px) { .plans { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); } }
 
   .payback { display: grid; gap: 1.6rem 2.5rem; margin-top: 1.2rem; padding: clamp(1.5rem, 3vw, 2.4rem) clamp(1.5rem, 3.2vw, 3rem); border-radius: 1.8rem; background: #fff; }
   .payback label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-weight: 500; }

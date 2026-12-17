@@ -44,6 +44,9 @@ body { font-family: var(--font-sans); }
   .link:hover { text-decoration-color: currentColor; }
 }
 
+/* Things that only show during the offer, or only after it */
+.offer-over [data-offer="on"], html:not(.offer-over) [data-offer="off"] { display: none !important; }
+
 /* Animation pre-states: only hidden when JS is running and motion is allowed */
 .js-motion [data-hero], .js-motion [data-reveal] { opacity: 0; }
 

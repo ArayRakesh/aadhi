@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { SITE } from "../config";
+import { SITE, OFFER } from "../config";
 
 interface Props {
   title?: string;
@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title = `${SITE.name} · ${SITE.role}`,
-  description = `${SITE.name} is a 3D film studio for consumer brands. We show shoppers what product photos can't: how it works, what's inside, and why it's worth the price.`,
+  description = `${SITE.name} is a content strategist and 3D film studio for consumer brands. We plan, make and help you post films built to earn more reach, views and sales on Instagram and beyond.`,
   noIndex = false,
   remember,
 } = Astro.props;
@@ -58,6 +58,15 @@ const ogImage = new URL("/og.png", SITE.url).href;
         document.documentElement.classList.add("js-motion");
         setTimeout(function () { document.documentElement.classList.remove("js-motion"); }, 2500); // safety net
       }
+    </script>
+    <!-- Ends the Christmas offer on time, also in a tab that was left open -->
+    <script is:inline define:vars={{ ends: OFFER.ends }}>
+      (function () {
+        var left = Date.parse(ends) - Date.now();
+        var over = function () { document.documentElement.classList.add("offer-over"); };
+        if (left <= 0) over();
+        else if (left < 2147483647) setTimeout(over, left);
+      })();
     </script>
     <slot name="head" />
   </head>

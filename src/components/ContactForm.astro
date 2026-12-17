@@ -8,8 +8,8 @@ import { SITE } from "../config";
 import { FILMS } from "../films";
 
 const topics = [
-  { id: "pilot", label: "A first film", hint: "Paste a product link, and tell us the thing shoppers don't understand about it yet." },
-  { id: "monthly", label: "Monthly films", hint: "Which products would you want films for, and when?" },
+  { id: "pilot", label: "My first package", hint: "Paste a product link, and tell us the thing shoppers don't understand about it yet." },
+  { id: "monthly", label: "A monthly plan", hint: "Which products would you want films for, and what are you hoping to grow?" },
   { id: "notes", label: "Notes on my film", hint: "What would you change? Copy, product details, claims, anything." },
   { id: "question", label: "A question", hint: "Ask away." },
   { id: "other", label: "Other", hint: "Tell us what you have in mind." },
@@ -96,9 +96,12 @@ const films = Object.fromEntries(FILMS.filter((f) => f.page).map(({ page, brand,
 
   // Links like the pricing buttons pick the topic on their way down the page
   document.addEventListener("click", (e) => {
-    const topic = (e.target as HTMLElement).closest<HTMLElement>("a[data-topic]")?.dataset.topic;
+    const { topic, plan } = (e.target as HTMLElement).closest<HTMLElement>("a[data-topic]")?.dataset ?? {};
     const radio = topic && radios.find((r) => r.value === topic);
     if (radio) { radio.checked = true; hint(); }
+    // Start the message with the plan they chose, but never touch words they typed themselves
+    const message = field("message");
+    if (topic && (!message.value || message.value === message.dataset.plan)) message.value = message.dataset.plan = plan ? `I'm interested in the ${plan} plan. ` : "";
   });
 
   form.addEventListener("submit", async (e) => {

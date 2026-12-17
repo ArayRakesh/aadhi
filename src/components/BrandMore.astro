@@ -1,6 +1,6 @@
 ---
 /** Closes every brand page: reply, the pilot price, and films made for other brands. */
-import { SITE } from "../config";
+import { SITE, OFFER } from "../config";
 import { moreFilms } from "../films";
 interface Props { brand: string; reply: string; category?: string }
 const { brand, reply, category } = Astro.props;
@@ -12,7 +12,8 @@ const pilot = `/contact?${new URLSearchParams({ topic: "pilot", brand })}`;
     <div class="grid gap-x-16 gap-y-8 border-b border-line pb-16 md:grid-cols-[1.2fr_1fr] md:items-end md:pb-20">
       <div>
         <h2 class="display text-[clamp(2.1rem,4.6vw,3.8rem)]">Want one made to your brief?</h2>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">The pilot is <strong class="font-semibold text-ink">{SITE.pilotPrice} flat</strong>: one 30–60s film in 9:16 and 4:5, with three <span class="whitespace-nowrap">5-second</span> ad hooks. No retainer.</p>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">The first package is <strong class="font-semibold text-ink">{SITE.pilotPrice} flat</strong>: the content strategy, a 30–60s film in 9:16 and 4:5, three <span class="whitespace-nowrap">5-second</span> ad hooks, and posting guidance to help it reach more people. No retainer.</p>
+        <p class="mt-4 max-w-xl text-lg font-semibold text-[#b3261e]" data-offer="on">Christmas offer: book by {OFFER.endsLabel} and get 2 films for the same {SITE.pilotPrice}.</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
         <a href={reply} class="btn btn-primary">Reply to Aray</a>

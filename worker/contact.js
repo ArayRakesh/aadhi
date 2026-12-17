@@ -17,7 +17,7 @@ const header = (s) => {
   return out.map((c) => `=?UTF-8?B?${b64(c)}?=`).join("\r\n ");
 };
 
-const TOPICS = { pilot: "Pilot", monthly: "Monthly films", notes: "Notes on a film", question: "Question", other: "Other" };
+const TOPICS = { pilot: "Pilot", monthly: "Monthly plan", notes: "Notes on a film", question: "Question", other: "Other" };
 
 export function readForm(form) {
   const data = {
