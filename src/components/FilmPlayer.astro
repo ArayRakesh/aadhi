@@ -21,7 +21,6 @@ const data = FILMS.map(({ id, brand, page, title, line, src, poster, chapters })
     <p id="player-line" class="mt-4 max-w-sm leading-relaxed text-ink/75"></p>
     <div class="mt-7 flex flex-wrap gap-3">
       <a href="/contact?topic=pilot" class="btn btn-sm btn-primary">Get a film like this</a>
-      <a id="player-page" class="btn btn-sm btn-quiet">Full breakdown</a>
     </div>
   </div>
 
@@ -140,7 +139,6 @@ const data = FILMS.map(({ id, brand, page, title, line, src, poster, chapters })
     $("player-count").textContent = `${at + 1}/${films.length}`;
     $("player-title").textContent = f.title;
     $("player-line").textContent = f.line;
-    $<HTMLAnchorElement>("player-page").href = `/${f.page}`;
     $("player-next-title").textContent = films[(at + 1) % films.length].title;
     $("player-end").hidden = true;
     $("player-ticks").replaceChildren();

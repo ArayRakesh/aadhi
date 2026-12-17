@@ -6,8 +6,8 @@ export const SITE = {
   name: "Dazmo",                       // the studio: wordmark, page titles, home page
   url: "https://dazmo.space",
   turnstileSiteKey: "0x4AAAAAAGxFRfeaa4AC-PY-", // public; the secret lives in Cloudflare
-  role: "3D Motion Studio",
-  tagline: "3D films that show why your product is better.",
+  role: "3D Film Studio",
+  tagline: "We show people what your product photos can't.",
   director: "Aray Rakesh",             // the person: signs the pitch pages
   directorRole: "3D Commercial Director, Dazmo",
   availability: "Q1 2027 PILOT SLOTS OPEN",

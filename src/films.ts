@@ -1,4 +1,4 @@
-// The public film catalogue: home page slices and grid, full-screen player, "Find your film",
+// The public film catalogue: home page slices and grid, full-screen player,
 // "More films" on brand pages, and the contact form's film card all read from here.
 // To add a film: put <name>-reel.mp4 and <name>-poster.jpg in public/videos, a short silent
 // clip and its first frame in public/videos/previews/<id>.mp4 + .jpg, then add an entry below.

@@ -5,12 +5,13 @@ handles the contact form (`worker/`).
 
 ## Change things in 10 seconds
 - Prices, email and chapter times: `src/config.ts` (`SITE.pilotPrice`, `SITE.monthlyPrice`)
-- Films on the home page, in the player and in "Find your film": `src/films.ts`
+- Films on the home page and in the player: `src/films.ts`
+- The story, prices layout and questions on the home page: the lists at the top of `src/pages/index.astro`
 
 ## Add a film
 1. Put the vertical 9:16 `.mp4` in `public/videos/`.
 2. Put a short silent clip and a still in `public/videos/previews/`, as `<id>.mp4` and `<id>.jpg`.
-3. Add the film to `src/films.ts`. The grid, filters, player, finder and contact form pick it up.
+3. Add the film to `src/films.ts`. The grid, filters, player and contact form pick it up.
 
 Every film has a shareable link that opens it in the player: `/#watch-<id>`.
 
@@ -23,7 +24,7 @@ Every film has a shareable link that opens it in the player: `/#watch-<id>`.
 - `/`: home
 - `/carepod`, `/slumbercloud`, `/360cookware`, `/upliftdesk`, `/pluto`, `/cleancult`, `/cleancult-castile`:
   brand pages. Pitch emails point here, so never change these addresses.
-- `/ryan`: private page, left out of the film list and the finder on purpose
+- `/ryan`: private page, left out of the film list on purpose
 - Redirects for typos: `public/_redirects`
 
 ## Run locally (needs Node 22+)

@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title = `${SITE.name} · ${SITE.role}`,
-  description = `${SITE.name} makes 30–60 second 3D films that show shoppers what makes your product different. For US consumer brands, delivered in 72 hours.`,
+  description = `${SITE.name} is a 3D film studio for consumer brands. We show shoppers what product photos can't: how it works, what's inside, and why it's worth the price.`,
   noIndex = false,
   remember,
 } = Astro.props;
@@ -64,11 +64,11 @@ const ogImage = new URL("/og.png", SITE.url).href;
   <body class="min-h-screen bg-canvas text-ink">
     <slot />
 
-    {/* Only when they came from outside (an email) or through "Find your film", not while browsing around. */}
+    {/* Only when they came from outside (an email) not while browsing around. */}
     {remember && (
       <script is:inline define:vars={{ remember }}>
         try {
-          const browsing = document.referrer.startsWith(location.origin) && sessionStorage.getItem("dazmo:found") !== remember.path;
+          const browsing = document.referrer.startsWith(location.origin);
           if (!browsing) localStorage.setItem("dazmo:brand", JSON.stringify(remember));
         } catch {}
       </script>

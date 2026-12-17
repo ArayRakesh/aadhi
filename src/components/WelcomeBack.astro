@@ -1,0 +1,36 @@
+---
+/**
+ * A slim bar only for someone who already opened their own film from an email:
+ * it takes them back there. Everyone else never sees it.
+ * BaseLayout's `remember` prop stores which page they opened (localStorage "dazmo:brand").
+ */
+---
+
+<aside id="back" hidden>
+  <div class="wrap flex min-h-12 items-center justify-between gap-4 py-2">
+    <a id="back-link" class="min-w-0 py-1.5 font-medium"><span id="back-text"></span> <span class="link whitespace-nowrap">Watch it</span></a>
+    <button type="button" id="back-close" class="grid h-11 w-11 shrink-0 place-items-center rounded-full" aria-label="Dismiss">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+    </button>
+  </div>
+</aside>
+
+<style>
+  #back { background: #f4e3b8; }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("#back")!;
+  try {
+    const seen = JSON.parse(localStorage.getItem("dazmo:brand") || "null");
+    if (seen && /^\/[a-z0-9-]+$/.test(seen.path)) {
+      document.querySelector("#back-text")!.textContent = `Welcome back. The film we made for ${seen.brand} is here.`;
+      document.querySelector<HTMLAnchorElement>("#back-link")!.href = seen.path;
+      bar.hidden = false;
+    }
+  } catch {}
+  document.querySelector("#back-close")!.addEventListener("click", () => {
+    try { localStorage.removeItem("dazmo:brand"); } catch {}
+    bar.hidden = true;
+  });
+</script>

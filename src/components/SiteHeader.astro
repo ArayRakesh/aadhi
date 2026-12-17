@@ -2,17 +2,17 @@
 import Wordmark from "./Wordmark.astro";
 import { SITE } from "../config";
 interface Props {
-  /** Brand pages swap "Book a pilot" for a reply that already knows the film. */
+  /** Brand pages swap "Start a project" for a reply that already knows the film. */
   cta?: { href: string; label: string };
   /** Sits over the hero and only gets a backdrop once the page scrolls. */
   overlay?: boolean;
 }
-const { cta = { href: "/contact?topic=pilot", label: "Book a pilot" }, overlay = false } = Astro.props;
+const { cta = { href: "/contact?topic=pilot", label: "Start a project" }, overlay = false } = Astro.props;
 const links = [
+  { href: "/#story", label: "Approach" },
   { href: "/#work", label: "Films" },
-  { href: "/#story", label: "How it works" },
-  { href: "/#pilot", label: "Pricing" },
-  { href: "/#find", label: "Find your film" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#questions", label: "Questions" },
 ];
 ---
 
