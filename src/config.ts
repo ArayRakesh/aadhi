@@ -21,18 +21,14 @@ export const OFFER = {
   endsLabel: "December 25",
 };
 
-// Monthly plans, in the order they show. The price per film is worked out from price and films.
-// `not` lists what a plan leaves out, so people can see what the next one adds.
+// Monthly plans, in the order they show. Each one is planned for a different kind of brand.
 export const PLANS = [
-  { name: "Starter", price: 2000, films: 2, line: "Keeps your page active with new films.",
-    items: ["Opening hooks and three ad cuts for every film", "Posting guidance: timing, caption, hashtags and cover"],
-    not: ["Monthly content strategy", "Monthly results review"] },
-  { name: "Growth", price: 2500, films: 4, best: true, line: "A film a week, with a strategy behind it.",
-    items: ["A content strategy plan every month: angles, audience and topics", "Opening hooks and three ad cuts for every film", "Posting guidance: timing, caption, hashtags and cover", "A monthly review of your Instagram views, saves and shares, so the next films build on what worked", "One consistent look people start to recognize"],
-    not: [] },
-  { name: "Scale", price: 5000, films: 6, line: "We run the whole thing for you.",
-    items: ["Everything in Growth", "We post the films on your accounts for you", "We plan and manage the posting schedule"],
-    not: [] },
+  { name: "Starter", price: 2000, films: 4, line: "For a brand with one main product and someone in-house to post.",
+    items: ["A new film every week", "A monthly content plan for your main product", "Opening hooks and three ad cuts for every film", "Caption, hashtags, cover and posting time, ready to use"] },
+  { name: "Growth", price: 2500, films: 6, line: "For a brand with a few products that wants to learn what its audience responds to.",
+    items: ["Films planned across your product range", "A monthly content strategy: angles, audience and topics", "Opening hooks and three ad cuts for every film", "Caption, hashtags, cover and posting time, ready to use", "A monthly review of your Instagram views, saves and shares, which shapes the next films"] },
+  { name: "Scale", price: 5000, films: 8, line: "For a busy team that wants its film content run from start to finish.",
+    items: ["Two new films every week", "The full monthly strategy and results review", "Opening hooks and three ad cuts for every film", "We write the captions, make the covers and post on your accounts", "We plan and manage the posting schedule"] },
 ];
 export const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 

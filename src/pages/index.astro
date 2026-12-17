@@ -45,6 +45,8 @@ const gains = [
   { title: "You have more ways to win the sale", body: "Use the full film on your product page and in email, and run three different openings as ads. Keep spending on the one that brings in orders." },
 ];
 
+const firstPrice = Number(SITE.pilotPrice.replace(/[^0-9]/g, ""));
+
 const strategy = [
   { title: "Before the film, the plan", body: "We look at your product, your buyers and your Instagram, then choose the angle people are most likely to watch, save and share." },
   { title: "In the film, the hook", body: "The first two seconds are written to stop the scroll. The story keeps people to the end, and gives them a reason to want the product." },
@@ -78,7 +80,7 @@ const faqs: { q: string; a: string; offer?: "on" }[] = [
   { q: "How do you make sure it fits our brand?", a: "You approve three stills before anything moves, so the look is settled early. Then you see the full film and give a round of notes. Legal and copy edits are turned around in 24 hours." },
   { q: "What do you need from us?", a: "Product photos from a few angles, or CAD/STEP files if you have them, plus your brand guide. If you can send a sample, great, but it isn't required." },
   { q: "How soon can we have it?", a: "Most of the thinking happens before we animate anything. Once we start, you see stills on day one and the moving film on day two, and the finished film is delivered within 72 hours." },
-  { q: "What happens after the first package?", a: `If you want to keep going, there are three monthly plans: ${PLANS.map((p) => `${p.name} with ${p.films} films for ${usd(p.price)}`).join(", ")}. Most of the value is in Growth. If one package was enough, there's no retainer to cancel.` },
+  { q: "What happens after the first package?", a: `If you want to keep going, there are three monthly plans: ${PLANS.map((p) => `${p.name} with ${p.films} films for ${usd(p.price)}`).join(", ")}. Starter suits one main product, Growth suits a range, and on Scale we handle the posting too. If one package was enough, there's no retainer to cancel.` },
 ];
 const arrow = "M4 10h12M11 5l5 5-5 5";
 ---
@@ -252,34 +254,19 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 
         <div class="plans">
           <article class="plan plan-first">
-            <div class="plan-text">
-              <h3 class="text-xl font-semibold">Your first package</h3>
-              <p class="display price">{SITE.pilotPrice}</p>
-              <p class="mt-4 max-w-sm text-lg leading-relaxed text-muted" data-offer="off">One film with the strategy behind it. One fixed price, no retainer.</p>
-              <div class="xmas" data-offer="on">
-                <p class="font-semibold">Christmas offer</p>
-                <p class="display mt-1 text-[clamp(1.9rem,3vw,2.7rem)]">2 films instead of 1</p>
-                <p class="mt-3 leading-relaxed">The second is another full <span class="whitespace-nowrap">30–60</span> second film with its own script and hooks, for the same product or a different one.</p>
-                <p class="deadline">Book by {OFFER.endsLabel}<span class="whitespace-nowrap" data-days-left data-ends={OFFER.ends}></span></p>
+            <div class="first-top">
+              <div>
+                <h3 class="text-xl font-semibold"><span data-offer="on">Your first 2 films</span><span data-offer="off">Your first film</span></h3>
+                <p class="display price"><span data-offer="on"><span class="sr-only">Normally </span><s>{usd(firstPrice * 2)}</s> <span class="sr-only">, now </span></span>{SITE.pilotPrice}</p>
               </div>
-              <p class="mb-8 mt-6 max-w-sm text-xl font-semibold leading-snug text-[#0b1f66]">No shoot to book, no crew to hire, no samples you have to send.</p>
-              <a href="#contact" data-topic="pilot" class="btn btn-primary"><span data-offer="on">Get 2 films for {SITE.pilotPrice}</span><span data-offer="off">Start with one film</span></a>
+              <div class="first-side">
+                <p class="text-xl font-semibold leading-snug text-[#0b1f66]" data-offer="on">Just {SITE.pilotPrice} for 2 films until Christmas. <span class="text-[#b3261e]">Book by {OFFER.endsLabel}<span class="whitespace-nowrap" data-days-left data-ends={OFFER.ends}></span>.</span></p>
+                <p class="text-lg leading-relaxed text-muted" data-offer="on">Two full films, each with its own script and hooks, for one product or two. No retainer.</p>
+                <p class="text-lg leading-relaxed text-muted" data-offer="off">One film with the strategy behind it. One fixed price, no retainer.</p>
+                <a href="#contact" data-topic="pilot" class="btn btn-primary"><span data-offer="on">Get 2 films for {SITE.pilotPrice}</span><span data-offer="off">Start with one film</span></a>
+              </div>
             </div>
-            <figure class="gives">
-              <div class="gives-row">
-                <div><img class="r916" src="/images/give-2.jpg" alt="" width="480" height="854" loading="lazy" /><span>Full film, 9:16</span></div>
-                <div><img class="r45" src="/images/give-51.jpg" alt="" width="480" height="600" loading="lazy" /><span>Full film, 4:5</span></div>
-              </div>
-              <div class="gives-row three">
-                {["/videos/carepod-poster.jpg", "/images/give-8.jpg", "/images/give-51.jpg"].map((src, i) => <div><img class="r45" src={src} alt="" width="480" height="600" loading="lazy" /><span>Opening {i + 1}</span></div>)}
-              </div>
-              <figcaption class="sr-only">What you receive: the full film in two shapes and three 5-second openings. Frames from a concept film.</figcaption>
-            </figure>
-          </article>
-
-          <div class="plan included">
-            <h4 class="display tone cobalt text-[clamp(1.5rem,2.2vw,2rem)]">Everything in your <em>first package</em></h4>
-            <p class="mt-3 text-lg text-muted" data-offer="on">Until {OFFER.endsLabel}, you get two films made this way.</p>
+            <h4 class="sr-only">What's included</h4>
             <div class="included-grid">
               {included.map((g) => (
                 <div>
@@ -288,8 +275,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
                 </div>
               ))}
             </div>
-          </div>
-
+          </article>
         </div>
 
         <div class="monthly-top">
@@ -298,21 +284,14 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
         </div>
         <div class="months">
           {PLANS.map((p) => (
-            <article class:list={["plan month", p.best && "best"]}>
-              <div class="flex min-h-9 items-center justify-between gap-3">
-                <h4 class="text-xl font-semibold">{p.name}</h4>
-                {p.best && <span class="badge">Best value</span>}
-              </div>
+            <article class="plan month">
+              <h4 class="text-xl font-semibold">{p.name}</h4>
               <p class="display price price-sm">{usd(p.price)}</p>
               <p class="mt-2 text-lg">a month</p>
-              <p class="count"><strong class="display">{p.films} films</strong> <span>{usd(p.price / p.films)} a film</span></p>
-              <p class="mt-5 text-lg leading-relaxed">{p.line}</p>
-              {p.best && <p class="why">Only {usd(p.price - PLANS[0].price)} more than {PLANS[0].name}, with twice the films and the strategy included.</p>}
-              <ul class="ticks">
-                {p.items.map((t) => <li>{t}</li>)}
-                {p.not.map((t) => <li class="no"><span><span class="sr-only">Not included: </span>{t}</span></li>)}
-              </ul>
-              <a href="#contact" data-topic="monthly" data-plan={p.name} class:list={["btn mt-auto", p.best ? "btn-white" : "btn-quiet"]}>Choose {p.name}</a>
+              <p class="who">{p.line}</p>
+              <p class="display count">{p.films} films a month</p>
+              <ul class="ticks">{p.items.map((t) => <li>{t}</li>)}</ul>
+              <a href="#contact" data-topic="monthly" data-plan={p.name} class="btn btn-quiet mt-auto">Choose {p.name}</a>
             </article>
           ))}
         </div>
@@ -467,31 +446,29 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 
   .plans { display: grid; gap: 1.2rem; margin-top: 3.5rem; }
   .plan { border-radius: 1.8rem; padding: clamp(1.5rem, 3.2vw, 3rem); }
-  .plan-first { display: grid; gap: 2.5rem; background: #fff; }
+  .plan-first { background: #fff; }
+  .first-top { display: grid; gap: 1.8rem 4rem; padding-bottom: 2.4rem; border-bottom: 1px solid var(--color-line); }
+  .first-side { display: grid; gap: 1rem; justify-items: start; }
+  .first-side .btn { margin-top: 0.6rem; }
+  .price s { margin-right: 0.12em; color: #7b8191; font-size: 0.62em; font-weight: 600; text-decoration-color: #b3261e; text-decoration-thickness: 0.07em; }
+  @media (min-width: 900px) { .first-top { grid-template-columns: 1.35fr 1fr; align-items: end; } }
   .strategy { display: grid; gap: 2.2rem 3rem; margin-top: 3.5rem; }
   .strategy > div { padding-top: 1.6rem; border-top: 1px solid rgb(255 255 255 / 0.3); }
   @media (min-width: 900px) { .strategy { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 5rem; } }
-
-  .xmas { width: 100%; max-width: 27rem; margin-top: 1.6rem; padding: 1.4rem 1.5rem; border-radius: 1.2rem; background: #b3261e; color: #fff; }
-  .deadline { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.35); font-size: 1.1rem; font-weight: 700; }
 
   .monthly-top { display: grid; gap: 1rem 4rem; margin-top: clamp(3.5rem, 7vw, 6rem); }
   .months { display: grid; gap: 1.2rem; margin-top: 2.4rem; }
   .month { display: flex; flex-direction: column; background: #fff; }
   .month .btn { align-self: stretch; }
-  .best { background: var(--color-cobalt); color: #fff; }
-  .badge { padding: 0.4rem 0.95rem; border-radius: 999px; background: var(--color-lime); color: var(--color-ink); font-size: 0.95rem; font-weight: 700; }
-  .count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--color-line); }
-  .count strong { font-size: 1.7rem; }
-  .best .count { border-color: rgb(255 255 255 / 0.35); }
-  .why { margin-top: 1.1rem; font-size: 1.1rem; font-weight: 600; line-height: 1.45; }
-  .ticks li.no { color: var(--color-muted); }
-  .ticks li.no::before { mask: none; height: 2px; width: 0.8rem; margin: 0.72rem 0.15rem 0; }
+  .who { margin-top: 1.4rem; font-size: 1.1rem; line-height: 1.5; color: var(--color-muted); }
+  .count { margin-top: 1.4rem; padding-top: 1.3rem; border-top: 1px solid var(--color-line); font-size: 1.6rem; }
+  .month .ticks { margin-top: 1.3rem; }
+  .month .ticks li::before { color: var(--color-cobalt); }
   @media (min-width: 900px) { .monthly-top { grid-template-columns: 1.5fr 1fr; align-items: end; } }
   @media (min-width: 1000px) {
-    .months { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr); align-items: center; }
+    .months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .who { min-height: 4.5em; }
     .month { padding: 2.2rem; }
-    .best { padding-block: 3.2rem; }
   }
   .plan-first .price { color: var(--color-cobalt); }
   .price { margin-top: 1.2rem; font-size: clamp(4rem, 7.4vw, 6.6rem); letter-spacing: -0.05em; line-height: 0.95; }
@@ -499,24 +476,11 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .ticks { display: grid; gap: 0.8rem; margin-block: 1.9rem 2.4rem; }
   .ticks li { display: flex; gap: 0.8rem; line-height: 1.45; }
   .ticks li::before { content: ""; flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.18rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5l4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .included { background: #fff; }
-  .included-grid { display: grid; gap: 1.8rem 3rem; margin-top: 1.8rem; }
-  .included .ticks { margin-block: 0.9rem 0; }
-  .included .ticks li::before { color: var(--color-cobalt); }
+  .included-grid { display: grid; gap: 1.8rem 3rem; margin-top: 2.4rem; }
+  .included-grid .ticks { margin-block: 0.9rem 0; }
+  .included-grid .ticks li::before { color: var(--color-cobalt); }
   @media (min-width: 640px) { .included-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 3rem; } }
   @media (min-width: 1000px) { .included-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.8rem 3rem; } }
-  .btn-white { background: #fff; color: var(--color-ink); }
-  .btn-white:hover { background: #e6edff; }
-  .gives { display: grid; gap: 1.1rem; align-content: center; width: 100%; max-width: 34rem; min-width: 0; margin: 0; justify-self: end; }
-  .gives-row { display: grid; grid-template-columns: 4fr 5.69fr; gap: 0.8rem; align-items: end; }
-  .gives-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .gives img { width: 100%; border-radius: 1rem; object-fit: cover; object-position: 50% 6%; }
-  .plan-text { display: flex; flex-direction: column; align-items: flex-start; }
-  .gives .r916 { aspect-ratio: 9 / 16; }
-  .gives .r45 { aspect-ratio: 4 / 5; }
-  .gives span { display: block; margin-top: 0.5rem; font-size: 0.86rem; color: var(--color-muted); }
-  @media (min-width: 640px) { .plan-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); } .plan-first .btn { margin-top: auto; } }
-
   .payback { display: grid; gap: 1.6rem 2.5rem; margin-top: 1.2rem; padding: clamp(1.5rem, 3vw, 2.4rem) clamp(1.5rem, 3.2vw, 3rem); border-radius: 1.8rem; background: #fff; }
   .payback label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-weight: 500; }
   .payback output { font-size: 1.25rem; font-weight: 700; }
