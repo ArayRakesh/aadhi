@@ -1,7 +1,7 @@
 ---
 /**
  * Contact form, on /contact and at the end of the home page. Posts to /api/contact (worker/index.js).
- * Links can pass ?topic=pilot|monthly|notes|question, ?about=<brand page> and ?brand=<name>,
+ * Links can pass ?topic=pilot|monthly|notes|question|other, ?about=<brand page> and ?brand=<name>,
  * so the form arrives with the topic picked and the film and brand filled in.
  */
 import { SITE } from "../config";
@@ -12,8 +12,9 @@ const topics = [
   { id: "monthly", label: "Monthly films", hint: "Which products would you want films for, and when?" },
   { id: "notes", label: "Notes on my film", hint: "What would you change? Copy, product details, claims, anything." },
   { id: "question", label: "A question", hint: "Ask away." },
+  { id: "other", label: "Other", hint: "Tell us what you have in mind." },
 ];
-const films = Object.fromEntries(FILMS.map(({ page, brand, title, still }) => [page, { brand, title, still }]));
+const films = Object.fromEntries(FILMS.filter((f) => f.page).map(({ page, brand, title, still }) => [page, { brand, title, still }]));
 ---
 
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

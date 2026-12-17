@@ -13,10 +13,13 @@ handles the contact form (`worker/`).
 2. Put a short silent clip and a still in `public/videos/previews/`, as `<id>.mp4` and `<id>.jpg`.
 3. Add the film to `src/films.ts`. The grid, filters, player and contact form pick it up.
 
+The first seven films show on the home page; the rest sit behind "Show all films".
+The opening row is the `slices` list in `src/pages/index.astro`.
+
 Every film has a shareable link that opens it in the player: `/#watch-<id>`.
 
 ## Links that fill in the contact form
-- `/contact?topic=pilot` (or `monthly`, `notes`, `question`)
+- `/contact?topic=pilot` (or `monthly`, `notes`, `question`, `other`)
 - `/contact?about=carepod&topic=notes` also shows which film it is about
 - `&brand=Name` fills in the brand
 

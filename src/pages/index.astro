@@ -4,9 +4,14 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import WelcomeBack from "../components/WelcomeBack.astro";
 import FilmPlayer from "../components/FilmPlayer.astro";
+import OpenUp from "../components/OpenUp.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { SITE } from "../config";
 import { FILMS, CATEGORIES } from "../films";
+
+// The opening row, in order. Pick films that look good next to each other.
+const slices = ["zalto", "carepod", "smith", "humanscale", "audeze", "stanley", "bigberkey", "cleancult"].map((id) => FILMS.find((f) => f.id === id)!);
+const SHOWN = 7; // films in the grid before "Show all films"
 
 // Four reasons good products get passed over, each told with a different film.
 // Clips are cut from the reels in public/videos.
@@ -15,14 +20,14 @@ const reasons = [
     title: "They don't know they have the problem",
     body: "It isn't the cold. It's what heating does to winter air. So the film fills a warm bedroom with desert sand, and dry air becomes something you can see. By the time the humidifier appears, you already want one.",
     gain: "You reach people who were never searching for you." },
-  { color: "#ffd0a1", film: "360cookware", thought: "It's a steel pan. Why would I pay more?",
-    title: "The good part is on the inside",
-    body: "From the outside, two pans look the same. The film cuts one open and follows the heat through each layer of metal, right out to the edge where a cheap pan stays cold.",
-    gain: "The price makes sense before anyone asks about it." },
-  { color: "#cfe0f7", film: "slumbercloud", thought: "Every mattress pad says it's cooling.",
-    title: "The real science sounds like marketing",
-    body: "The material behind this one started as research for astronauts' gloves. The film begins in orbit, explains the idea with a glass of ice, and ends in your bed. It's hard to file that under marketing.",
-    gain: "You stop sounding like everyone else in your category." },
+  { color: "#d9d6ee", film: "zalto", thought: "It's a wine glass. How different can it be?",
+    title: "It looks like all the others",
+    body: "So the film shows the part you can't see: the vapor rising off the wine. In the right glass it gathers in a ring at the rim and leaves the middle calm. You smell the wine, not the alcohol.",
+    gain: "You get compared on what you do better, instead of what you cost." },
+  { color: "#cfe3e6", film: "bigberkey", thought: "A filter is a filter.",
+    title: "The facts are too big to picture",
+    body: "Nobody can imagine how much surface is packed inside carbon. So the film lays two teaspoons of it out as a football field, then flies you through the tunnels inside.",
+    gain: "People remember it, and they repeat it to someone else." },
   { color: "#e3d8cb", film: "upliftdesk", thought: "I can get a desk for $250.",
     title: "It costs more today and less later",
     body: "The film buys the $250 desk once. Then again. Then a third time. Next to it stands one desk with a 15-year warranty, and the cheap one is suddenly the expensive one.",
@@ -59,29 +64,44 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   <SiteHeader cta={{ href: "#contact", label: "Start a project" }} />
 
   <main>
+    <!-- Opening: point at a film to open it, click to watch it -->
     <section class="hero">
-      <div class="hero-copy">
+      <div class="wrap hero-top">
         <h1 data-hero class="display">We show people what your product photos can't.</h1>
-        <p data-hero class="mt-7 max-w-[33rem] text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">Some products are better for reasons nobody can see in a photo. {SITE.name} is a 3D film studio that finds that reason and turns it into a short film people understand, remember and pass on.</p>
-        <div data-hero class="mt-9 flex flex-wrap items-center gap-3">
-          <a href="#contact" data-topic="pilot" class="btn btn-primary">Start a project</a>
-          <a href="#story" class="btn btn-quiet">See our approach</a>
+        <div data-hero class="hero-side">
+          <p class="text-lg leading-relaxed text-muted">Some products are better for reasons nobody can see. {SITE.name} is a 3D film studio that finds that reason and turns it into a short film people understand, remember and pass on.</p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a href="#contact" data-topic="pilot" class="btn btn-primary">Start a project</a>
+            <a href="#open" class="btn btn-quiet">See what we mean</a>
+          </div>
         </div>
       </div>
-      <div class="hero-film">
-        <video id="loop" src="/videos/studio-loop.mp4" poster="/videos/studio-loop.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-        <button id="loop-toggle" type="button" aria-label="Pause video">
+      <div class="slices-box">
+        <div class="slices" id="slices" role="group" aria-label="Films">
+          {slices.map((f, i) => (
+            <button type="button" class="slice" style={`--i:${i}`} data-slice data-watch={f.id} data-open={i === 0 ? "" : undefined} aria-label={`Watch ${f.title}, ${f.length}`}>
+              <video src={f.preview} poster={f.still} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+              <span class="slice-label" aria-hidden="true">
+                <span class="slice-play"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3.5v13l11-6.5z"/></svg></span>
+                <span class="line-clamp-2 min-w-0 text-lg font-semibold leading-tight">{f.title}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <button id="slices-toggle" type="button" aria-label="Pause moving previews">
           <svg class="i-pause" width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg>
           <svg class="i-play" width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
         </button>
       </div>
     </section>
 
+    <OpenUp frames={80} />
+
     <!-- APPROACH: four reasons people don't buy -->
     <section id="story" class="scroll-mt-16 pt-24 md:pt-40">
       <div class="wrap grid gap-x-16 gap-y-6 pb-16 md:grid-cols-[1.5fr_1fr] md:items-end md:pb-28">
-        <h2 class="display h2">Good products lose sales for very different reasons.</h2>
-        <p class="text-lg leading-relaxed text-muted">So we never start with a style. We start with what a shopper is thinking when they scroll past, and build the film that changes their mind. Here are four.</p>
+        <h2 data-reveal class="display h2">Every good product has its own reason for being overlooked.</h2>
+        <p class="text-lg leading-relaxed text-muted">So no two films start the same way. We begin with what the shopper is thinking, then build the film that changes their mind. Here are four.</p>
       </div>
       <ol>
         {reasons.map((r, i) => (
@@ -106,15 +126,18 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 
     <!-- WHAT IT DOES FOR THE BUSINESS -->
     <section id="results" class="wrap scroll-mt-16 py-24 md:py-40">
-      <h2 class="display h2 max-w-[17ch]">When people get it, the business feels it.</h2>
-      <dl class="mt-14 md:mt-20">
-        {gains.map((g) => (
-          <div class="gain">
-            <dt class="display text-[clamp(1.6rem,2.7vw,2.4rem)]">{g.title}</dt>
-            <dd class="text-lg leading-relaxed text-muted">{g.body}</dd>
-          </div>
-        ))}
-      </dl>
+      <h2 data-reveal class="display h2 max-w-[17ch]">When people get it, the business feels it.</h2>
+      <div class="results">
+        <div class="results-clip" data-reveal><video data-clip data-src="/videos/story/tea.mp4" poster="/videos/story/tea.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <dl>
+          {gains.map((g) => (
+            <div class="gain" data-reveal>
+              <dt class="display text-[clamp(1.6rem,2.5vw,2.3rem)]">{g.title}</dt>
+              <dd class="mt-4 text-lg leading-relaxed text-muted">{g.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
 
     <!-- FILMS -->
@@ -122,7 +145,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
       <div class="wrap">
         <div class="flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <div>
-            <h2 class="display h2">Films</h2>
+            <h2 data-reveal class="display h2">Films</h2>
             <p class="mt-4 max-w-lg text-lg text-muted">Best with sound. These are concept films we made on our own initiative. They weren't commissioned by the brands shown.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter films">
@@ -132,8 +155,8 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
         </div>
         <p id="filter-status" class="sr-only" role="status"></p>
         <ul class="grid-films mt-12 md:mt-16">
-          {FILMS.map((f) => (
-            <li data-cat={f.category} style={`view-transition-name:film-${f.id}`}>
+          {FILMS.map((f, i) => (
+            <li data-cat={f.category} data-extra={i >= SHOWN ? "" : undefined} hidden={i >= SHOWN} style={`view-transition-name:film-${f.id}`}>
               <button type="button" class="film" data-watch={f.id}>
                 <span class="film-frame">
                   <img src={f.poster} alt="" width="720" height="1280" loading="lazy" />
@@ -152,13 +175,14 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
             </a>
           </li>
         </ul>
+        <button type="button" id="show-all" class="btn btn-quiet mx-auto mt-14 flex">Show all {FILMS.length} films</button>
       </div>
     </section>
 
     <!-- CRAFT -->
     <section id="process" class="wrap scroll-mt-16 py-24 md:py-40">
       <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
-        <h2 class="display h2">Every second on screen is a decision.</h2>
+        <h2 data-reveal class="display h2">Every second on screen is a decision.</h2>
         <p class="text-lg leading-relaxed text-muted">{SITE.director} directs each film personally, from the first question to the final frame. The person you talk to is the person making it.</p>
       </div>
       <ol class="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:mt-20 md:gap-x-6 lg:grid-cols-4">
@@ -181,7 +205,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <section id="pricing" class="scroll-mt-16 bg-[#cfe0f7] py-24 md:py-36">
       <div class="wrap">
         <div class="grid gap-x-16 gap-y-6 md:grid-cols-[1.5fr_1fr] md:items-end">
-          <h2 class="display h2">Start with one film. Build from there.</h2>
+          <h2 data-reveal class="display h2">Start with one film. Build from there.</h2>
           <p class="text-lg leading-relaxed">Everything is included: the idea, the script, the 3D, the voiceover timing and every version you need to post and advertise.</p>
         </div>
 
@@ -240,7 +264,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 
     <!-- QUESTIONS -->
     <section id="questions" class="wrap grid scroll-mt-16 gap-x-16 gap-y-10 py-24 md:py-40 lg:grid-cols-[1fr_1.5fr]">
-      <h2 class="display h2">Questions</h2>
+      <h2 data-reveal class="display h2">Questions</h2>
       <div class="divide-y divide-line border-y border-line">
         {faqs.map((f, i) => (
           <details class="group" open={i === 0}>
@@ -258,7 +282,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     <section id="contact" class="scroll-mt-16 bg-[#f4e3b8] py-24 md:py-36">
       <div class="wrap grid gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <h2 class="display h2">What do people not get about your product?</h2>
+          <h2 data-reveal class="display h2">What do people not get about your product?</h2>
           <p class="mt-7 max-w-md text-lg leading-relaxed md:text-xl md:leading-relaxed">Tell us in a sentence or two, and add a link. {SITE.director} reads every message and replies by email with an idea for your film.</p>
         </div>
         <div class="rounded-[1.6rem] bg-white p-6 md:p-10"><ContactForm /></div>
@@ -273,22 +297,28 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 <style>
   .h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); letter-spacing: -0.035em; line-height: 1.02; }
 
-  .hero { display: grid; }
-  .hero-copy { padding: 2.2rem clamp(1.25rem, 3.2vw, 2.75rem) 2.5rem; }
-  .hero h1 { font-size: clamp(2.8rem, 6vw, 6.2rem); letter-spacing: -0.04em; line-height: 0.99; }
-  .hero-film { position: relative; height: 52svh; overflow: hidden; background: #e9ddc4; }
-  .hero-film video { width: 100%; height: 100%; object-fit: cover; }
-  #loop-toggle { position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(255 255 255 / 0.92); color: var(--color-ink); }
-  #loop-toggle:hover { background: #fff; }
-  #loop-toggle .i-play, #loop-toggle[data-paused] .i-pause { display: none; }
-  #loop-toggle[data-paused] .i-play { display: block; }
-  @media (min-width: 900px) {
-    .hero { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); min-height: min(calc(100svh - 4rem), 58rem); }
-    .hero-copy { align-self: center; padding: 2rem 3.5rem 3.5rem max(2.75rem, calc((100vw - 84rem) / 2 + 2.75rem)); }
-    .hero h1 { font-size: clamp(3.2rem, 5.5vw, 6rem); }
-    .hero-film { height: auto; border-radius: 2rem 0 0 2rem; }
-    .hero-film video { position: absolute; inset: 0; }
+  .hero-top { display: grid; gap: 1.6rem; padding-block: 1.8rem 2.2rem; }
+  .hero h1 { font-size: clamp(2.8rem, 5.9vw, 6.4rem); letter-spacing: -0.04em; line-height: 0.98; }
+  @media (min-width: 900px) { .hero-top { grid-template-columns: minmax(0, 1.75fr) minmax(20rem, 1fr); align-items: end; gap: 4rem; padding-block: 2.6rem 2.8rem; } }
+
+  /* One film is open at its own 9:16 shape; the rest share what's left, edge to edge. */
+  .slices-box { position: relative; padding-inline: 6px; }
+  .slices { --h: clamp(24rem, calc(100svh - 24.5rem), 46rem); display: flex; gap: 6px; height: var(--h); }
+  .slice { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 1.2rem; background: #e9ebef; transition: flex 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .slice[data-open] { flex: 0 0 calc(var(--h) * 9 / 16); }
+  .slice video { position: absolute; top: 0; left: 50%; width: calc(var(--h) * 9 / 16); min-width: 100%; max-width: none; height: 100%; translate: -50% 0; object-fit: cover; }
+  .slice-label { position: absolute; inset: auto auto 0 0; display: flex; align-items: center; gap: 0.9rem; width: calc(var(--h) * 9 / 16); padding: 4rem 1.2rem 1.2rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.75)); color: #fff; text-align: left; opacity: 0; transition: opacity 0.3s ease; }
+  .slice[data-open] .slice-label { opacity: 1; }
+  .slice-play { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; color: var(--color-ink); }
+  @media (max-width: 899px) { .slices { --h: 27rem; gap: 4px; } .slice:nth-child(n + 6) { display: none; } .slice { border-radius: 0.7rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .slice { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i) * 55ms + 120ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(5rem); } }
   }
+  #slices-toggle { position: absolute; right: 1.1rem; top: 0.8rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(255 255 255 / 0.92); color: var(--color-ink); }
+  #slices-toggle:hover { background: #fff; }
+  #slices-toggle .i-play, #slices-toggle[data-paused] .i-pause { display: none; }
+  #slices-toggle[data-paused] .i-play { display: block; }
 
   /* Each reason slides over the last, on screens tall enough to show a whole one. */
   .beat-in { display: grid; gap: 2.4rem; padding-block: 3.5rem; }
@@ -303,8 +333,16 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   }
   @media (min-width: 900px) and (min-height: 700px) { .beat { position: sticky; top: 4rem; } }
 
-  .gain { display: grid; gap: 0.9rem; padding-block: 2.2rem; border-top: 1px solid var(--color-line); }
-  @media (min-width: 900px) { .gain { grid-template-columns: 1.5fr 1fr; gap: 4rem; padding-block: 2.8rem; } }
+  .results { display: grid; gap: 2.5rem; margin-top: 3rem; }
+  .results-clip { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.6rem; background: #2a1109; }
+  .results-clip video { width: 100%; height: 100%; object-fit: cover; }
+  .gain { padding-block: 2rem; border-top: 1px solid var(--color-line); }
+  @media (min-width: 900px) {
+    .results { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 6rem; margin-top: 5rem; }
+    .results-clip { border-radius: 2rem; }
+    .gain { padding-block: 2.6rem; }
+    .gain:first-child { border-top: 0; }
+  }
 
   .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .filters button { min-height: 2.75rem; padding: 0.55rem 1.1rem; border-radius: 999px; font-weight: 500; transition: background-color 0.2s ease; }
@@ -313,7 +351,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 
   .grid-films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 0.9rem; }
   @media (min-width: 900px) { .grid-films { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rem 1.5rem; } }
-  .grid-films li[hidden] { display: none; }
+  .grid-films li[hidden], #show-all[hidden] { display: none; }
   .film { display: block; width: 100%; text-align: left; }
   .film-frame { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 1.2rem; background: #e2e5ea; }
   .film-frame img, .film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -362,18 +400,38 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
 <script>
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Opening film: pauses off screen, and for good if someone presses pause
-  const loop = document.querySelector<HTMLVideoElement>("#loop")!;
-  const toggle = document.querySelector<HTMLButtonElement>("#loop-toggle")!;
-  let wanted = !reduce, seen = false;
-  const run = () => {
-    if (wanted && seen) loop.play().catch(() => {});
-    else loop.pause();
-    toggle.toggleAttribute("data-paused", !wanted);
-    toggle.setAttribute("aria-label", wanted ? "Pause video" : "Play video");
+  const canHover = matchMedia("(hover: hover)").matches;
+
+  // Slices
+  const box = document.querySelector<HTMLElement>("#slices")!;
+  const slices = [...box.querySelectorAll<HTMLElement>("[data-slice]")];
+  const toggle = document.querySelector<HTMLButtonElement>("#slices-toggle")!;
+  let moving = !reduce, visible = false, touched = false, open = 0;
+
+  const run = () => slices.forEach((s, i) => {
+    const v = s.querySelector("video")!;
+    // Phones only play the open slice, to save battery and data.
+    if (moving && visible && (canHover || i === open)) v.play().catch(() => {});
+    else v.pause();
+  });
+  const show = (i: number) => { open = i; slices.forEach((s, n) => s.toggleAttribute("data-open", n === i)); run(); };
+
+  slices.forEach((s, i) => {
+    s.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { touched = true; show(i); } });
+    s.addEventListener("focus", () => { if (s.matches(":focus-visible")) { touched = true; show(i); } });
+    // Touch: the first tap opens a slice, the second plays it. Keyboards and screen readers (detail 0) play at once.
+    s.addEventListener("click", (e) => { touched = true; if (open !== i && e.detail > 0) { e.preventDefault(); show(i); } });
+  });
+  const setMoving = (on: boolean) => {
+    moving = on;
+    toggle.toggleAttribute("data-paused", !on);
+    toggle.setAttribute("aria-label", on ? "Pause moving previews" : "Play moving previews");
+    run();
   };
-  toggle.addEventListener("click", () => { wanted = !wanted; run(); });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(loop);
+  toggle.addEventListener("click", () => setMoving(!moving));
+  setMoving(moving);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.15 }).observe(box);
+  setInterval(() => { if (moving && visible && !touched && !document.querySelector("dialog[open]")) show((open + 1) % slices.filter((s) => s.offsetWidth).length); }, 4200);
 
   // Story clips load and play only while they're on screen
   const clips = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting }) => {
@@ -420,10 +478,22 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   const filters = [...document.querySelectorAll<HTMLElement>("[data-filter]")];
   const cards = [...document.querySelectorAll<HTMLElement>("[data-cat]")];
   const status = document.querySelector("#filter-status")!;
+  const more = document.querySelector<HTMLButtonElement>("#show-all")!;
+  let everything = false;
+  more.addEventListener("click", () => {
+    everything = true;
+    const first = cards.find((c) => c.hidden);
+    cards.forEach((c) => (c.hidden = false));
+    more.hidden = true;
+    status.textContent = `Showing all ${cards.length} films`;
+    first?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+  });
   filters.forEach((b) => b.addEventListener("click", () => {
     const apply = () => {
       filters.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      cards.forEach((c) => (c.hidden = b.dataset.filter !== "all" && c.dataset.cat !== b.dataset.filter));
+      // "All" stays short until someone asks for everything; a category always shows all of its films
+      cards.forEach((c) => (c.hidden = b.dataset.filter === "all" ? !everything && c.hasAttribute("data-extra") : c.dataset.cat !== b.dataset.filter));
+      more.hidden = everything || b.dataset.filter !== "all";
       status.textContent = `Showing ${cards.filter((c) => !c.hidden).length} films`;
     };
     if (!reduce && document.startViewTransition) document.startViewTransition(apply);
