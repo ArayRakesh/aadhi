@@ -1,30 +1,49 @@
 ---
 /**
  * Contact form. Posts to /api/contact (worker/index.js), which emails it on.
- * Links can pass ?about=<page> so the email says which pitch page it came from.
+ * Links can pass ?topic=pilot|monthly|notes|question, ?about=<brand page> and ?brand=<name>,
+ * so the form arrives with the topic picked and the film and brand filled in.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { SITE } from "../config";
+import { FILMS } from "../films";
+
+const topics = [
+  { id: "pilot", label: "Book a pilot", hint: "Paste a product link and tell us what shoppers don't get about it yet." },
+  { id: "monthly", label: "Monthly films", hint: "Which products would you want films for, and when?" },
+  { id: "notes", label: "Notes on my film", hint: "What would you change? Copy, product details, claims, anything." },
+  { id: "question", label: "A question", hint: "Ask away." },
+];
+const films = Object.fromEntries(FILMS.map(({ page, brand, title, still }) => [page, { brand, title, still }]));
 ---
 
 <BaseLayout title={`Contact · ${SITE.name}`} description={`Send ${SITE.name} a product link, notes on a video, or a question.`}>
   <Fragment slot="head">
     <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </Fragment>
-  <SiteHeader minimal />
+  <SiteHeader />
 
-  <main class="dot-grid">
-    <section class="mx-auto grid max-w-6xl gap-12 px-5 py-14 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-24">
+  <main>
+    <section class="wrap grid gap-12 py-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:py-20">
       <div data-hero class="min-w-0">
-        <p class="meta mb-5 text-signal">Contact</p>
         <h1 class="display text-[clamp(2.6rem,6vw,4.6rem)]">Tell us what you're making.</h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">Send a product link, notes on a video, or a question. {SITE.director} reads every message and replies by email.</p>
+        <div id="about-film" class="mt-9 flex items-center gap-4" hidden>
+          <img id="about-still" alt="" width="54" height="96" class="h-24 w-[3.4rem] rounded-lg object-cover" />
+          <p><span class="block text-sm text-muted">About your film</span><span id="about-title" class="block text-lg font-semibold"></span></p>
+        </div>
       </div>
 
-      <div data-hero class="min-w-0 rounded-2xl border border-line bg-card p-6 md:p-9">
-        <form id="contact-form" action="/api/contact" method="post" class="grid gap-5">
+      <div data-hero class="min-w-0">
+        <form id="contact-form" action="/api/contact" method="post" class="grid gap-6" data-films={JSON.stringify(films)}>
+          <fieldset>
+            <legend class="mb-2.5 text-[0.94rem] font-semibold">What's it about?</legend>
+            <div class="flex flex-wrap gap-2">
+              {topics.map((t) => <label class="topic"><input type="radio" name="topic" value={t.id} data-hint={t.hint} required /><span>{t.label}</span></label>)}
+            </div>
+          </fieldset>
           <div class="grid gap-5 sm:grid-cols-2">
             <label class="field"><span>Name</span><input name="name" autocomplete="name" maxlength="100" required /></label>
             <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
@@ -33,19 +52,19 @@ import { SITE } from "../config";
           <label class="field"><span>Message</span><textarea name="message" rows="6" maxlength="5000" required></textarea></label>
           <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
           <input type="hidden" name="about" />
-          <div class="cf-turnstile min-h-[65px]" data-sitekey={SITE.turnstileSiteKey} data-theme="light" data-size="flexible"></div>
+          <div class="cf-turnstile min-h-[65px]" data-sitekey={SITE.turnstileSiteKey} data-theme="dark" data-size="flexible"></div>
           {/* The flexible widget needs 300px; runs before the async Turnstile script renders it. */}
           <script is:inline>if (innerWidth < 420) document.querySelector(".cf-turnstile").dataset.size = "compact";</script>
           <div class="flex flex-wrap items-center gap-4">
             <button type="submit" class="btn btn-primary disabled:opacity-60">Send message</button>
-            <p id="contact-status" role="status" class="text-sm font-medium text-[#c4210f]"></p>
+            <p id="contact-status" role="status" class="text-sm font-medium text-[#ff9c8c]"></p>
           </div>
           <noscript><p class="text-sm text-muted">This form needs JavaScript for its spam check.</p></noscript>
         </form>
         <div id="contact-done" class="hidden py-10" tabindex="-1">
-          <p class="tag tag-lime">[Sent]</p>
-          <h2 class="display mt-5 text-4xl">Thanks, got it.</h2>
+          <h2 class="display text-4xl">Thanks, got it.</h2>
           <p class="mt-4 text-muted">The reply will come to the email address you gave.</p>
+          <a href="/#work" class="btn btn-quiet mt-8">Watch more films</a>
         </div>
       </div>
     </section>
@@ -58,10 +77,18 @@ import { SITE } from "../config";
   .field { display: grid; gap: 0.45rem; }
   .field span { font-weight: 600; font-size: 0.9rem; }
   .field input, .field textarea {
-    width: 100%; padding: 0.8rem 0.9rem; border: 1.5px solid var(--border-ink); border-radius: 0.6rem;
-    background: var(--bg-canvas); font: inherit; font-size: 1rem; resize: vertical;
+    width: 100%; padding: 0.8rem 0.9rem; border: 1px solid #4a5062; border-radius: 0.7rem;
+    background: var(--color-card); color: var(--color-ink); font: inherit; font-size: 1rem; resize: vertical;
   }
-  .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; background: #fff; }
+  .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+  .field textarea::placeholder { color: var(--color-muted); }
+  .topic { position: relative; cursor: pointer; }
+  .topic input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .topic span { display: grid; place-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid #4a5062; border-radius: 999px; font-weight: 500; font-size: 0.95rem; transition: border-color 0.2s ease; }
+  .topic:hover span { border-color: rgb(255 255 255 / 0.6); }
+  .topic input:checked + span { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-canvas); }
+  .topic input:focus-visible + span { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  #about-film[hidden] { display: none; }
 </style>
 
 <script>
@@ -69,7 +96,23 @@ import { SITE } from "../config";
   const status = document.querySelector<HTMLElement>("#contact-status")!;
   const done = document.querySelector<HTMLElement>("#contact-done")!;
   const button = form.querySelector<HTMLButtonElement>("button")!;
-  const about = new URLSearchParams(location.search).get("about") ?? "";
+  const params = new URLSearchParams(location.search);
+  const about = params.get("about") ?? "";
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+
+  const radios = [...form.querySelectorAll<HTMLInputElement>('[name="topic"]')];
+  const hint = () => { field("message").placeholder = radios.find((r) => r.checked)?.dataset.hint ?? ""; };
+  radios.forEach((r) => { r.checked = r.value === params.get("topic"); r.addEventListener("change", hint); });
+  hint();
+
+  const films: Record<string, { brand: string; title: string; still: string }> = JSON.parse(form.dataset.films!);
+  const film = Object.hasOwn(films, about) ? films[about] : undefined;
+  field("brand").value = (params.get("brand") ?? film?.brand ?? "").slice(0, 120);
+  if (film) {
+    document.querySelector<HTMLImageElement>("#about-still")!.src = film.still;
+    document.querySelector("#about-title")!.textContent = film.title;
+    document.querySelector<HTMLElement>("#about-film")!.hidden = false;
+  }
   if (/^[a-z0-9-]{1,40}$/.test(about)) (form.elements.namedItem("about") as HTMLInputElement).value = about;
 
   form.addEventListener("submit", async (e) => {

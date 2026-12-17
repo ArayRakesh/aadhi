@@ -8,19 +8,24 @@ import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 import ReelPlayer from "./ReelPlayer.astro";
 import { SITE } from "../config";
+import BrandMore from "./BrandMore.astro";
+import { FILMS } from "../films";
 import type { Pitch } from "../pitches";
 import "../styles/pitch.css";
 
 interface Props { pitch: Pitch }
 const { pitch: p } = Astro.props;
 const v = p.video;
-const contact = `/contact?about=${p.slug}`;
+const film = FILMS.find((f) => f.page === p.slug)!;
+const reply = `/contact?about=${p.slug}&topic=notes`;
+const question = `/contact?about=${p.slug}&topic=question`;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 ---
 
 <BaseLayout
   title={`For ${p.brand} · ${SITE.name}`}
-  description={`A private spec video for ${p.brand} from ${SITE.name}.`}
+  remember={{ brand: p.brand, path: `/${p.slug}`, film: v.title, still: film.still }}
+  description={`A spec video for ${p.brand} from ${SITE.name}.`}
   noIndex={true}
 >
   <Fragment slot="head">
@@ -28,7 +33,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "
     <link rel="preload" as="image" href={v.poster} />
   </Fragment>
 
-  <SiteHeader minimal />
+  <SiteHeader cta={{ href: reply, label: "Reply to Aray" }} />
 
   <main class="bp" data-brand={p.slug}>
     <!-- OPENING + VIDEO -->
@@ -36,8 +41,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "
       <!-- A: opener -->
       <div data-hero class="md:col-start-1 md:row-start-1">
         <span class="bp-chip bp-label">
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
-          Private · For the {p.brand} team
+          Made for the {p.brand} team
         </span>
         <p class="bp-label bp-facts mt-6">
           {p.facts.map((f, i) => (<>{i > 0 && <span class="bp-dot" aria-hidden="true"></span>}<span>{f}</span></>))}
@@ -59,6 +63,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "
       <!-- A2: opener copy (under the video on a phone, under the headline on a laptop) -->
       <div data-hero class="md:col-start-1 md:row-start-2 md:pt-5">
         <p class="max-w-xl text-[1.02rem] leading-relaxed md:text-lg">{p.opener}</p>
+        <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3"><a href={reply} class="bp-btn bp-btn-page">Reply to Aray</a><span class="bp-muted">Pilot film: {SITE.pilotPrice} flat</span></p>
       </div>
 
       <!-- C: tap-to-jump -->
@@ -108,8 +113,8 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "
           ))}
         </ul>
         <div class="mt-10 flex flex-wrap items-center gap-4">
-          <a href={contact} class="bp-btn bp-btn-main">Reply with notes</a>
-          <a href={contact} class="bp-btn bp-btn-alt">Ask a question</a>
+          <a href={reply} class="bp-btn bp-btn-main">Reply to Aray</a>
+          <a href={question} class="bp-btn bp-btn-alt">Ask a question</a>
         </div>
       </div>
 
@@ -121,6 +126,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "
         Unofficial spec work by {SITE.director} at {SITE.name}. Not commissioned by or affiliated with {p.brand}; brand names belong to their owners.
       </p>
     </section>
+    <BrandMore brand={p.brand} reply={reply} category={film.category} />
   </main>
 
   <SiteFooter />

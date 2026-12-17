@@ -9,6 +9,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 import ReelPlayer from "./ReelPlayer.astro";
+import BrandMore from "./BrandMore.astro";
 import { SITE } from "../config";
 import "../styles/cleancult.css";
 
@@ -27,7 +28,9 @@ const {
   pageTitle = `For Clean Cult · ${SITE.name}`,
 } = Astro.props;
 
-const contact = `/contact?about=${Astro.url.pathname.replace(/^\/|\.html$/g, "")}`;
+const page = Astro.url.pathname.replace(/^\/|\/$|\.html$/g, "");
+const pilot = `/contact?about=${page}&topic=pilot`;
+const reply = `/contact?about=${page}&topic=notes`;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 const chapterColors = ["pink", "yellow", "blue", "mint"];
@@ -45,14 +48,15 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
 
 <BaseLayout
   title={pageTitle}
-  description={`A private spec reel and pilot proposal from ${SITE.name}.`}
+  remember={{ brand: v.client, path: `/${page}`, film: v.title, still: `/videos/previews/${id}.jpg` }}
+  description={`A spec reel and pilot proposal from ${SITE.name}.`}
   noIndex={true}
 >
   <Fragment slot="head">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Jost:wght@400;600;800&display=swap" />
   </Fragment>
 
-  <SiteHeader minimal />
+  <SiteHeader cta={{ href: reply, label: "Reply to Aray" }} />
 
   <main class="cc">
     <!-- HERO SKY -->
@@ -82,8 +86,7 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
       <div class="relative mx-auto max-w-6xl px-5 pb-24 pt-14 text-center md:px-8 md:pb-32 md:pt-20">
         <div data-hero class="flex flex-wrap items-center justify-center gap-3">
           <span class="cc-chip cc-chip-blue">
-            <svg width="11" height="11" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
-            Private link
+            Made for Clean Cult
           </span>
           <span class="cc-chip">Unofficial spec pitch by {SITE.director}, {SITE.name} · Dec 2026</span>
         </div>
@@ -95,7 +98,7 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
         </p>
         <div data-hero class="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a href="#reel" class="cc-btn cc-btn-blue">Watch the spot</a>
-          <a href={contact} class="cc-btn cc-btn-yellow">Start the pilot</a>
+          <a href={reply} class="cc-btn cc-btn-yellow">Reply to Aray</a>
         </div>
       </div>
 
@@ -189,8 +192,8 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
             ))}
           </ul>
           <div class="mt-10 flex flex-wrap items-center gap-4">
-            <a href={contact} class="cc-btn cc-btn-yellow">Start the pilot</a>
-            <a href={contact} class="cc-btn cc-btn-white">Ask a question</a>
+            <a href={pilot} class="cc-btn cc-btn-yellow">Start the pilot</a>
+            <a href={reply} class="cc-btn cc-btn-white">Reply to Aray</a>
           </div>
         </div>
       </div>
@@ -198,6 +201,7 @@ const cloud = "M18 62a16 16 0 0 1 0-32 20 20 0 0 1 22-14 26 26 0 0 1 46 2 18 18 
         Unofficial spec work by {SITE.director} at {SITE.name}. Not commissioned by or affiliated with Clean Cult; brand names belong to their owners.
       </p>
     </section>
+    <BrandMore brand={v.client} reply={reply} category="cleaning" />
   </main>
 
   <SiteFooter />

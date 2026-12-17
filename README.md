@@ -1,31 +1,36 @@
 # Dazmo: studio site (dazmo.space)
 
-Astro + Tailwind + GSAP. Builds to plain static files for Cloudflare Pages.
+Astro + Tailwind + GSAP. Builds to static files in `dist`, served by a Cloudflare Worker that also
+handles the contact form (`worker/`).
 
 ## Change things in 10 seconds
-Open `src/config.ts`:
-- `email`: your real address (used by every button)
-- `VIDEOS`: titles, labels, lengths and file paths
-- `CLEANCULT_CHAPTERS`: the timestamp buttons on /cleancult (seconds)
+- Prices, email and chapter times: `src/config.ts` (`SITE.pilotPrice`, `SITE.monthlyPrice`)
+- Films on the home page, in the player and in "Find your film": `src/films.ts`
 
-## Add videos
-Put these files in `public/videos/` (vertical 9:16 .mp4, under about 8 MB each):
-`cleancult-reel.mp4`, `encha-reel.mp4`, `hardware-study.mp4`.
-If one is missing, a dark "Reel pending" placeholder shows instead of a broken player.
+## Add a film
+1. Put the vertical 9:16 `.mp4` in `public/videos/`.
+2. Put a short silent clip and a still in `public/videos/previews/`, as `<id>.mp4` and `<id>.jpg`.
+3. Add the film to `src/films.ts`. The grid, filters, player, finder and contact form pick it up.
 
-## Run locally (needs Node 20+)
+Every film has a shareable link that opens it in the player: `/#watch-<id>`.
+
+## Links that fill in the contact form
+- `/contact?topic=pilot` (or `monthly`, `notes`, `question`)
+- `/contact?about=carepod&topic=notes` also shows which film it is about
+- `&brand=Name` fills in the brand
+
+## Pages
+- `/`: home
+- `/carepod`, `/slumbercloud`, `/360cookware`, `/upliftdesk`, `/pluto`, `/cleancult`, `/cleancult-castile`:
+  brand pages. Pitch emails point here, so never change these addresses.
+- `/ryan`: private page, left out of the film list and the finder on purpose
+- Redirects for typos: `public/_redirects`
+
+## Run locally (needs Node 22+)
     npm install
     npm run dev        # http://localhost:4321
 
-## Deploy to Cloudflare Pages
-1. Push this folder to a GitHub repo.
-2. Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git.
-3. Framework preset: **Astro**. Build command: `npm run build`. Output directory: `dist`.
-4. Add your custom domain under the project's Custom domains tab.
+The contact form's spam check refuses localhost, so test sending on the real domain.
 
-No Git? Run `npm run build` and drag the `dist` folder into Pages > Upload assets.
-
-## What's included
-- `/`: main portfolio
-- `/cleancult`: private pitch page (noindex meta + X-Robots-Tag header, not linked anywhere)
-- `/cleancut` redirects to `/cleancult` (typo guard, in `public/_redirects`)
+## Publish
+Changes on `main` are what the live site is built from. Work on a branch and merge when it is approved.

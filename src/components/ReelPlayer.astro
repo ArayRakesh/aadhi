@@ -29,7 +29,7 @@ const { id, src, poster = "", title, label = "", length = "", accent = "signal",
 const fileName = src.split("/").pop();
 const exists = fs.existsSync(path.join(process.cwd(), "public", src));
 const customPlaceholder = Astro.slots.has("placeholder");
-const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
+const accentHex = "#1D5BFF";
 ---
 
 <figure
@@ -41,7 +41,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
   style={`--reel-accent:${accentHex}`}
 >
   <!-- Bezel -->
-  <div class="relative rounded-[1.6rem] border-[1.5px] border-ink bg-stage p-2 shadow-[0_24px_48px_-24px_rgba(16,17,20,.45)]">
+  <div class="relative rounded-[1.6rem] border-[1.5px] border-line bg-stage p-2 shadow-[0_24px_48px_-24px_rgba(16,17,20,.45)]">
     <div class="relative aspect-[9/16] overflow-hidden rounded-[1.15rem] bg-[#0b0b0a]">
       {exists && (
         <video
@@ -66,7 +66,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
         <div class="absolute inset-0 opacity-[0.12]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 70%)"></div>
         <div class="relative flex items-center gap-2">
           <span class="h-1.5 w-1.5 rounded-full" style="background:var(--reel-accent)"></span>
-          <span class="meta text-[0.62rem] text-white/60">{exists ? "Loading reel" : "Reel pending"}</span>
+          <span class="meta text-[0.7rem] text-white/60">{exists ? "Loading reel" : "Reel pending"}</span>
         </div>
         <div class="relative mx-auto grid place-items-center">
           <div class="reel-cube h-16 w-16 rotate-45 rounded-md border border-white/25"></div>
@@ -89,7 +89,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
           </button>
 
           <!-- Duration pill -->
-          <span class="reel-time meta pointer-events-none absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.62rem] text-white backdrop-blur-[2px]">{length || "--:--"}</span>
+          <span class="reel-time meta pointer-events-none absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.7rem] text-white backdrop-blur-[2px]">{length || "--:--"}</span>
 
           <!-- Controls -->
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-3 pt-10">
@@ -101,10 +101,13 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
                 <svg class="i-play" width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3.5v13l11-6.5z"/></svg>
                 <svg class="i-pause hidden" width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg>
               </button>
-              <button type="button" class="reel-sound meta flex h-9 items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 text-[0.62rem] text-white hover:bg-white/20" aria-label="Turn sound on" aria-pressed="false">
+              <button type="button" class="reel-sound meta flex h-9 items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 text-[0.7rem] text-white hover:bg-white/20" aria-label="Turn sound on" aria-pressed="false">
                 <svg class="i-off" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7.5l4 5m0-5l-4 5"/></svg>
                 <svg class="i-on hidden" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13.5 7a4.5 4.5 0 010 6M15.8 5a7.5 7.5 0 010 10"/></svg>
                 <span class="reel-sound-label">Sound off</span>
+              </button>
+              <button type="button" class="reel-full ml-auto grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-white/10 text-white hover:bg-white/20" aria-label="Watch full screen with sound">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg>
               </button>
             </div>
           </div>
@@ -116,6 +119,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
 </figure>
 
 <style>
+  .reel-video:fullscreen { object-fit: contain; }
   .reel-cube { animation: spin 9s linear infinite; }
   @keyframes spin { to { transform: rotate(405deg); } }
   .reel[data-poster="true"] .reel-placeholder { display: none; } /* a real poster frame beats the loading card */
@@ -125,7 +129,6 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
   .reel[data-playing="true"] .i-pause { display: block; }
   .reel[data-sound="true"] .i-off { display: none; }
   .reel[data-sound="true"] .i-on { display: block; }
-  :global([data-seek][aria-current="true"]) { border-color: var(--border-ink); background: #fff; }
   @media (prefers-reduced-motion: reduce) { .reel-cube { animation: none; } }
 </style>
 
@@ -144,7 +147,7 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
     el.dataset.missing = "true";
     el.dataset.ready = "false";
     el.querySelector(".reel-video")?.remove();
-    el.querySelectorAll<HTMLElement>(".reel-big, .reel-time, .reel-progress, .reel-toggle, .reel-sound").forEach((n) => (n.style.display = "none"));
+    el.querySelectorAll<HTMLElement>(".reel-big, .reel-time, .reel-progress, .reel-toggle, .reel-sound, .reel-full").forEach((n) => (n.style.display = "none"));
   };
 
   document.querySelectorAll<HTMLElement>("[data-reel]").forEach((el) => {
@@ -208,6 +211,12 @@ const accentHex = accent === "cobalt" ? "#1D5BFF" : "#1D5BFF";
       const on = video.muted;
       setSound(on);
       if (on && video.paused) play();
+    });
+    el.querySelector(".reel-full")?.addEventListener("click", () => {
+      setSound(true);
+      play();
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else (video as any).webkitEnterFullscreen?.(); // iPhone
     });
     const scrub = (clientX: number) => {
       const r = progress.getBoundingClientRect();

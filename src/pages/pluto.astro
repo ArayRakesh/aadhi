@@ -9,23 +9,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import ReelPlayer from "../components/ReelPlayer.astro";
-import { SITE, VIDEOS } from "../config";
+import BrandMore from "../components/BrandMore.astro";
+import { SITE, VIDEOS, PLUTO_CHAPTERS } from "../config";
 import "../styles/pluto.css";
 
 const v = VIDEOS.pluto;
-const contact = "/contact?about=pluto";
+const reply = "/contact?about=pluto&topic=notes";
+const question = "/contact?about=pluto&topic=question";
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-// On the reel's scene cuts
-const moments = [
-  { t: 0, label: "Your brain drains at night" },
-  { t: 5, label: "The glymphatic system" },
-  { t: 18, label: "The wash runs best on your side" },
-  { t: 25, label: "Too flat or too tall" },
-  { t: 32, label: "Pluto Pillow fixes that" },
-  { t: 38, label: "35+ custom variations" },
-  { t: 43, label: "Built for how you sleep" },
-];
+const moments = PLUTO_CHAPTERS;
 
 const uses = [
   { n: "01", bg: "var(--pl-sky)", title: "Organic Instagram", body: "A sleep-science story people watch to the end, then send to the friend who never sleeps well." },
@@ -36,7 +29,8 @@ const uses = [
 
 <BaseLayout
   title={`For Pluto Pillow · ${SITE.name}`}
-  description={`A private spec video for Pluto Pillow from ${SITE.name}.`}
+  remember={{ brand: v.client, path: "/pluto", film: v.title, still: "/videos/previews/pluto.jpg" }}
+  description={`A spec video for Pluto Pillow from ${SITE.name}.`}
   noIndex={true}
 >
   <Fragment slot="head">
@@ -44,7 +38,7 @@ const uses = [
     <link rel="preload" as="image" href={v.poster} />
   </Fragment>
 
-  <SiteHeader minimal />
+  <SiteHeader cta={{ href: reply, label: "Reply to Aray" }} />
 
   <main class="pl">
     <!-- OPENING + VIDEO -->
@@ -52,8 +46,7 @@ const uses = [
       <!-- A: opener -->
       <div data-hero class="md:col-start-1 md:row-start-1">
         <span class="pl-chip pl-mono !text-[0.68rem]">
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
-          Private · For the Pluto Pillow team
+          Made for the Pluto Pillow team
         </span>
         <p class="pl-mono pl-press mt-6 text-[var(--pl-muted)]">
           <span>Fresh off Shop TODAY</span><span class="pl-press-dot"></span><span>CNN Underscored</span><span class="pl-press-dot"></span><span>HSA/FSA eligible</span>
@@ -77,6 +70,7 @@ const uses = [
         <p class="max-w-xl text-[1.02rem] leading-relaxed text-[var(--pl-ink-2)] md:text-lg">
           Congrats on the Shop TODAY and CNN Underscored features, and the HSA/FSA banner on your site. Most people think every pillow is the same until they see how Pluto's 35+ custom builds match their sleep style and body stats, so I made a 47-second animated video that shows exactly that.
         </p>
+        <p class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"><a href={reply} class="pl-btn pl-btn-yellow">Reply to Aray</a><span class="text-[var(--pl-muted)]">Pilot film: {SITE.pilotPrice} flat</span></p>
       </div>
 
       <!-- C: tap-to-jump -->
@@ -126,8 +120,8 @@ const uses = [
           ))}
         </ul>
         <div class="mt-10 flex flex-wrap items-center gap-4">
-          <a href={contact} class="pl-btn pl-btn-yellow">Reply with notes</a>
-          <a href={contact} class="pl-btn pl-btn-white">Ask a question</a>
+          <a href={reply} class="pl-btn pl-btn-yellow">Reply to Aray</a>
+          <a href={question} class="pl-btn pl-btn-white">Ask a question</a>
         </div>
       </div>
 
@@ -139,6 +133,7 @@ const uses = [
         Unofficial spec work by {SITE.director} at {SITE.name}. Not commissioned by or affiliated with Pluto Pillow; brand names belong to their owners.
       </p>
     </section>
+    <BrandMore brand={v.client} reply={reply} category="sleep" />
   </main>
 
   <SiteFooter />

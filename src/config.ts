@@ -12,6 +12,8 @@ export const SITE = {
   directorRole: "3D Commercial Director, Dazmo",
   availability: "Q1 2027 PILOT SLOTS OPEN",
   turnaround: "72-HOUR TURNAROUND",
+  pilotPrice: "$1,000",
+  monthlyPrice: "$2,000 to $5,000",
 };
 
 // Video files live in /public/videos. Drop an .mp4 in with the exact name below.
@@ -57,22 +59,6 @@ export const VIDEOS = {
     tag: "Unofficial spec spot",
     length: "1:03",
   },
-  encha: {
-    src: "/videos/encha-reel.mp4",
-    poster: "",
-    title: "Whisk Physics",
-    client: "Encha",
-    tag: "Spec concept · Educational storytelling",
-    length: "0:18",
-  },
-  hardware: {
-    src: "/videos/hardware-study.mp4",
-    poster: "",
-    title: "Machined Detail",
-    client: "Hardware Study",
-    tag: "Self-initiated · Product proof",
-    length: "0:15",
-  },
 };
 
 // Chapter buttons on /cleancult. `t` is seconds into the video.
@@ -92,4 +78,15 @@ export const CASTILE_CHAPTERS = [
   { t: 43, label: "Built for milk.", note: "The factory story: a rebuilt milk line, gravity fill, nozzles that don't clog, seals made for high pH, 16 patents later." },
   { t: 62, label: "26× more per truck.", note: "90% less plastic, more soap per shipment, then on shelf at Sprouts and Amazon for $14.99." },
   { t: 72, label: "Some cults are toxic. Not us.", note: "The punchline and sign-off: send this to the 12-bottle friend, and start with fresh peppermint." },
+];
+
+// Chapter buttons on /pluto, on the reel's scene cuts.
+export const PLUTO_CHAPTERS = [
+  { t: 0, label: "Your brain drains at night" },
+  { t: 5, label: "The glymphatic system" },
+  { t: 18, label: "The wash runs best on your side" },
+  { t: 25, label: "Too flat or too tall" },
+  { t: 32, label: "Pluto Pillow fixes that" },
+  { t: 38, label: "35+ custom variations" },
+  { t: 43, label: "Built for how you sleep" },
 ];

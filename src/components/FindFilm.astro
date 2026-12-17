@@ -1,0 +1,165 @@
+---
+/**
+ * "Find your film": a brand types its name (or website, or work email) and lands on its page.
+ * Someone who already opened their page from an email is offered it straight away instead.
+ * Nothing typed here leaves the browser unless they choose to contact us.
+ */
+import { FILMS } from "../films";
+const data = FILMS.map(({ brand, page, title, still, aliases }) => ({ brand, page, title, still, aliases }));
+---
+
+<div id="find" class="find scroll-mt-24" data-films={JSON.stringify(data)}>
+  <div id="find-back" hidden>
+    <p class="text-sm font-semibold text-ink/75">Welcome back</p>
+    <a id="find-back-link" class="back mt-3">
+      <img id="find-back-img" alt="" width="54" height="96" />
+      <span class="min-w-0 flex-1">
+        <strong id="find-back-brand" class="block text-lg font-semibold leading-snug"></strong>
+        <span id="find-back-film" class="block text-sm text-muted"></span>
+      </span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+    </a>
+    <button type="button" id="find-reset" class="link mt-3 py-1 text-sm text-muted">Not your brand? Search instead</button>
+  </div>
+
+  <form id="find-form" role="search" autocomplete="off">
+    <label for="find-input" class="text-lg font-semibold">Find your film</label>
+    <p class="mt-1 text-sm text-muted">Did Aray email you? Type your brand name.</p>
+    <div class="relative mt-3">
+      <input id="find-input" type="text" placeholder="Your brand name" autocapitalize="off" spellcheck="false" maxlength="80"
+        role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" />
+      <button type="submit" aria-label="Go">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </button>
+      <div id="find-pop" hidden>
+        <ul id="find-list" role="listbox" aria-label="Matching films"></ul>
+        <a id="find-none" hidden></a>
+      </div>
+    </div>
+    <p id="find-status" class="sr-only" role="status"></p>
+  </form>
+</div>
+
+<style>
+  .find { position: relative; z-index: 20; }
+  .find input { width: 100%; height: 3.5rem; padding: 0 3.8rem 0 1.25rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 999px; background: rgb(255 255 255 / 0.07); color: var(--color-ink); font-size: 1.05rem; }
+  .find input::placeholder { color: #a6aab6; }
+  .find input:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 0; border-color: transparent; }
+  .find form button { position: absolute; right: 0.4rem; top: 0.4rem; display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--color-ink); color: var(--color-canvas); }
+  #find-pop { position: absolute; inset: calc(100% + 0.5rem) 0 auto; overflow: hidden; border: 1px solid var(--color-line); border-radius: 1.2rem; background: #151823; box-shadow: 0 24px 60px rgb(0 0 0 / 0.6); }
+  .find :global([role="option"]) { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0.9rem; cursor: pointer; }
+  .find :global([role="option"][aria-selected="true"]) { background: rgb(255 255 255 / 0.09); }
+  .find :global([role="option"] img) { width: 2rem; height: 3.2rem; border-radius: 0.35rem; object-fit: cover; }
+  .find :global([role="option"] b) { display: block; font-weight: 600; }
+  .find :global([role="option"] small) { color: var(--color-muted); font-size: 0.85rem; }
+  #find-none { display: block; padding: 1rem 1.2rem; line-height: 1.45; }
+  #find-none[hidden] { display: none; }
+  #find-none:hover { background: rgb(255 255 255 / 0.06); }
+  .back { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1.2rem 0.7rem 0.7rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 1.2rem; background: rgb(255 255 255 / 0.07); transition: background-color 0.2s ease; }
+  .back:hover { background: rgb(255 255 255 / 0.13); }
+  .back img { width: 3.4rem; height: 5rem; border-radius: 0.6rem; object-fit: cover; }
+</style>
+
+<script>
+  type Entry = { brand: string; page: string; title: string; still: string; aliases: string[] };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const films: Entry[] = JSON.parse($("find").dataset.films!);
+  const input = $<HTMLInputElement>("find-input"), pop = $("find-pop"), list = $("find-list"), none = $<HTMLAnchorElement>("find-none"), status = $("find-status");
+
+  // "jane@care-pod.com", "www.carepod.com/shop" and "Care Pod" all become "carepod"
+  const key = (raw: string) => {
+    let s = raw.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^.*@/, "").replace(/^www\./, "").split("/")[0];
+    if (/^[^\s]+\.[a-z]{2,}$/.test(s)) s = s.replace(/(\.[a-z]{2,3})?\.[a-z]{2,}$/, "");
+    return s.replace(/[^a-z0-9]/g, "");
+  };
+  const distance = (a: string, b: string) => {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      row = next;
+    }
+    return row[b.length];
+  };
+  const score = (q: string, f: Entry) => Math.min(...[f.brand, f.page, ...f.aliases].map(key).map((n) => {
+    if (n === q) return 0;
+    if (n.startsWith(q)) return 1;
+    if (q.length >= 3 && (n.includes(q) || (n.length >= 4 && q.includes(n)))) return 2;
+    // typos, also while the name is still being typed
+    if (q.length >= 4 && Math.min(distance(q, n), distance(q, n.slice(0, q.length))) <= (q.length > 6 ? 2 : 1)) return 3;
+    return 9;
+  }));
+
+  let hits: Entry[] = [], at = 0;
+  const go = (f: Entry) => { try { sessionStorage.setItem("dazmo:found", `/${f.page}`); } catch {} location.href = `/${f.page}`; };
+  const select = (i: number) => {
+    at = i;
+    [...list.children].forEach((li, n) => li.setAttribute("aria-selected", String(n === i)));
+    hits.length ? input.setAttribute("aria-activedescendant", `find-${i}`) : input.removeAttribute("aria-activedescendant");
+  };
+  const close = () => { pop.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
+  const search = () => {
+    const q = key(input.value);
+    if (!q) { hits = []; status.textContent = ""; return close(); }
+    hits = films.map((f) => ({ f, s: score(q, f) })).filter((x) => x.s < 9).sort((a, b) => a.s - b.s).map((x) => x.f);
+    list.replaceChildren(...hits.map((f, i) => {
+      const li = document.createElement("li"), img = document.createElement("img"), text = document.createElement("span"), b = document.createElement("b"), small = document.createElement("small");
+      li.id = `find-${i}`; li.setAttribute("role", "option");
+      img.src = f.still; img.alt = ""; b.textContent = f.brand; small.textContent = f.title;
+      text.append(b, small); li.append(img, text);
+      li.addEventListener("pointerdown", (e) => e.preventDefault()); // keep focus in the box
+      li.addEventListener("click", () => go(f));
+      li.addEventListener("pointermove", () => at !== i && select(i));
+      return li;
+    }));
+    const name = input.value.trim();
+    none.hidden = hits.length > 0 || q.length < 3;
+    none.textContent = `We haven't made a film for ${name} yet. Ask for one`;
+    none.href = `/contact?${new URLSearchParams({ topic: "pilot", brand: name })}`;
+    pop.hidden = !hits.length && none.hidden;
+    input.setAttribute("aria-expanded", String(hits.length > 0));
+    status.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? "film" : "films"} found` : none.hidden ? "" : none.textContent;
+    select(0);
+  };
+  input.addEventListener("input", search);
+  input.addEventListener("focus", search);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+    if (!hits.length || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+    e.preventDefault();
+    select((at + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length);
+  });
+  $("find-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (hits[at]) go(hits[at]);
+    else if (!none.hidden) location.href = none.href;
+    else input.focus();
+  });
+  document.addEventListener("pointerdown", (e) => { if (!$("find").contains(e.target as Node)) close(); });
+
+  // Returning brand
+  try {
+    const seen = JSON.parse(localStorage.getItem("dazmo:brand") || "null");
+    if (seen && /^\/[a-z0-9-]+$/.test(seen.path)) {
+      $("find-back-brand").textContent = `${seen.brand}, your film is here`;
+      $("find-back-film").textContent = seen.film;
+      $<HTMLImageElement>("find-back-img").src = seen.still;
+      $<HTMLAnchorElement>("find-back-link").href = seen.path;
+      $<HTMLAnchorElement>("find-back-link").addEventListener("click", () => sessionStorage.setItem("dazmo:found", seen.path));
+      $("find-back").hidden = false;
+      $("find-form").hidden = true;
+    }
+  } catch {}
+  $("find-reset").addEventListener("click", () => {
+    try { localStorage.removeItem("dazmo:brand"); } catch {}
+    $("find-back").hidden = true;
+    $("find-form").hidden = false;
+    input.focus();
+  });
+
+  // Menu link: land with the cursor already in the box
+  const focusFromHash = () => { if (location.hash === "#find" && !$("find-form").hidden) input.focus(); };
+  addEventListener("hashchange", focusFromHash);
+  document.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest('a[href="/#find"]')) setTimeout(focusFromHash, 50); });
+  focusFromHash();
+</script>

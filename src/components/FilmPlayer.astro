@@ -1,0 +1,254 @@
+---
+/**
+ * Full-screen player with sound, chapters and next/previous.
+ * Open it from anything with data-watch="<film id>"; every film has a shareable link, /#watch-<id>,
+ * and the browser's Back button closes it.
+ */
+import { FILMS } from "../films";
+const data = FILMS.map(({ id, brand, page, title, line, src, poster, chapters }) => ({ id, brand, page, title, line, src, poster, chapters }));
+---
+
+<dialog id="player" aria-labelledby="player-title" data-films={JSON.stringify(data)}>
+  <div class="top">
+    <p class="min-w-0 truncate text-sm"><span id="player-brand" class="font-semibold"></span> <span id="player-count" class="time ml-2 text-muted"></span></p>
+    <button type="button" id="player-close" class="round" aria-label="Close player">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+    </button>
+  </div>
+
+  <div class="info">
+    <h2 id="player-title" class="display text-[clamp(1.9rem,3vw,2.9rem)]"></h2>
+    <p id="player-line" class="mt-4 max-w-sm leading-relaxed text-ink/75"></p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="/contact?topic=pilot" class="btn btn-sm btn-primary">Get a film like this</a>
+      <a id="player-page" class="btn btn-sm btn-quiet">Full breakdown</a>
+    </div>
+  </div>
+
+  <div class="screen" id="player-screen">
+    <video id="player-video" playsinline preload="metadata"></video>
+    <button type="button" id="player-tap" aria-label="Play or pause" tabindex="-1"></button>
+    <button type="button" id="player-unmute" class="btn btn-sm" hidden>Tap for sound</button>
+    <div id="player-end" hidden>
+      <p class="text-sm text-ink/75">Up next</p>
+      <p id="player-next-title" class="display text-2xl"></p>
+      <button type="button" class="btn btn-sm btn-primary mt-2" data-step="1">Play next film</button>
+      <button type="button" id="player-again" class="btn btn-sm btn-quiet">Watch again</button>
+      <a href="/contact?topic=pilot" class="link mt-2 py-2 text-sm">Get a film like this</a>
+    </div>
+    <div class="bar">
+      <div class="track"><div id="player-ticks" aria-hidden="true"></div><input id="player-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" /></div>
+      <div class="flex items-center gap-1">
+        <button type="button" id="player-toggle" class="ctl" aria-label="Pause">
+          <svg class="i-play" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
+          <svg class="i-pause" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg>
+        </button>
+        <button type="button" id="player-sound" class="ctl" aria-label="Sound" aria-pressed="true">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" stroke-linejoin="round"/><path class="i-on" d="M13.5 7a4.5 4.5 0 010 6M15.8 5a7.5 7.5 0 010 10"/><path class="i-off" d="M13.5 7.5l4 5m0-5l-4 5"/></svg>
+        </button>
+        <span id="player-time" class="time ml-1"></span>
+        <button type="button" id="player-full" class="ctl ml-auto" aria-label="Full screen">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="side">
+    <h3 class="side-title">Chapters</h3>
+    <ol id="player-chapters"></ol>
+    <div class="nav">
+      <button type="button" class="btn btn-sm btn-quiet" data-step="-1">Previous film</button>
+      <button type="button" class="btn btn-sm btn-quiet" data-step="1">Next film</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  #player { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: hidden; background: #050609; color: var(--color-ink); }
+  #player[open] { display: grid; grid-template: "top" 3.5rem "screen" minmax(0, 1fr) "side" auto / minmax(0, 1fr); animation: rise 0.35s ease-out; }
+  @keyframes rise { from { opacity: 0; } }
+  .top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: clamp(1rem, 3vw, 2.5rem) clamp(0.6rem, 2.4vw, 2rem); }
+  .round { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+  .round:hover { background: rgb(255 255 255 / 0.1); }
+  .info { display: none; }
+  .screen { grid-area: screen; position: relative; justify-self: center; align-self: center; height: 100%; max-width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 0.9rem; background: #000; }
+  .screen:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #player-tap { position: absolute; inset: 0; width: 100%; }
+  #player-unmute { position: absolute; top: 1rem; left: 50%; translate: -50% 0; background: var(--color-ink); color: var(--color-canvas); }
+  #player-unmute[hidden] { display: none; }
+  #player-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.7rem; padding: 1.5rem; text-align: center; background: rgb(5 6 9 / 0.88); }
+  #player-end[hidden] { display: none; }
+  .bar { position: absolute; inset: auto 0 0; padding: 2.5rem 0.7rem 0.4rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.78)); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .track { position: relative; margin-inline: 0.4rem; }
+  input[type="range"] { --at: 0%; display: block; width: 100%; height: 1.5rem; margin: 0; appearance: none; background: linear-gradient(90deg, #fff var(--at), rgb(255 255 255 / 0.3) var(--at)) center / 100% 4px no-repeat; cursor: pointer; }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+  #player-ticks { position: absolute; inset: calc(50% - 2px) 0 auto; z-index: 1; height: 4px; pointer-events: none; }
+  #player-ticks :global(i) { position: absolute; width: 2px; height: 4px; background: #050609; }
+  .ctl { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: #fff; }
+  .ctl:hover { background: rgb(255 255 255 / 0.15); }
+  #player[data-playing] .i-play, #player:not([data-playing]) .i-pause, #player[data-muted] .i-on, #player:not([data-muted]) .i-off { display: none; }
+
+  .side { grid-area: side; min-width: 0; padding: 0.7rem 0 max(0.8rem, env(safe-area-inset-bottom)); }
+  .side-title, .nav { display: none; }
+  #player-chapters { position: relative; display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.3rem 1rem; scrollbar-width: none; }
+  #player-chapters :global(button) { display: flex; align-items: baseline; gap: 0.6rem; min-height: 2.75rem; padding: 0.65rem 1rem; border-radius: 999px; background: rgb(255 255 255 / 0.09); font-size: 0.9rem; text-align: left; white-space: nowrap; }
+  #player-chapters :global(button[aria-current="true"]) { background: var(--color-ink); color: var(--color-canvas); }
+
+  @media (min-width: 900px) {
+    #player[open] { grid-template: "top top top" 4rem "info screen side" minmax(0, 1fr) / minmax(0, 1fr) auto minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4.5rem); padding-bottom: 1.75rem; }
+    .info { grid-area: info; display: block; align-self: center; justify-self: end; max-width: 25rem; padding-left: clamp(1rem, 3vw, 2.5rem); }
+    .screen { height: calc(100dvh - 5.75rem); }
+    .side { align-self: center; max-width: 22rem; padding: 0 1.5rem 0 0; }
+    .side-title { display: block; margin: 0 0 0.6rem 0.9rem; font-weight: 600; }
+    .nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+    #player-chapters { display: grid; gap: 0; padding: 0.3rem; max-height: 60dvh; overflow: hidden auto; }
+    #player-chapters :global(button) { width: 100%; gap: 1rem; padding: 0.65rem 0.6rem; border-radius: 0.7rem; background: none; font-size: 0.97rem; white-space: normal; }
+    #player-chapters :global(button:hover) { background: rgb(255 255 255 / 0.07); }
+    #player-chapters :global(button[aria-current="true"]) { background: rgb(255 255 255 / 0.13); color: var(--color-ink); }
+  }
+  @media (prefers-reduced-motion: reduce) { #player[open] { animation: none; } }
+</style>
+
+<script>
+  type Film = { id: string; brand: string; page: string; title: string; line: string; src: string; poster: string; chapters: { t: number; label: string }[] };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const player = $<HTMLDialogElement>("player"), video = $<HTMLVideoElement>("player-video"), seek = $<HTMLInputElement>("player-seek"), list = $("player-chapters");
+  const films: Film[] = JSON.parse(player.dataset.films!);
+  let at = 0;
+  let pushed = false; // we added a history entry, so closing goes back over it
+
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const idFromHash = () => films.findIndex((f) => location.hash === `#watch-${f.id}`);
+
+  const play = () => video.play().catch((err) => {
+    if (err.name !== "NotAllowedError") return;
+    // Opened from a shared link: browsers only allow sound after a tap.
+    video.muted = true;
+    $("player-unmute").hidden = false;
+    video.play().catch(() => {});
+  });
+  const jump = (t: number) => { $("player-end").hidden = true; video.currentTime = t; play(); };
+
+  const load = (i: number) => {
+    at = (i + films.length) % films.length;
+    const f = films[at];
+    $("player-brand").textContent = f.brand;
+    $("player-count").textContent = `${at + 1}/${films.length}`;
+    $("player-title").textContent = f.title;
+    $("player-line").textContent = f.line;
+    $<HTMLAnchorElement>("player-page").href = `/${f.page}`;
+    $("player-next-title").textContent = films[(at + 1) % films.length].title;
+    $("player-end").hidden = true;
+    $("player-ticks").replaceChildren();
+    list.replaceChildren(...f.chapters.map((c) => {
+      const li = document.createElement("li"), b = document.createElement("button"), t = document.createElement("span");
+      b.type = "button";
+      b.dataset.t = String(c.t);
+      t.className = "time";
+      t.textContent = fmt(c.t);
+      b.append(t, c.label);
+      b.addEventListener("click", () => jump(c.t));
+      li.append(b);
+      return li;
+    }));
+    list.scrollTo({ left: 0, top: 0 });
+    seek.value = "0";
+    seek.style.setProperty("--at", "0%");
+    $("player-time").textContent = "";
+    video.setAttribute("aria-label", `${f.title}, made for ${f.brand}`);
+    video.poster = f.poster;
+    video.src = f.src;
+    play();
+  };
+
+  const open = (i: number, push: boolean) => {
+    if (push) { history.pushState(null, "", `#watch-${films[i].id}`); pushed = true; }
+    if (!player.open) player.showModal();
+    load(i);
+  };
+  const step = (by: number) => { load(at + by); history.replaceState(null, "", `#watch-${films[at].id}`); };
+  const leave = () => {
+    if (pushed) history.back(); // popstate closes it
+    else { history.replaceState(null, "", location.pathname); player.close(); }
+  };
+
+  document.addEventListener("click", (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-watch]");
+    if (el && !e.defaultPrevented) open(Math.max(0, films.findIndex((f) => f.id === el.dataset.watch)), true);
+  });
+  addEventListener("popstate", () => {
+    const i = idFromHash();
+    if (i >= 0) { pushed = true; open(i, false); }
+    else { pushed = false; if (player.open) player.close(); }
+  });
+  player.addEventListener("cancel", (e) => { e.preventDefault(); leave(); });
+  player.addEventListener("close", () => { video.pause(); video.removeAttribute("src"); video.load(); });
+  $("player-close").addEventListener("click", leave);
+  player.querySelectorAll<HTMLElement>("[data-step]").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
+
+  const toggle = () => (video.ended ? jump(0) : video.paused ? play() : video.pause());
+  const sound = (on: boolean) => { video.muted = !on; $("player-unmute").hidden = true; };
+  const full = () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    const screen = $("player-screen");
+    if (screen.requestFullscreen) screen.requestFullscreen().catch(() => {});
+    else (video as any).webkitEnterFullscreen?.(); // iPhone
+  };
+  $("player-toggle").addEventListener("click", toggle);
+  $("player-tap").addEventListener("click", toggle);
+  $("player-again").addEventListener("click", () => jump(0));
+  $("player-sound").addEventListener("click", () => sound(video.muted));
+  $("player-unmute").addEventListener("click", () => sound(true));
+  $("player-full").addEventListener("click", full);
+  seek.addEventListener("input", () => {
+    if (!video.duration) return;
+    $("player-end").hidden = true;
+    video.currentTime = (Number(seek.value) / 100) * video.duration;
+  });
+
+  const playing = (on: boolean) => { player.toggleAttribute("data-playing", on); $("player-toggle").setAttribute("aria-label", on ? "Pause" : "Play"); };
+  video.addEventListener("play", () => playing(true));
+  video.addEventListener("pause", () => playing(false));
+  video.addEventListener("volumechange", () => { player.toggleAttribute("data-muted", video.muted); $("player-sound").setAttribute("aria-pressed", String(!video.muted)); });
+  video.addEventListener("ended", () => { $("player-end").hidden = false; });
+  video.addEventListener("loadedmetadata", () => {
+    $("player-ticks").replaceChildren(...films[at].chapters.slice(1).map((c) => {
+      const tick = document.createElement("i");
+      tick.style.left = `${(c.t / video.duration) * 100}%`;
+      return tick;
+    }));
+  });
+  video.addEventListener("timeupdate", () => {
+    if (!video.duration) return;
+    const pct = (video.currentTime / video.duration) * 100;
+    seek.value = String(pct);
+    seek.style.setProperty("--at", `${pct}%`);
+    seek.setAttribute("aria-valuetext", `${fmt(video.currentTime)} of ${fmt(video.duration)}`);
+    $("player-time").textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`;
+    const buttons = [...list.querySelectorAll<HTMLElement>("button")];
+    const now = buttons.filter((b) => video.currentTime >= Number(b.dataset.t) - 0.1).pop();
+    if (!now || now.getAttribute("aria-current") === "true") return;
+    buttons.forEach((b) => b.setAttribute("aria-current", String(b === now)));
+    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: now.offsetLeft - 16, behavior: "smooth" });
+  });
+
+  player.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const on = e.target as HTMLElement;
+    if (e.key === " " && !on.closest("button, a")) { e.preventDefault(); toggle(); }
+    else if (e.key === "k") toggle();
+    else if (e.key === "m") sound(video.muted);
+    else if (e.key === "f") full();
+    else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      $("player-end").hidden = true;
+      video.currentTime = Math.max(0, video.currentTime + (e.key === "ArrowRight" ? 5 : -5));
+    }
+  });
+
+  if (idFromHash() >= 0) open(idFromHash(), false);
+</script>

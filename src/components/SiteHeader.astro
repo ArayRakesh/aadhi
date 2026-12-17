@@ -1,31 +1,64 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import Wordmark from "./Wordmark.astro";
-import { SITE, VIDEOS } from "../config";
-interface Props { minimal?: boolean }
-const { minimal = false } = Astro.props;
-// The Work section only renders once a reel file exists; keep the nav link in step.
-const hasWork = Object.values(VIDEOS).some((v) => fs.existsSync(path.join(process.cwd(), "public", v.src)));
+import { SITE } from "../config";
+interface Props {
+  /** Brand pages swap "Book a pilot" for a reply that already knows the film. */
+  cta?: { href: string; label: string };
+  /** Sits over the hero and only gets a backdrop once the page scrolls. */
+  overlay?: boolean;
+}
+const { cta = { href: "/contact?topic=pilot", label: "Book a pilot" }, overlay = false } = Astro.props;
+const links = [
+  { href: "/#work", label: "Films" },
+  { href: "/#process", label: "Process" },
+  { href: "/#pilot", label: "Pricing" },
+  { href: "/#find", label: "Find your film" },
+];
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-[6px]">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
-    <a href="/" class="text-[1.75rem]" aria-label={`${SITE.name}, home`}><Wordmark /></a>
-
-    {!minimal && (
-      <nav class="hidden items-center gap-7 text-sm font-medium text-muted md:flex" aria-label="Main">
-        {hasWork && <a href="/#work" class="hover:text-ink">Work</a>}
-        <a href="/#process" class="hover:text-ink">Process</a>
-        <a href="/#pilot" class="hover:text-ink">Pilot</a>
-      </nav>
-    )}
-
-    <div class="flex items-center gap-3">
-      <span class="meta hidden items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-[0.64rem] text-ink sm:inline-flex">
-        <span class="live-dot"></span>{SITE.availability}
-      </span>
-      <a href="/contact" class="btn btn-primary !px-4 !py-2 text-sm">Book a pilot</a>
+<header class:list={["site-header", overlay && "overlay"]}>
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <a href="/" class="py-2 text-[1.75rem] leading-none" aria-label={`${SITE.name}, home`}><Wordmark /></a>
+    <nav class="hidden items-center gap-8 text-[0.94rem] font-medium text-ink/75 md:flex" aria-label="Main">
+      {links.map((l) => <a href={l.href} class="py-2 transition-colors hover:text-ink">{l.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href={cta.href} class="btn btn-sm btn-primary">{cta.label}</a>
+      <button type="button" id="menu-open" class="grid h-11 w-11 place-items-center rounded-full md:hidden" aria-label="Open menu" aria-haspopup="dialog">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16M3 14.5h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
+
+<dialog id="menu" aria-label="Menu">
+  <div class="wrap flex h-16 items-center justify-between">
+    <span class="text-[1.75rem] leading-none"><Wordmark /></span>
+    <button type="button" id="menu-close" class="grid h-11 w-11 place-items-center rounded-full" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+    </button>
+  </div>
+  <nav class="wrap mt-6 grid" aria-label="Menu">
+    {[...links, { href: "/contact", label: "Contact" }].map((l) => <a href={l.href} class="display border-b border-line py-4 text-[2rem]">{l.label}</a>)}
+  </nav>
+  <div class="wrap mt-8"><a href={cta.href} class="btn btn-primary w-full">{cta.label}</a></div>
+</dialog>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgb(7 8 12 / 0.96); color: var(--color-ink); backdrop-filter: blur(14px); transition: background-color 0.3s ease; }
+  .site-header.overlay:not([data-scrolled]) { background: transparent; backdrop-filter: none; }
+  #menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; overflow-y: auto; background: var(--color-canvas); color: var(--color-ink); }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header")!;
+  const onScroll = () => header.toggleAttribute("data-scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const menu = document.querySelector<HTMLDialogElement>("#menu")!;
+  document.querySelector("#menu-open")!.addEventListener("click", () => menu.showModal());
+  // Close first: the page can't scroll to a section while the menu is open.
+  menu.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a, #menu-close")) menu.close(); });
+  matchMedia("(min-width: 768px)").addEventListener("change", (e) => e.matches && menu.close());
+</script>

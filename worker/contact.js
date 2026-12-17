@@ -17,11 +17,14 @@ const header = (s) => {
   return out.map((c) => `=?UTF-8?B?${b64(c)}?=`).join("\r\n ");
 };
 
+const TOPICS = { pilot: "Pilot", monthly: "Monthly films", notes: "Notes on a film", question: "Question" };
+
 export function readForm(form) {
   const data = {
     name: oneLine(form.get("name"), 100),
     email: oneLine(form.get("email"), 200),
     brand: oneLine(form.get("brand"), 120),
+    topic: Object.hasOwn(TOPICS, form.get("topic")) ? TOPICS[form.get("topic")] : "",
     about: oneLine(form.get("about"), 60),
     message: String(form.get("message") ?? "").trim().slice(0, 5000),
   };
@@ -31,13 +34,13 @@ export function readForm(form) {
   return { data };
 }
 
-export function buildMime({ from, to, name, email, brand, about, message }) {
-  const text = [`Name: ${name}`, `Email: ${email}`, ...(brand ? [`Brand: ${brand}`] : []), ...(about ? [`From page: /${about}`] : []), "", message].join("\r\n");
+export function buildMime({ from, to, name, email, brand, topic, about, message }) {
+  const text = [`Name: ${name}`, `Email: ${email}`, ...(brand ? [`Brand: ${brand}`] : []), ...(topic ? [`Topic: ${topic}`] : []), ...(about ? [`From page: /${about}`] : []), "", message].join("\r\n");
   return [
     `From: "Dazmo contact form" <${from}>`,
     `To: <${to}>`,
     `Reply-To: ${header(name)} <${email}>`,
-    `Subject: ${header(`Dazmo: ${brand || name}`)}`,
+    `Subject: ${header(`Dazmo: ${brand || name}${topic ? ` (${topic})` : ""}`)}`,
     `Message-ID: <${crypto.randomUUID()}@dazmo.space>`,
     `Date: ${new Date().toUTCString().replace("GMT", "+0000")}`,
     "MIME-Version: 1.0",
