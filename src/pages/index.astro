@@ -7,16 +7,38 @@ import FilmPlayer from "../components/FilmPlayer.astro";
 import { SITE } from "../config";
 import { FILMS, CATEGORIES } from "../films";
 
+// The story section follows one real film, Clean Cult's. Clips are cut from public/videos/cleancult-reel.mp4.
+const story = [
+  { color: "#ffd84d", title: "First, give people a reason to stop.",
+    see: "Ten laundry jugs stand like bowling pins, with one question: how many get recycled? You want to know, so you keep watching.",
+    why: "Nobody buys a product they scrolled past." },
+  { color: "#d8c5fa", title: "Then show them a problem they didn't know they had.",
+    see: "Strike. Eight of the ten end up in landfill, going by EPA recycling figures. It takes a few seconds, and it changes how you look at the jug under your sink.",
+    why: "People pass on things they just learned. That's how a film travels further than your own followers." },
+  { color: "#ffe9a3", title: "Now your difference is easy to see.",
+    see: "A big jug and a small carton sit on a seesaw. Both wash 64 loads. Nobody had to read a paragraph about concentrated detergent.",
+    why: "When shoppers can see what makes you better, you don't have to be the cheapest." },
+  { color: "#a5dcf6", title: "Only then, ask for the sale.",
+    see: "“Leave the jug. Join the Cult.” By now the line makes sense, because the film has already explained why.",
+    why: "The person who clicks already understands what they're buying." },
+];
+
+const gains = [
+  { title: "Reach more people", body: "You get the film in 9:16 and 4:5, ready for Reels, TikTok, Shorts and Meta ads. It teaches something, so people who have never heard of you have a reason to watch and share it." },
+  { title: "Explain what makes you different", body: "Some products are better for a reason you can't photograph: what's inside, how it works, what it replaces. In 3D we can cut it open, slow it down and show it." },
+  { title: "Sell more of it", body: "You also get three different 5-second openings to test as ads. Put your budget behind the one that brings in orders, and use the full film on your product page and in emails." },
+];
+
 // Every frame and line in the process section comes from the finished Pluto Pillow film.
 const steps = [
-  { when: "Start", title: "Script", body: "We find the sharpest product angle and write the visual idea that carries it." },
-  { when: "Day 1", title: "Styleframes", body: "Three stills lock the light, palette and type. You approve them before anything moves." },
-  { when: "Day 2", title: "Motion", body: "The full story with voiceover timing and captions, plus three ad hooks. One round of notes." },
-  { when: "Day 3", title: "Final cut", body: "The story in 9:16 and 4:5 with three 5-second Meta hooks, ready to post." },
+  { when: "Start", title: "Script", body: "We find the one thing shoppers need to understand about your product, and write the story around it." },
+  { when: "Day 1", title: "Stills", body: "Three stills set the light, colors and type. You approve them before anything moves." },
+  { when: "Day 2", title: "Motion", body: "The full story with voiceover timing and captions, plus three ad openings. One round of notes." },
+  { when: "Day 3", title: "Finished film", body: "The story in 9:16 and 4:5 with three 5-second Meta hooks, ready to post." },
 ];
 
 const offers = [
-  { name: "Pilot", price: SITE.pilotPrice, unit: "flat", note: "The easiest way to see what a 3D story does for your feed and your ads. No retainer.", cta: "Book a pilot", href: "/contact?topic=pilot", main: true,
+  { name: "Pilot", price: SITE.pilotPrice, unit: "flat", note: "One product, one film. See how it does in your feed and your ads before you spend more. No retainer.", cta: "Book a pilot", href: "/contact?topic=pilot", main: true,
     items: ["One 30–60s brand story, in 9:16 and 4:5", "Three alternate 5-second Meta ad hooks", "Concept, script and 3D direction", "Legal and copy edits turned around in 24 hours"] },
   { name: "Monthly", price: SITE.monthlyPrice, unit: "a month", note: "For brands that want a steady series after the pilot.", cta: "Ask about monthly", href: "/contact?topic=monthly", main: false,
     items: ["3–4 stories a month", "One consistent look across the series", "Starts after a pilot, once you know it works"] },
@@ -29,13 +51,13 @@ const offers = [
   <main>
     <!-- HERO: the seven films as slices. Point at one to open it, click to watch it. -->
     <section class="hero wrap">
-      <h1 data-hero class="display hero-title">3D brand stories that educate, entertain, and sell.</h1>
+      <h1 data-hero class="display hero-title">We make films that show people why your product is better.</h1>
       <div data-hero class="hero-find"><FindFilm /></div>
       <div data-hero class="hero-copy">
-        <p class="max-w-lg text-lg leading-relaxed text-ink/80">{SITE.tagline} We write, direct and deliver 30–60s films for US consumer brands in 72 hours.</p>
+        <p class="max-w-lg text-lg leading-relaxed text-ink/80">Shoppers skip what they don't understand. We turn the thing that makes your product different into a 30–60 second 3D story, so more people stop, get it and want it.</p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a href="/contact?topic=pilot" class="btn btn-primary">Book a pilot</a>
-          <a href="#work" class="btn btn-quiet">See all films</a>
+          <a href="#story" class="btn btn-quiet">See how it works</a>
         </div>
       </div>
       <div data-hero class="slices-box">
@@ -57,12 +79,63 @@ const offers = [
       </div>
     </section>
 
+    <!-- STORY: one real film, beat by beat -->
+    <section id="story" class="scroll-mt-16 pt-24 md:pt-36">
+      <div class="wrap grid gap-x-16 gap-y-6 pb-16 md:grid-cols-[1.25fr_1fr] md:items-end md:pb-24">
+        <h2 class="display text-[clamp(2.2rem,4.6vw,4rem)]">How do you sell laundry detergent in a milk carton?</h2>
+        <div class="text-lg leading-relaxed text-muted">
+          <p>Clean Cult's carton uses 90% less plastic by weight than a regular bottle. On a shelf, it's one more detergent. The reason to switch takes some explaining.</p>
+          <p class="mt-4">So we made a 34-second film that does the explaining. Here is how it works, and why.</p>
+        </div>
+      </div>
+      <ol>
+        {story.map((b, i) => (
+          <li class="beat" style={`background:${b.color}`}>
+            <div class="wrap beat-in">
+              <div>
+                <h3 class="display text-[clamp(2rem,4.4vw,3.9rem)]">{b.title}</h3>
+                <p class="mt-5 max-w-xl text-lg leading-relaxed md:mt-7 md:text-xl">{b.see}</p>
+                <p class="beat-why"><strong class="font-semibold">Why it matters to you:</strong> {b.why}</p>
+                {i === story.length - 1 && <button type="button" class="btn btn-dark mt-7" data-watch="cleancult">Watch the whole film, 0:34</button>}
+              </div>
+              <div class="beat-clip"><video data-clip data-src={`/videos/story/${i + 1}.mp4`} poster={`/videos/story/${i + 1}.jpg`} muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- WHAT IT DOES FOR THE BUSINESS -->
+    <section id="results" class="wrap grid scroll-mt-16 gap-x-20 gap-y-16 py-24 md:py-36 lg:grid-cols-[1.25fr_1fr]">
+      <div>
+        <h2 class="display text-[clamp(2.2rem,4.6vw,4rem)]">What that does for your business</h2>
+        <dl class="mt-10 md:mt-14">
+          {gains.map((g) => (
+            <div class="border-t border-line py-7">
+              <dt class="display text-[clamp(1.4rem,2.2vw,1.9rem)]">{g.title}</dt>
+              <dd class="mt-3 max-w-xl text-[1.05rem] leading-relaxed text-muted">{g.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <form id="payback" class="payback" data-price={SITE.pilotPrice}>
+        <h3 class="display text-[clamp(1.5rem,2.4vw,2.1rem)]">How many orders pay for the film?</h3>
+        <label for="pb-order">Your average order <output id="pb-order-out" for="pb-order">$60</output></label>
+        <input id="pb-order" type="range" min="10" max="500" step="5" value="60" />
+        <label for="pb-margin">What you keep after product costs <output id="pb-margin-out" for="pb-margin">50%</output></label>
+        <input id="pb-margin" type="range" min="10" max="90" step="5" value="50" />
+        <p class="mt-9" aria-live="polite"><span id="pb-orders" class="display block text-[clamp(4rem,8vw,6.5rem)]">34</span><span id="pb-text" class="block text-lg font-medium">extra orders cover the {SITE.pilotPrice} pilot.</span></p>
+        <p class="mt-4 text-[0.95rem] leading-relaxed">This is simple math on your own numbers, not a forecast. It doesn't include what you spend on ads.</p>
+      </form>
+    </section>
+
     <!-- FILMS -->
-    <section id="work" class="wrap scroll-mt-16 pb-24 pt-20 md:pb-36 md:pt-32">
+    <section id="work" class="wrap scroll-mt-16 border-t border-line pb-24 pt-20 md:pb-36 md:pt-32">
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <h2 class="display text-[clamp(2.3rem,5vw,4.2rem)]">Watch the films</h2>
-          <p class="mt-4 max-w-md text-muted">Spec films we made on our own to show the range. Not commissioned by the brands shown.</p>
+          <h2 class="display max-w-2xl text-[clamp(2.2rem,4.6vw,4rem)]">Seven films, each with something hard to explain</h2>
+          <p class="mt-4 max-w-md text-muted">Press play to watch with sound. These are spec films we made on our own, not commissioned by the brands shown.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter films">
           <button type="button" data-filter="all" aria-pressed="true">All <span>{FILMS.length}</span></button>
@@ -89,7 +162,7 @@ const offers = [
         ))}
         <li style="view-transition-name:film-yours">
           <a href="/contact?topic=pilot" class="yours">
-            <span class="display text-[clamp(1.5rem,2.6vw,2.3rem)]">Your product, sliced open.</span>
+            <span class="display text-[clamp(1.5rem,2.6vw,2.3rem)]">What's hard to explain about yours?</span>
             <span>
               <span class="block">{SITE.pilotPrice} flat for the first film.</span>
               <span class="mt-4 inline-flex items-center gap-2 font-semibold">Book a pilot
@@ -105,14 +178,14 @@ const offers = [
     <section id="process" class="scroll-mt-16 bg-card">
       <div class="wrap py-24 md:py-36">
         <div class="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <h2 class="display max-w-2xl text-[clamp(2.3rem,5vw,4.2rem)]">You see it take shape every day.</h2>
+          <h2 class="display max-w-2xl text-[clamp(2.2rem,4.6vw,4rem)]">From script to finished film in 72 hours</h2>
           <p class="max-w-xs text-muted">The lines and frames below are all from our Pluto Pillow spec film.</p>
         </div>
-        <ol class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <ol class="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li>
               <div class="frame">
-                {i === 0 && <p class="px-6 text-[1.35rem] font-medium leading-snug">“Every night, your brain runs a dishwasher, and the way you sleep may change how well it drains.”</p>}
+                {i === 0 && <p class="px-4 text-[0.95rem] font-medium leading-snug md:px-6 md:text-[1.35rem]">“Every night, your brain runs a dishwasher, and the way you sleep may change how well it drains.”</p>}
                 {i === 1 && <img src="/images/process-still.jpg" alt="Still of a pillow separated into layers" width="640" height="800" loading="lazy" />}
                 {i === 2 && <div class="strip">{[1, 2, 3].map((n) => <img src={`/images/process-motion-${n}.jpg`} alt={["The pillow closed", "The pillow starting to open", "The pillow fully open"][n - 1]} width="480" height="320" loading="lazy" />)}</div>}
                 {i === 3 && <img src="/images/process-final.jpg" class="whole" alt="Finished vertical frame with a caption" width="540" height="960" loading="lazy" />}
@@ -128,7 +201,7 @@ const offers = [
 
     <!-- PRICING -->
     <section id="pilot" class="wrap scroll-mt-16 py-24 md:py-36">
-      <h2 class="display max-w-3xl text-[clamp(2.3rem,5vw,4.2rem)]">Start with one product, one film.</h2>
+      <h2 class="display max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)]">Start with one film for one product</h2>
       <div class="mt-12 grid gap-y-14 md:mt-16 md:grid-cols-[1.25fr_1fr]">
         {offers.map((o) => (
           <div class:list={["flex flex-col", !o.main && "border-t border-line pt-12 md:border-l md:border-t-0 md:pl-14 md:pt-0"]}>
@@ -153,7 +226,7 @@ const offers = [
         </div>
         <div class="max-w-2xl text-lg leading-relaxed text-muted">
           <p class="text-[1.45rem] font-medium leading-snug text-ink">Aray directs every {SITE.name} film, from the first line of the script to the final render.</p>
-          <p class="mt-5">The person who answers your message is the person making your film, so nothing gets lost in a hand-off. Every shot is built in code-driven 3D, which keeps your product accurate from frame to frame. Zero AI slop.</p>
+          <p class="mt-5">The person who answers your message is the person making your film, so nothing gets lost in a hand-off. You approve the stills before anything moves.</p>
         </div>
       </div>
     </section>
@@ -164,9 +237,10 @@ const offers = [
         <h2 class="display text-[clamp(2rem,4vw,3.2rem)]">Questions</h2>
         <div class="divide-y divide-line border-y border-line">
           {[
+          { q: "Can you promise more sales?", a: "No. Your price, your offer and your ad budget matter too, and we don't control those. What we can do is make your product easy to understand, and give you three openings so you can test which one brings in orders." },
           { q: "What do you need from us?", a: "Product photos from a few angles, or CAD/STEP files if you have them. Plus your brand guide and any Reels you like. If you can ship a sample, great, but it's not required." },
           { q: "Do you film anything?", a: "No. Every frame is built in 3D, which is why lighting, materials and camera moves stay consistent across a whole series." },
-          { q: "Can the spot carry our voiceover or captions?", a: "Yes. Framing leaves room for platform UI and on-screen captions, and timing can be cut to an existing voiceover." },
+          { q: "Can the film carry our voiceover or captions?", a: "Yes. Framing leaves room for platform UI and on-screen captions, and timing can be cut to an existing voiceover." },
           ].map((f) => (
             <details class="group">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold md:text-xl">
@@ -181,10 +255,10 @@ const offers = [
     </section>
 
     <!-- CLOSING -->
-    <section class="bg-cobalt text-white">
+    <section class="bg-[#ffd84d]">
       <div class="wrap flex flex-col items-start justify-between gap-8 py-20 md:flex-row md:items-center md:py-28">
-        <h2 class="display max-w-3xl text-[clamp(2.3rem,5vw,4.2rem)]">Send a product link. We'll reply with a concept.</h2>
-        <a href="/contact?topic=pilot" class="btn shrink-0 bg-white text-[#07080c] hover:bg-white/85">Send a link</a>
+        <h2 class="display max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)]">Send us your product link. We'll reply with an idea for your film.</h2>
+        <a href="/contact?topic=pilot" class="btn btn-dark shrink-0">Send a link</a>
       </div>
     </section>
   </main>
@@ -200,7 +274,7 @@ const offers = [
   @media (max-width: 899px) { .slices-box { order: 1; } .hero-copy { order: 2; } }
   @media (min-width: 900px) {
     .hero { grid-template: "title find" auto "copy find" auto "slices slices" auto / minmax(0, 1fr) minmax(18rem, 23rem); column-gap: 5rem; padding-top: 2.2rem; }
-    .hero-title { grid-area: title; max-width: 24ch; }
+    .hero-title { grid-area: title; max-width: 21ch; }
     .hero-copy { grid-area: copy; }
     .hero-find { grid-area: find; align-self: end; }
     .slices-box { grid-area: slices; margin-top: 0.8rem; }
@@ -209,10 +283,9 @@ const offers = [
   /* One slice is open at the film's own 9:16 shape; the rest share what's left. */
   .slices-box { position: relative; min-width: 0; }
   .slices { --h: clamp(21rem, calc(100svh - 26.5rem), 38rem); display: flex; gap: 4px; height: var(--h); }
-  .slice { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 0.5rem; background: #10121a; transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .slice { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 0.5rem; background: #e9ebef; transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
   .slice[data-open] { flex: 0 0 calc(var(--h) * 9 / 16); }
-  .slice video { position: absolute; top: 0; left: 50%; width: calc(var(--h) * 9 / 16); min-width: 100%; max-width: none; height: 100%; translate: -50% 0; object-fit: cover; filter: brightness(0.62); transition: filter 0.4s ease; }
-  .slice[data-open] video { filter: none; }
+  .slice video { position: absolute; top: 0; left: 50%; width: calc(var(--h) * 9 / 16); min-width: 100%; max-width: none; height: 100%; translate: -50% 0; object-fit: cover; }
   .slice-label { position: absolute; inset: auto auto 0 0; display: flex; align-items: center; gap: 0.8rem; width: calc(var(--h) * 9 / 16); padding: 3.5rem 1rem 1rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.8)); color: #fff; text-align: left; opacity: 0; transition: opacity 0.3s ease; }
   .slice[data-open] .slice-label { opacity: 1; }
   .slice-play { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: #07080c; }
@@ -222,32 +295,50 @@ const offers = [
   #slices-toggle .i-play, #slices-toggle[data-paused] .i-pause { display: none; }
   #slices-toggle[data-paused] .i-play { display: block; }
 
+  /* Story beats: each one slides over the last, on screens tall enough to show a whole beat. */
+  .beat-in { display: grid; gap: 2rem; padding-block: 3rem; }
+  .beat-why { max-width: 36rem; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid rgb(20 22 28 / 0.3); font-size: 1.05rem; line-height: 1.6; }
+  .beat-clip { justify-self: center; height: min(62svh, 34rem); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 1rem; }
+  .beat-clip video { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) {
+    .beat-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5rem; min-height: calc(100svh - 4rem); }
+    .beat-clip { height: min(calc(100svh - 9rem), 46rem); margin-right: clamp(0rem, 5vw, 5rem); }
+  }
+  @media (min-width: 900px) and (min-height: 700px) { .beat { position: sticky; top: 4rem; } }
+  .btn-dark { background: var(--color-ink); color: #fff; }
+  .btn-dark:hover { background: #333845; }
+
+  .payback { align-self: start; padding: clamp(1.5rem, 3vw, 2.6rem); border-radius: 1.2rem; background: #a5dcf6; }
+  .payback label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 1.9rem; font-weight: 500; }
+  .payback output { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .payback input { width: 100%; height: 2.75rem; accent-color: var(--color-ink); cursor: pointer; }
+
   .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .filters button { min-height: 2.75rem; padding: 0.55rem 1.1rem; border: 1px solid #3a3f4e; border-radius: 999px; font-size: 0.94rem; font-weight: 500; transition: border-color 0.2s ease; }
+  .filters button { min-height: 2.75rem; padding: 0.55rem 1.1rem; border: 1px solid #8a909e; border-radius: 999px; font-size: 0.94rem; font-weight: 500; transition: border-color 0.2s ease; }
   .filters button span { margin-left: 0.3rem; opacity: 0.7; }
-  .filters button:hover { border-color: rgb(255 255 255 / 0.6); }
+  .filters button:hover { border-color: var(--color-ink); }
   .filters button[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-canvas); }
 
   .grid-films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 0.9rem; }
   @media (min-width: 900px) { .grid-films { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.5rem 1.4rem; } }
   .grid-films li[hidden] { display: none; }
   .film { display: block; width: 100%; text-align: left; }
-  .film-frame { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 0.8rem; background: #10121a; }
+  .film-frame { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 0.8rem; background: #e9ebef; }
   .film-frame img, .film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .film-frame video { opacity: 0; transition: opacity 0.35s ease; }
   .film-frame video[data-on] { opacity: 1; }
   .film-time { position: absolute; right: 0.7rem; top: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgb(0 0 0 / 0.62); color: #fff; }
-  .film-play { position: absolute; left: 0.8rem; bottom: 0.8rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(60 64 76 / 0.75); color: #fff; transition: background-color 0.2s ease, color 0.2s ease; }
+  .film-play { position: absolute; left: 0.8rem; bottom: 0.8rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(0 0 0 / 0.55); color: #fff; transition: background-color 0.2s ease, color 0.2s ease; }
   .film:hover .film-play, .film:focus-visible .film-play { background: #fff; color: #07080c; }
   .yours { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 9 / 16; padding: clamp(1rem, 2vw, 1.8rem); border-radius: 0.8rem; background: var(--color-cobalt); color: #fff; transition: background-color 0.2s ease; }
   .yours:hover { background: #0f49e0; }
 
-  .frame { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 0.8rem; background: #05080f; }
+  .frame { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 0.8rem; background: #fff; }
   .frame > img, .strip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .frame > .whole { object-fit: contain; }
+  .frame > .whole { object-fit: contain; background: #080d16; }
   .strip { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 3px; }
   .strip img { width: 100%; height: 100%; object-fit: cover; }
-  @media (prefers-reduced-motion: reduce) { .slice, .slice video { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .slice { transition: none; } }
 </style>
 
 <script>
@@ -284,6 +375,32 @@ const offers = [
   setMoving(moving);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.15 }).observe(box);
   setInterval(() => { if (moving && visible && !touched && !document.querySelector("dialog[open]")) show((open + 1) % slices.length); }, 4200);
+
+  // Story clips load and play only while they're on screen
+  const clips = new IntersectionObserver((seen) => seen.forEach(({ target, isIntersecting }) => {
+    const v = target as HTMLVideoElement;
+    if (!isIntersecting) return v.pause();
+    if (reduce) return;
+    if (!v.src) v.src = v.dataset.src!;
+    v.play().catch(() => {});
+  }), { threshold: 0.3 });
+  document.querySelectorAll("[data-clip]").forEach((v) => clips.observe(v));
+
+  // Payback: pilot price divided by what one order leaves after product costs
+  const pay = document.querySelector<HTMLFormElement>("#payback")!;
+  const cost = Number(pay.dataset.price!.replace(/[^0-9.]/g, ""));
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const count = () => {
+    const order = Number(el("pb-order").value), margin = Number(el("pb-margin").value);
+    const n = Math.ceil((cost * 100) / (order * margin));
+    el("pb-order-out").textContent = `$${order}`;
+    el("pb-margin-out").textContent = `${margin}%`;
+    el("pb-orders").textContent = n.toLocaleString("en-US");
+    el("pb-text").textContent = `extra ${n === 1 ? "order covers" : "orders cover"} the ${pay.dataset.price} pilot.`;
+  };
+  pay.addEventListener("input", count);
+  pay.addEventListener("submit", (e) => e.preventDefault());
+  count();
 
   // Film grid: preview on hover
   document.querySelectorAll<HTMLElement>(".film").forEach((card) => {

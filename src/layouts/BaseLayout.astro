@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title = `${SITE.name} · ${SITE.role}`,
-  description = `${SITE.name} concepts, scripts and directs 30–60s 3D brand stories for US consumer brands: educational, shareable Reels and Meta ad hooks, delivered in 72 hours.`,
+  description = `${SITE.name} makes 30–60 second 3D films that show shoppers what makes your product different. For US consumer brands, delivered in 72 hours.`,
   noIndex = false,
   remember,
 } = Astro.props;
@@ -40,15 +40,17 @@ const ogImage = new URL("/og.png", SITE.url).href;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#07080C" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
     />
+    {/* The logo's own letters only */}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&text=dazmo&display=swap" />
 
     <!-- Hide animated elements only when JS + motion are available (no flash, no invisible content without JS) -->
     <script is:inline>
@@ -60,7 +62,6 @@ const ogImage = new URL("/og.png", SITE.url).href;
     <slot name="head" />
   </head>
   <body class="min-h-screen bg-canvas text-ink">
-    <div class="grain" aria-hidden="true"></div>
     <slot />
 
     {/* Only when they came from outside (an email) or through "Find your film", not while browsing around. */}

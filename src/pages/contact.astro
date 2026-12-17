@@ -11,7 +11,7 @@ import { SITE } from "../config";
 import { FILMS } from "../films";
 
 const topics = [
-  { id: "pilot", label: "Book a pilot", hint: "Paste a product link and tell us what shoppers don't get about it yet." },
+  { id: "pilot", label: "Book a pilot", hint: "Paste a product link, and tell us the thing shoppers don't understand about it yet." },
   { id: "monthly", label: "Monthly films", hint: "Which products would you want films for, and when?" },
   { id: "notes", label: "Notes on my film", hint: "What would you change? Copy, product details, claims, anything." },
   { id: "question", label: "A question", hint: "Ask away." },
@@ -28,7 +28,7 @@ const films = Object.fromEntries(FILMS.map(({ page, brand, title, still }) => [p
   <main>
     <section class="wrap grid gap-12 py-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:py-20">
       <div data-hero class="min-w-0">
-        <h1 class="display text-[clamp(2.6rem,6vw,4.6rem)]">Tell us what you're making.</h1>
+        <h1 class="display text-[clamp(2.6rem,6vw,4.6rem)]">Tell us about your product.</h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">Send a product link, notes on a video, or a question. {SITE.director} reads every message and replies by email.</p>
         <div id="about-film" class="mt-9 flex items-center gap-4" hidden>
           <img id="about-still" alt="" width="54" height="96" class="h-24 w-[3.4rem] rounded-lg object-cover" />
@@ -52,12 +52,12 @@ const films = Object.fromEntries(FILMS.map(({ page, brand, title, still }) => [p
           <label class="field"><span>Message</span><textarea name="message" rows="6" maxlength="5000" required></textarea></label>
           <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
           <input type="hidden" name="about" />
-          <div class="cf-turnstile min-h-[65px]" data-sitekey={SITE.turnstileSiteKey} data-theme="dark" data-size="flexible"></div>
+          <div class="cf-turnstile min-h-[65px]" data-sitekey={SITE.turnstileSiteKey} data-theme="light" data-size="flexible"></div>
           {/* The flexible widget needs 300px; runs before the async Turnstile script renders it. */}
           <script is:inline>if (innerWidth < 420) document.querySelector(".cf-turnstile").dataset.size = "compact";</script>
           <div class="flex flex-wrap items-center gap-4">
             <button type="submit" class="btn btn-primary disabled:opacity-60">Send message</button>
-            <p id="contact-status" role="status" class="text-sm font-medium text-[#ff9c8c]"></p>
+            <p id="contact-status" role="status" class="text-sm font-medium text-[#b3261e]"></p>
           </div>
           <noscript><p class="text-sm text-muted">This form needs JavaScript for its spam check.</p></noscript>
         </form>
@@ -77,15 +77,15 @@ const films = Object.fromEntries(FILMS.map(({ page, brand, title, still }) => [p
   .field { display: grid; gap: 0.45rem; }
   .field span { font-weight: 600; font-size: 0.9rem; }
   .field input, .field textarea {
-    width: 100%; padding: 0.8rem 0.9rem; border: 1px solid #4a5062; border-radius: 0.7rem;
-    background: var(--color-card); color: var(--color-ink); font: inherit; font-size: 1rem; resize: vertical;
+    width: 100%; padding: 0.8rem 0.9rem; border: 1px solid #8a909e; border-radius: 0.7rem;
+    background: #fff; color: var(--color-ink); font: inherit; font-size: 1rem; resize: vertical;
   }
   .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
   .field textarea::placeholder { color: var(--color-muted); }
   .topic { position: relative; cursor: pointer; }
   .topic input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-  .topic span { display: grid; place-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid #4a5062; border-radius: 999px; font-weight: 500; font-size: 0.95rem; transition: border-color 0.2s ease; }
-  .topic:hover span { border-color: rgb(255 255 255 / 0.6); }
+  .topic span { display: grid; place-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid #8a909e; border-radius: 999px; font-weight: 500; font-size: 0.95rem; transition: border-color 0.2s ease; }
+  .topic:hover span { border-color: rgb(20 22 28 / 0.7); }
   .topic input:checked + span { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-canvas); }
   .topic input:focus-visible + span { outline: 2px solid var(--color-signal); outline-offset: 3px; }
   #about-film[hidden] { display: none; }

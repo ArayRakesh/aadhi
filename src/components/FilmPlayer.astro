@@ -46,7 +46,7 @@ const data = FILMS.map(({ id, brand, page, title, line, src, poster, chapters })
         <button type="button" id="player-sound" class="ctl" aria-label="Sound" aria-pressed="true">
           <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" stroke-linejoin="round"/><path class="i-on" d="M13.5 7a4.5 4.5 0 010 6M15.8 5a7.5 7.5 0 010 10"/><path class="i-off" d="M13.5 7.5l4 5m0-5l-4 5"/></svg>
         </button>
-        <span id="player-time" class="time ml-1"></span>
+        <span id="player-time" class="time ml-1 text-white"></span>
         <button type="button" id="player-full" class="ctl ml-auto" aria-label="Full screen">
           <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg>
         </button>
@@ -65,20 +65,20 @@ const data = FILMS.map(({ id, brand, page, title, line, src, poster, chapters })
 </dialog>
 
 <style>
-  #player { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: hidden; background: #050609; color: var(--color-ink); }
+  #player { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: hidden; background: #fff; color: var(--color-ink); }
   #player[open] { display: grid; grid-template: "top" 3.5rem "screen" minmax(0, 1fr) "side" auto / minmax(0, 1fr); animation: rise 0.35s ease-out; }
   @keyframes rise { from { opacity: 0; } }
   .top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: clamp(1rem, 3vw, 2.5rem) clamp(0.6rem, 2.4vw, 2rem); }
   .round { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
-  .round:hover { background: rgb(255 255 255 / 0.1); }
+  .round:hover { background: rgb(20 22 28 / 0.07); }
   .info { display: none; }
   .screen { grid-area: screen; position: relative; justify-self: center; align-self: center; height: 100%; max-width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 0.9rem; background: #000; }
   .screen:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
   video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   #player-tap { position: absolute; inset: 0; width: 100%; }
-  #player-unmute { position: absolute; top: 1rem; left: 50%; translate: -50% 0; background: var(--color-ink); color: var(--color-canvas); }
+  #player-unmute { position: absolute; top: 1rem; left: 50%; translate: -50% 0; background: #fff; color: var(--color-ink); }
   #player-unmute[hidden] { display: none; }
-  #player-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.7rem; padding: 1.5rem; text-align: center; background: rgb(5 6 9 / 0.88); }
+  #player-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.7rem; padding: 1.5rem; text-align: center; background: rgb(255 255 255 / 0.94); }
   #player-end[hidden] { display: none; }
   .bar { position: absolute; inset: auto 0 0; padding: 2.5rem 0.7rem 0.4rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.78)); pointer-events: none; }
   .bar > * { pointer-events: auto; }
@@ -95,7 +95,7 @@ const data = FILMS.map(({ id, brand, page, title, line, src, poster, chapters })
   .side { grid-area: side; min-width: 0; padding: 0.7rem 0 max(0.8rem, env(safe-area-inset-bottom)); }
   .side-title, .nav { display: none; }
   #player-chapters { position: relative; display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.3rem 1rem; scrollbar-width: none; }
-  #player-chapters :global(button) { display: flex; align-items: baseline; gap: 0.6rem; min-height: 2.75rem; padding: 0.65rem 1rem; border-radius: 999px; background: rgb(255 255 255 / 0.09); font-size: 0.9rem; text-align: left; white-space: nowrap; }
+  #player-chapters :global(button) { display: flex; align-items: baseline; gap: 0.6rem; min-height: 2.75rem; padding: 0.65rem 1rem; border-radius: 999px; background: rgb(20 22 28 / 0.07); font-size: 0.9rem; text-align: left; white-space: nowrap; }
   #player-chapters :global(button[aria-current="true"]) { background: var(--color-ink); color: var(--color-canvas); }
 
   @media (min-width: 900px) {
@@ -107,8 +107,8 @@ const data = FILMS.map(({ id, brand, page, title, line, src, poster, chapters })
     .nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
     #player-chapters { display: grid; gap: 0; padding: 0.3rem; max-height: 60dvh; overflow: hidden auto; }
     #player-chapters :global(button) { width: 100%; gap: 1rem; padding: 0.65rem 0.6rem; border-radius: 0.7rem; background: none; font-size: 0.97rem; white-space: normal; }
-    #player-chapters :global(button:hover) { background: rgb(255 255 255 / 0.07); }
-    #player-chapters :global(button[aria-current="true"]) { background: rgb(255 255 255 / 0.13); color: var(--color-ink); }
+    #player-chapters :global(button:hover) { background: rgb(20 22 28 / 0.05); }
+    #player-chapters :global(button[aria-current="true"]) { background: rgb(20 22 28 / 0.09); color: var(--color-ink); }
   }
   @media (prefers-reduced-motion: reduce) { #player[open] { animation: none; } }
 </style>

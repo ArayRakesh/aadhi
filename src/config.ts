@@ -7,7 +7,7 @@ export const SITE = {
   url: "https://dazmo.space",
   turnstileSiteKey: "0x4AAAAAAGxFRfeaa4AC-PY-", // public; the secret lives in Cloudflare
   role: "3D Motion Studio",
-  tagline: "Everyday physics, sliced open in 3D.",
+  tagline: "3D films that show why your product is better.",
   director: "Aray Rakesh",             // the person: signs the pitch pages
   directorRole: "3D Commercial Director, Dazmo",
   availability: "Q1 2027 PILOT SLOTS OPEN",
