@@ -12,24 +12,39 @@ export const SITE = {
   directorRole: "Content Strategist & 3D Director, Dazmo",
   availability: "Q1 2027 PILOT SLOTS OPEN",
   turnaround: "72-HOUR TURNAROUND",
-  pilotPrice: "$1,000",
+  pilotPrice: "$1,000",                // one film, as promised on the brand pages
 };
 
-// The Christmas offer. At `ends` every page goes back to the normal first package by itself.
+// The Christmas offer. At `ends` Starter goes back to its normal price by itself.
 export const OFFER = {
   ends: "2026-12-26T05:00:00Z",        // midnight at the end of December 25, US Eastern time
   endsLabel: "December 25",
+  price: 1000,                         // Starter until then; its normal price is in PLANS
 };
 
-// Monthly plans, in the order they show. Each one is planned for a different kind of brand.
+// Plans, in the order they show. Each one is planned for a different kind of brand.
 export const PLANS = [
-  { name: "Starter", price: 2000, films: 4, line: "For a brand with one main product and someone in-house to post.",
-    items: ["A new film every week", "A monthly content plan for your main product", "Opening hooks and three ad cuts for every film", "Caption, hashtags, cover and posting time, ready to use"] },
-  { name: "Growth", price: 2500, films: 6, line: "For a brand with a few products that wants to learn what its audience responds to.",
-    items: ["Films planned across your product range", "A monthly content strategy: angles, audience and topics", "Opening hooks and three ad cuts for every film", "Caption, hashtags, cover and posting time, ready to use", "A monthly review of your Instagram views, saves and shares, which shapes the next films"] },
-  { name: "Scale", price: 5000, films: 8, line: "For a busy team that wants its film content run from start to finish.",
-    items: ["Two new films every week", "The full monthly strategy and results review", "Opening hooks and three ad cuts for every film", "We write the captions, make the covers and post on your accounts", "We plan and manage the posting schedule"] },
+  { name: "Starter", price: 2000, films: 2, monthly: false, line: "For a brand that wants to see what this kind of film can do.",
+    groups: [
+      { title: "Content strategy", items: ["The angle most worth filming, found for you", "Who each film is for, and why they'd share it", "A plan for what to film next, and why"] },
+      { title: "Hooks for reach", items: ["An opening written to stop the scroll", "An original story and script for each film", "Three 5-second openings per film, to test as ads"] },
+      { title: "Posting guidance", items: ["When and where to post each film", "Caption, hashtags and cover, ready to use"] },
+    ] },
+  { name: "Growth", price: 2500, films: 6, monthly: true, line: "For a brand ready to post regularly and learn what its audience responds to.",
+    groups: [
+      { title: "Content strategy", items: ["A fresh plan every month: angles, audience and topics", "Films planned across your product range", "A monthly review of your Instagram views, saves and shares"] },
+      { title: "Hooks for reach", items: ["An opening written to stop the scroll", "An original story and script for each film", "Three 5-second openings per film, to test as ads"] },
+      { title: "Posting guidance", items: ["When and where to post each film", "Caption, hashtags and cover, ready to use"] },
+    ] },
+  { name: "Scale", price: 5000, films: 10, monthly: true, line: "For a busy team that wants its film content run from start to finish.",
+    groups: [
+      { title: "Content strategy", items: ["A fresh plan every month: angles, audience and topics", "Films planned across your product range", "A monthly review of your Instagram views, saves and shares"] },
+      { title: "Hooks for reach", items: ["An opening written to stop the scroll", "An original story and script for each film", "Three 5-second openings per film, to test as ads"] },
+      { title: "Posting, done for you", items: ["We post the films on your accounts", "We write the captions and make the covers", "We plan and manage the posting schedule"] },
+    ] },
 ];
+// The same in every plan
+export const EVERY_FILM = { title: "Every film", items: ["Your product built in 3D, from photos or CAD files", "30–60 seconds, with voiceover and captions", "9:16 and 4:5, for Reels, TikTok, Shorts and ads", "Stills to approve first, then a round of notes"] };
 export const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 // Video files live in /public/videos. Drop an .mp4 in with the exact name below.

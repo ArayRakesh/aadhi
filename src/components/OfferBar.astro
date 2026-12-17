@@ -1,10 +1,10 @@
 ---
 /** Christmas offer bar at the top of the home page. Dates live in src/config.ts (OFFER). */
-import { SITE, OFFER } from "../config";
+import { OFFER, PLANS, usd } from "../config";
 ---
 
 <aside class="offer-bar" data-offer="on" aria-label="Christmas offer">
-  <a href="#pricing" class="wrap"><span><strong>Christmas offer: 2 films for {SITE.pilotPrice}.</strong> Ends {OFFER.endsLabel}<span class="keep" data-days-left data-ends={OFFER.ends}></span>.</span> <span class="see">See what's included</span></a>
+  <a href="#pricing" class="wrap"><span><strong>Christmas offer: {PLANS[0].films} films for {usd(OFFER.price)}.</strong> Ends {OFFER.endsLabel}<span class="keep" data-days-left data-ends={OFFER.ends}></span>.</span> <span class="see">See what's included</span></a>
 </aside>
 
 <style>

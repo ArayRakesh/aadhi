@@ -4,7 +4,7 @@ Astro + Tailwind + GSAP. Builds to static files in `dist`, served by a Cloudflar
 handles the contact form (`worker/`).
 
 ## Change things in 10 seconds
-- Prices, email and chapter times: `src/config.ts` (`SITE.pilotPrice`, `PLANS` for the monthly plans)
+- Prices, email and chapter times: `src/config.ts` (`SITE.pilotPrice`, `PLANS` for the three plans)
 - Christmas offer: `OFFER` in `src/config.ts`. It ends by itself; move `ends` to change the deadline
 - Films on the home page and in the player: `src/films.ts`
 - The story, prices layout and questions on the home page: the lists at the top of `src/pages/index.astro`
