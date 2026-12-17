@@ -51,6 +51,14 @@ const steps = [
   { title: "Finish every version", body: "The final film in both shapes, with three openings made for testing as ads." },
 ];
 
+// Everything in the first film. Only list what every first film really gets.
+const included = [
+  { title: "The idea", items: ["The one reason worth filming, found for you", "An original story and script", "Three different openings, each with its own way in"] },
+  { title: "The 3D", items: ["Your product built in 3D, from photos or CAD files", "Light, color and camera moves designed around it", "Three stills to approve before anything moves"] },
+  { title: "The finished film", items: ["30–60 seconds, with voiceover and captions timed to the story", "Full film in 9:16 and 4:5, for social, ads and your product page", "Three 5-second cuts, ready to test as ads"] },
+  { title: "The service", items: [`Directed personally by ${SITE.director}`, "A round of notes on the full film", "Legal and copy edits within 24 hours", "Delivered within 72 hours of starting"] },
+];
+
 const faqs = [
   { q: "Which product should we start with?", a: "The one that sells best when you explain it in person. If customers say “oh, now I get it” after half a minute with you, that's the film to make first." },
   { q: "We already have product videos and creator content. Why add this?", a: "Keep them. They show what your product looks like and who loves it. These films explain why it works, and they go where a camera can't: inside a material, into the air of a room, or fifteen years into the future." },
@@ -222,9 +230,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
               <h3 class="text-xl font-semibold">Your first film</h3>
               <p class="display price">{SITE.pilotPrice}</p>
               <p class="mt-4 max-w-sm text-lg leading-relaxed text-muted">One product, one fixed price, no retainer.</p>
-              <ul class="ticks">
-                {["A 30–60 second film, in two shapes", "Three 5-second openings to test as ads", "Three stills to approve before we animate", "Legal and copy edits within 24 hours"].map((t) => <li>{t}</li>)}
-              </ul>
+              <p class="mb-8 mt-6 max-w-[19rem] text-xl font-semibold leading-snug text-[#0b1f66]">No shoot to book, no crew to hire, no samples you have to send.</p>
               <a href="#contact" data-topic="pilot" class="btn btn-primary">Start with one film</a>
             </div>
             <figure class="gives">
@@ -238,6 +244,18 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
               <figcaption class="sr-only">What you receive: the full film in two shapes and three 5-second openings. Frames from a concept film.</figcaption>
             </figure>
           </article>
+
+          <div class="plan included">
+            <h4 class="display tone cobalt text-[clamp(1.5rem,2.2vw,2rem)]">Everything in your <em>first film</em></h4>
+            <div class="included-grid">
+              {included.map((g) => (
+                <div>
+                  <h5 class="text-lg font-semibold text-signal">{g.title}</h5>
+                  <ul class="ticks">{g.items.map((t) => <li>{t}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <article class="plan plan-month">
             <h3 class="text-xl font-semibold">Monthly</h3>
@@ -257,14 +275,14 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
             <p class="mt-2 text-[0.95rem] text-muted">Simple math on your own numbers, not a forecast. Ad spend isn't included.</p>
           </div>
           <div>
-            <label for="pb-order">Average order <output id="pb-order-out" for="pb-order">$60</output></label>
-            <input id="pb-order" type="range" min="10" max="500" step="5" value="60" />
+            <label for="pb-order">Average order <span class="money">$<input id="pb-order" type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="250" /></span></label>
+            <input id="pb-slide" type="range" min="0" max="100" step="1" value="47" aria-label="Average order, from $10 to $10,000" />
           </div>
           <div>
             <label for="pb-margin">Kept after product costs <output id="pb-margin-out" for="pb-margin">50%</output></label>
             <input id="pb-margin" type="range" min="10" max="90" step="5" value="50" />
           </div>
-          <p aria-live="polite"><span id="pb-orders" class="display block text-[clamp(2.8rem,4.6vw,4rem)]">34</span><span id="pb-text">extra orders</span></p>
+          <p aria-live="polite"><span id="pb-orders" class="display block text-[clamp(2.8rem,4.6vw,4rem)] text-cobalt">8</span><span id="pb-text">extra orders</span></p>
         </form>
       </div>
     </section>
@@ -407,6 +425,12 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .ticks { display: grid; gap: 0.8rem; margin-block: 1.9rem 2.4rem; }
   .ticks li { display: flex; gap: 0.8rem; line-height: 1.45; }
   .ticks li::before { content: ""; flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.18rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5l4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .included { background: #fff; }
+  .included-grid { display: grid; gap: 1.8rem 3rem; margin-top: 1.8rem; }
+  .included .ticks { margin-block: 0.9rem 0; }
+  .included .ticks li::before { color: var(--color-cobalt); }
+  @media (min-width: 640px) { .included-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 3rem; } }
+  @media (min-width: 1100px) { .included { grid-column: 1 / -1; grid-row: 2; } .included-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
   .btn-white { background: #fff; color: var(--color-ink); }
   .btn-white:hover { background: #e6edff; }
   .gives { display: grid; gap: 1.1rem; align-content: center; min-width: 0; margin: 0; }
@@ -423,8 +447,11 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   .payback { display: grid; gap: 1.6rem 2.5rem; margin-top: 1.2rem; padding: clamp(1.5rem, 3vw, 2.4rem) clamp(1.5rem, 3.2vw, 3rem); border-radius: 1.8rem; background: #fff; }
   .payback label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-weight: 500; }
   .payback output { font-size: 1.25rem; font-weight: 700; }
-  .payback input { width: 100%; height: 2.75rem; accent-color: var(--color-cobalt); cursor: pointer; }
-  @media (min-width: 900px) { .payback { grid-template-columns: 1.4fr 1fr 1fr 9rem; align-items: center; } }
+  .money { display: inline-flex; align-items: baseline; padding: 0.15rem 0.7rem; border: 1px solid rgb(20 22 28 / 0.35); border-radius: 0.6rem; font-size: 1.25rem; font-weight: 700; }
+  .money:focus-within { border-color: var(--color-cobalt); outline: 2px solid var(--color-cobalt); }
+  .money input { width: 4.4rem; background: none; text-align: right; outline: none; }
+  .payback input[type="range"] { width: 100%; height: 2.75rem; accent-color: var(--color-cobalt); cursor: pointer; }
+  @media (min-width: 900px) { .payback { grid-template-columns: 1.25fr 1fr 1fr 11.5rem; align-items: center; } }
 </style>
 
 <script>
@@ -482,14 +509,30 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
   const pay = document.querySelector<HTMLFormElement>("#payback")!;
   const cost = Number(pay.dataset.price!.replace(/[^0-9.]/g, ""));
   const el = (id: string) => document.getElementById(id) as HTMLInputElement;
-  const count = () => {
-    const order = Number(el("pb-order").value), margin = Number(el("pb-margin").value);
-    const n = Math.ceil((cost * 100) / (order * margin));
-    el("pb-order-out").textContent = `$${order}`;
-    el("pb-margin-out").textContent = `${margin}%`;
-    el("pb-orders").textContent = n.toLocaleString("en-US");
-    el("pb-text").textContent = n === 1 ? "extra order" : "extra orders";
+  // The slider climbs by ratio, so $60 candles and $8,000 chairs both get a useful stretch of it
+  const toOrder = (x: number) => {
+    const v = 10 * 1000 ** (x / 100);
+    const step = v < 100 ? 5 : v < 500 ? 10 : v < 1000 ? 50 : v < 5000 ? 100 : 500;
+    return Math.round(v / step) * step;
   };
+  const toSlide = (v: number) => Math.round((Math.log10(Math.min(10000, Math.max(10, v)) / 10) / 3) * 100);
+  const money = (v: number) => `$${Math.round(v).toLocaleString("en-US")}`;
+  const count = () => {
+    const order = Number(el("pb-order").value.replace(/[^0-9]/g, "")), margin = Number(el("pb-margin").value);
+    el("pb-slide").setAttribute("aria-valuetext", money(order));
+    el("pb-margin-out").textContent = `${margin}%`;
+    const profit = (order * margin) / 100;
+    if (!profit) { el("pb-orders").textContent = "–"; el("pb-text").textContent = "Enter your average order"; return; }
+    const n = Math.ceil(cost / profit), left = profit - cost;
+    el("pb-orders").textContent = n.toLocaleString("en-US");
+    el("pb-text").textContent = n > 1 ? "extra orders" : left >= 1 ? `extra order pays for it, with ${money(left)} left over` : "extra order pays for it";
+  };
+  el("pb-slide").addEventListener("input", () => { el("pb-order").value = toOrder(Number(el("pb-slide").value)).toLocaleString("en-US"); });
+  el("pb-order").addEventListener("input", () => {
+    const v = Number(el("pb-order").value.replace(/[^0-9]/g, ""));
+    el("pb-order").value = v ? v.toLocaleString("en-US") : "";
+    el("pb-slide").value = String(toSlide(v));
+  });
   pay.addEventListener("input", count);
   pay.addEventListener("submit", (e) => e.preventDefault());
   count();
